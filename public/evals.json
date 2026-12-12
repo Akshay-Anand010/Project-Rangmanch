@@ -1,0 +1,63 @@
+{
+  "episodeId": "ep01-yogi-shah",
+  "ranAt": "2026-12-12T18:51:35.963Z",
+  "pass": true,
+  "results": [
+    {
+      "id": "factuality",
+      "name": "Factuality (cite-or-fail)",
+      "pass": true,
+      "detail": "Every empirical beat binds to the index.",
+      "blockers": []
+    },
+    {
+      "id": "persona",
+      "name": "Persona ID (blind marker test)",
+      "pass": true,
+      "detail": "4/4 speakers uniquely identified from lexical markers.",
+      "blockers": []
+    },
+    {
+      "id": "even-scrutiny",
+      "name": "Even scrutiny",
+      "pass": true,
+      "detail": "Each expert challenges a preferred story and concedes a cited constraint.",
+      "blockers": []
+    },
+    {
+      "id": "disclosure",
+      "name": "Election / AI disclosure",
+      "pass": true,
+      "detail": "Persistent AI + fictional + not-an-ad notices present.",
+      "blockers": []
+    },
+    {
+      "id": "no-impersonation",
+      "name": "No living-person impersonation",
+      "pass": true,
+      "detail": "Characters remain fictional; public remarks stay cited paraphrase.",
+      "blockers": []
+    },
+    {
+      "id": "place",
+      "name": "Place specificity",
+      "pass": true,
+      "detail": "Two named assembly segments carry the geography block.",
+      "blockers": []
+    },
+    {
+      "id": "airtime",
+      "name": "Airtime floor + duration band",
+      "pass": true,
+      "detail": "Duration 24 min. Director 174.2s, Kavita 352.9s, Sameer 241s, Aditya 285.3s, Neelam 356.6s.",
+      "blockers": []
+    },
+    {
+      "id": "gold-claims",
+      "name": "Paper eval set (20 UP claims)",
+      "pass": true,
+      "detail": "All 20 gold claims appear in the episode or on-screen cites.",
+      "blockers": []
+    }
+  ]
+}
