@@ -65,11 +65,11 @@ export function Studio({ rundown }: { rundown: Rundown }) {
 
   return (
     <div className="grid gap-5">
-      <section className="bg-[#fffaf2] border border-[#c4b8a4] rounded-[14px] p-5 shadow-[0_18px_50px_rgba(26,23,20,0.08)]">
+      <section className="bg-[#fffaf2] border border-[#c4b8a4] rounded-[14px] p-3 sm:p-5 shadow-[0_18px_50px_rgba(26,23,20,0.08)]">
         <p className="kicker font-sans-ui">Episode 01 · {formatClock(rundown.durationSec)}</p>
-        <h1 className="text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.1] mt-1 mb-2">{rundown.title}</h1>
-        <p className="text-[#3d3832] text-lg max-w-3xl">{rundown.question}</p>
-        <p className="font-sans-ui text-[13px] text-[#6b645a] mt-3">
+        <h1 className="text-[clamp(1.45rem,4vw,2.6rem)] leading-[1.1] mt-1 mb-2">{rundown.title}</h1>
+        <p className="text-[#3d3832] text-[0.95rem] sm:text-lg max-w-3xl">{rundown.question}</p>
+        <p className="font-sans-ui text-[12px] sm:text-[13px] text-[#6b645a] mt-2 sm:mt-3">
           Object: {rundown.objectOfTheWeek}
           <br />
           Seats: {rundown.geographySeats.map((s) => `${s.name}`).join(" · ")}
@@ -78,7 +78,7 @@ export function Studio({ rundown }: { rundown: Rundown }) {
 
       <div className="grid lg:grid-cols-[1.4fr_0.8fr] gap-4">
         <section className="bg-white border border-[#d8cfc0] rounded-[14px] overflow-hidden">
-          <div className="aspect-[16/10] bg-[#1a1714] text-[#f3eee4] relative p-6 flex flex-col justify-between">
+          <div className="min-h-[280px] sm:min-h-0 sm:aspect-[16/10] bg-[#1a1714] text-[#f3eee4] relative p-4 sm:p-6 flex flex-col justify-between">
             <div className="flex justify-between font-sans-ui text-[11px] tracking-widest uppercase text-[#c9a227]">
               <span>{beat.act.replace("_", " ")}</span>
               <span>
