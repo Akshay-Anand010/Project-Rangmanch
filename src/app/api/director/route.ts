@@ -1,10 +1,11 @@
 import { produceEpisode } from "@/lib/director";
+import { loadAudioDurations } from "@/lib/audioDurations";
 import { runEvals } from "@/lib/evals";
 
 export const dynamic = "force-dynamic";
 
 export async function POST() {
-  const rundown = produceEpisode();
+  const rundown = produceEpisode(new Date(), loadAudioDurations());
   const evals = runEvals(rundown);
   return Response.json(
     { rundown, evals },

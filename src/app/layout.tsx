@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Source_Serif_4 } from "next/font/google";
+import { DM_Sans, Noto_Sans_Devanagari, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Chrome } from "@/components/Chrome";
 
@@ -15,18 +15,25 @@ const sans = DM_Sans({
   display: "swap",
 });
 
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Rangmanch studio · Episode 01",
+  title: "रंगमंच · कड़ी 01 · न्यूज़ रूम",
   description:
-    "Four fictional experts debate Uttar Pradesh. AI-generated commentary. Not an election advertisement.",
+    "चार काल्पनिक विशेषज्ञ हिंदी में उत्तर प्रदेश पर बहस करते हैं। एआई-निर्मित टिप्पणी। चुनाव विज्ञापन नहीं।",
 };
 
 export const dynamic = "force-dynamic";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${serif.variable} ${sans.variable} font-serif-display antialiased min-h-screen`}>
+    <html lang="hi">
+      <body className={`${serif.variable} ${sans.variable} ${devanagari.variable} font-devanagari antialiased min-h-screen`}>
         <Chrome>{children}</Chrome>
       </body>
     </html>

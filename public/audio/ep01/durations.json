@@ -1,0 +1,242 @@
+[
+  {
+    "id": "c1",
+    "speaker": "director",
+    "durationSec": 28.32,
+    "src": "/audio/ep01/c1.mp3"
+  },
+  {
+    "id": "c2",
+    "speaker": "neelam",
+    "durationSec": 31.08,
+    "src": "/audio/ep01/c2.mp3"
+  },
+  {
+    "id": "f1",
+    "speaker": "director",
+    "durationSec": 49.63,
+    "src": "/audio/ep01/f1.mp3"
+  },
+  {
+    "id": "f2",
+    "speaker": "kavita",
+    "durationSec": 23.18,
+    "src": "/audio/ep01/f2.mp3"
+  },
+  {
+    "id": "f3",
+    "speaker": "sameer",
+    "durationSec": 19.49,
+    "src": "/audio/ep01/f3.mp3"
+  },
+  {
+    "id": "f4",
+    "speaker": "aditya",
+    "durationSec": 21.94,
+    "src": "/audio/ep01/f4.mp3"
+  },
+  {
+    "id": "f5",
+    "speaker": "neelam",
+    "durationSec": 17.16,
+    "src": "/audio/ep01/f5.mp3"
+  },
+  {
+    "id": "o1",
+    "speaker": "kavita",
+    "durationSec": 54.55,
+    "src": "/audio/ep01/o1.mp3"
+  },
+  {
+    "id": "o2",
+    "speaker": "sameer",
+    "durationSec": 46.99,
+    "src": "/audio/ep01/o2.mp3"
+  },
+  {
+    "id": "o3",
+    "speaker": "aditya",
+    "durationSec": 49.94,
+    "src": "/audio/ep01/o3.mp3"
+  },
+  {
+    "id": "o4",
+    "speaker": "neelam",
+    "durationSec": 48.0,
+    "src": "/audio/ep01/o4.mp3"
+  },
+  {
+    "id": "d1",
+    "speaker": "sameer",
+    "durationSec": 35.76,
+    "src": "/audio/ep01/d1.mp3"
+  },
+  {
+    "id": "d2",
+    "speaker": "kavita",
+    "durationSec": 44.74,
+    "src": "/audio/ep01/d2.mp3"
+  },
+  {
+    "id": "d3",
+    "speaker": "aditya",
+    "durationSec": 46.2,
+    "src": "/audio/ep01/d3.mp3"
+  },
+  {
+    "id": "d4",
+    "speaker": "sameer",
+    "durationSec": 27.67,
+    "src": "/audio/ep01/d4.mp3"
+  },
+  {
+    "id": "d5",
+    "speaker": "neelam",
+    "durationSec": 27.22,
+    "src": "/audio/ep01/d5.mp3"
+  },
+  {
+    "id": "d6",
+    "speaker": "kavita",
+    "durationSec": 33.79,
+    "src": "/audio/ep01/d6.mp3"
+  },
+  {
+    "id": "g1",
+    "speaker": "neelam",
+    "durationSec": 49.37,
+    "src": "/audio/ep01/g1.mp3"
+  },
+  {
+    "id": "g2",
+    "speaker": "neelam",
+    "durationSec": 51.84,
+    "src": "/audio/ep01/g2.mp3"
+  },
+  {
+    "id": "g3",
+    "speaker": "aditya",
+    "durationSec": 41.02,
+    "src": "/audio/ep01/g3.mp3"
+  },
+  {
+    "id": "g4",
+    "speaker": "kavita",
+    "durationSec": 50.18,
+    "src": "/audio/ep01/g4.mp3"
+  },
+  {
+    "id": "g5",
+    "speaker": "sameer",
+    "durationSec": 21.05,
+    "src": "/audio/ep01/g5.mp3"
+  },
+  {
+    "id": "g6",
+    "speaker": "neelam",
+    "durationSec": 22.37,
+    "src": "/audio/ep01/g6.mp3"
+  },
+  {
+    "id": "v1",
+    "speaker": "director",
+    "durationSec": 21.34,
+    "src": "/audio/ep01/v1.mp3"
+  },
+  {
+    "id": "v2",
+    "speaker": "kavita",
+    "durationSec": 46.92,
+    "src": "/audio/ep01/v2.mp3"
+  },
+  {
+    "id": "v3",
+    "speaker": "aditya",
+    "durationSec": 51.5,
+    "src": "/audio/ep01/v3.mp3"
+  },
+  {
+    "id": "v4",
+    "speaker": "sameer",
+    "durationSec": 24.24,
+    "src": "/audio/ep01/v4.mp3"
+  },
+  {
+    "id": "v5",
+    "speaker": "neelam",
+    "durationSec": 35.71,
+    "src": "/audio/ep01/v5.mp3"
+  },
+  {
+    "id": "v6",
+    "speaker": "kavita",
+    "durationSec": 41.04,
+    "src": "/audio/ep01/v6.mp3"
+  },
+  {
+    "id": "fv1",
+    "speaker": "director",
+    "durationSec": 11.62,
+    "src": "/audio/ep01/fv1.mp3"
+  },
+  {
+    "id": "fv2",
+    "speaker": "neelam",
+    "durationSec": 44.69,
+    "src": "/audio/ep01/fv2.mp3"
+  },
+  {
+    "id": "fv3",
+    "speaker": "sameer",
+    "durationSec": 34.06,
+    "src": "/audio/ep01/fv3.mp3"
+  },
+  {
+    "id": "fv4",
+    "speaker": "aditya",
+    "durationSec": 39.84,
+    "src": "/audio/ep01/fv4.mp3"
+  },
+  {
+    "id": "fv5",
+    "speaker": "kavita",
+    "durationSec": 32.9,
+    "src": "/audio/ep01/fv5.mp3"
+  },
+  {
+    "id": "cl1",
+    "speaker": "director",
+    "durationSec": 18.12,
+    "src": "/audio/ep01/cl1.mp3"
+  },
+  {
+    "id": "cl2",
+    "speaker": "kavita",
+    "durationSec": 25.58,
+    "src": "/audio/ep01/cl2.mp3"
+  },
+  {
+    "id": "cl3",
+    "speaker": "sameer",
+    "durationSec": 31.7,
+    "src": "/audio/ep01/cl3.mp3"
+  },
+  {
+    "id": "cl4",
+    "speaker": "aditya",
+    "durationSec": 34.85,
+    "src": "/audio/ep01/cl4.mp3"
+  },
+  {
+    "id": "cl5",
+    "speaker": "neelam",
+    "durationSec": 29.14,
+    "src": "/audio/ep01/cl5.mp3"
+  },
+  {
+    "id": "cl6",
+    "speaker": "director",
+    "durationSec": 45.17,
+    "src": "/audio/ep01/cl6.mp3"
+  }
+]

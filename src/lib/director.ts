@@ -15,27 +15,26 @@ const ACTS: { id: ActId; title: string; clock: string; job: string }[] = [
   { id: "closing", title: "Closing bets + unresolved", clock: "24:30–26:30", job: "Opinion-labelled bets. Source card. AI disclosure." },
 ];
 
-const WPM = 128;
+const HINDI_WPM = 105;
 
 function durationFor(text: string, kind: Beat["kind"], interrupt?: boolean, act?: ActId): number {
   const words = text.trim().split(/\s+/).length;
-  let sec = Math.round((words / WPM) * 60);
-  if (kind === "disclosure") sec += 10;
-  if (interrupt) sec += 3;
-  if (kind === "definition") sec = Math.max(sec, 16);
-  // Picture holds: maps, letterhead, lower thirds — counted on the rundown clock.
-  if (act === "opening_marks") sec += 4;
-  else if (act === "geography") sec += 14;
-  else sec += 11;
-  const cap = act === "opening_marks" ? 58 : 110;
-  return Math.max(14, Math.min(cap, sec));
+  let sec = Math.round((words / HINDI_WPM) * 60);
+  if (kind === "disclosure") sec += 4;
+  if (interrupt) sec += 2;
+  if (kind === "definition") sec = Math.max(sec, 12);
+  if (act === "opening_marks") sec += 2;
+  else if (act === "geography") sec += 6;
+  else sec += 4;
+  const cap = act === "opening_marks" ? 70 : 120;
+  return Math.max(10, Math.min(cap, sec));
 }
 
 function emptyAirtime(): Record<SpeakerId, number> {
   return { director: 0, kavita: 0, sameer: 0, aditya: 0, neelam: 0 };
 }
 
-export function produceEpisode(now = new Date()): Rundown {
+export function produceEpisode(now = new Date(), audioDurations: Record<string, number> = {}): Rundown {
   const notes: string[] = [];
   const beats: Beat[] = [];
 
@@ -48,12 +47,20 @@ export function produceEpisode(now = new Date()): Rundown {
     if (raw.kind === "empirical" && raw.citations.length === 0) {
       notes.push(`Empirical beat ${raw.id} has no citation — director reject in a live run.`);
     }
-    const durationSec = durationFor(raw.text, raw.kind, raw.interrupt, raw.act);
-    beats.push({ ...raw, durationSec });
+    const durationSec = audioDurations[raw.id] ?? durationFor(raw.text, raw.kind, raw.interrupt, raw.act);
+    beats.push({
+      ...raw,
+      durationSec,
+      audioSrc: raw.audioSrc ?? `/audio/ep01/${raw.id}.mp3`,
+      overlapSec: raw.interrupt ? raw.overlapSec ?? 0.65 : raw.overlapSec,
+    });
   }
 
   const airtime = emptyAirtime();
   for (const b of beats) airtime[b.speaker] += b.durationSec;
+  for (const id of Object.keys(airtime) as SpeakerId[]) {
+    airtime[id] = Math.round(airtime[id] * 10) / 10;
+  }
 
   const acts: ActBlock[] = [];
   for (const act of ACTS) {
@@ -79,20 +86,20 @@ export function produceEpisode(now = new Date()): Rundown {
     if (b.durationSec > 60) notes.push(`Opening mark long: ${b.speaker} ${b.durationSec}s`);
   }
 
-  const durationSec = beats.reduce((s, b) => s + b.durationSec, 0);
+  const durationSec = Math.round(beats.reduce((s, b) => s + b.durationSec, 0));
 
   return {
     episodeId: "ep01-yogi-shah",
-    title: "The letterhead and the booth",
+    title: "लेटरहेड और बूथ",
     question:
-      "Does the BJP’s 2027 map in Uttar Pradesh belong to the Chief Minister’s brand, or to the organisation’s booth machine?",
-    objectOfTheWeek: "The 15 November 2026 joint denial, on UP BJP letterhead, of a rumoured 209-candidate list",
+      "क्या भाजपा का 2027 का उत्तर प्रदेश नक्शा मुख्यमंत्री के चेहरे का है, या संगठन के बूथ मशीन का?",
+    objectOfTheWeek: "15 नवम्बर 2026 का संयुक्त खंडन — 209 उम्मीदवारों की अफ़वाह वाली लिस्ट",
     geographySeats: [
       { id: "AC-322", name: "Gorakhpur Urban", district: "Gorakhpur" },
       { id: "AC-Baghpat", name: "Baghpat", district: "Baghpat" },
     ],
     durationSec,
-    language: "Hindi–English mix; dual subtitles imagined, on-screen citations in English",
+    language: "बोलचाल की हिंदी (देवनागरी), यूपी की ज़बान; आँकड़ों के नाम अंग्रेज़ी में",
     disclosure:
       "This episode is AI-generated commentary performed by four original fictional experts. It is not a deepfake of any living person, not an election advertisement, and not a surrogate for any party. Empirical lines bind to public sources in the index. A human editor must sign before a public ship.",
     electionNotice:
@@ -106,7 +113,7 @@ export function produceEpisode(now = new Date()): Rundown {
     beats,
     airtime,
     unresolved:
-      "Who prints the 2027 ticket list, and whether voter-roll claims become a campaign against Delhi or against the cadre.",
+      "2027 की टिकट लिस्ट कौन छापता है, और मतदाता-सूची के दावे दिल्ली के ख़िलाफ़ बनेंगे या कैडर के ख़िलाफ़।",
     producedAt: now.toISOString(),
     directorNotes: [
       ...notes,

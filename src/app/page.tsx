@@ -1,9 +1,10 @@
 import { produceEpisode } from "@/lib/director";
-import { Studio } from "@/components/Studio";
+import { loadAudioDurations } from "@/lib/audioDurations";
+import { Newsroom } from "@/components/Newsroom";
 
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  const rundown = produceEpisode();
-  return <Studio rundown={rundown} />;
+  const rundown = produceEpisode(new Date(), loadAudioDurations());
+  return <Newsroom rundown={rundown} />;
 }

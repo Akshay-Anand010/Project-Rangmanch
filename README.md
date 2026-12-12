@@ -1,15 +1,17 @@
 # Rangmanch
 
-Four original fictional experts argue Uttar Pradesh as a 20–30 minute studio play. Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men.
+Four original fictional experts sit together at a **newsroom debate desk** and **speak Hindi**. Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men. Cartoon characters. Voiced lines. Not a text dump.
 
-This is P0–P1: constitutions, a shared evidence index, a debate director, a readable 26-minute rundown, a studio UI, and ship-blocker evals. It is **AI-generated commentary**, not an election advertisement.
+This is P0–P1: constitutions, a shared evidence index, a debate director, Hindi TTS stems, a TV-floor UI, and ship-blocker evals. It is **AI-generated commentary**, not an election advertisement.
 
 ## Open locally
 
 ```bash
 npm install
 npm run produce   # writes public/episode-1.json and runs evals
-npm run dev       # http://127.0.0.1:3000
+npm run voices    # Hindi neural TTS into public/audio/ep01 (optional regen)
+npm run produce   # again, to stamp real clip lengths
+npm run dev       # http://127.0.0.1:3000  — click चलाएँ to hear the desk
 ```
 
 On this machine the signed-in editor is a **simulated** viewer (`Dev Viewer`). The published private app uses Cursor sign-in.

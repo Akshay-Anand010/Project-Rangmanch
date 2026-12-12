@@ -98,13 +98,19 @@ export interface Beat {
   act: ActId;
   speaker: SpeakerId;
   kind: ClaimKind;
+  /** Spoken Hindi (Devanagari). This is what the floor plays, not an English essay. */
   text: string;
+  /** Short TV caption under the desk. */
+  caption?: string;
   durationSec: number;
   citations: Citation[];
   object?: string;
   lowerThird?: string;
   shot?: string;
   interrupt?: boolean;
+  /** Seconds to overlap the previous line (banter / interrupt). */
+  overlapSec?: number;
+  audioSrc?: string;
 }
 
 export interface ActBlock {

@@ -1,10 +1,11 @@
 import { produceEpisode } from "@/lib/director";
+import { loadAudioDurations } from "@/lib/audioDurations";
 import { runEvals } from "@/lib/evals";
 
 export const dynamic = "force-dynamic";
 
 export default function EvalsPage() {
-  const rundown = produceEpisode();
+  const rundown = produceEpisode(new Date(), loadAudioDurations());
   const report = runEvals(rundown);
   return (
     <div className="grid gap-5">
@@ -35,9 +36,9 @@ export default function EvalsPage() {
         ))}
       </div>
       <p className="font-sans-ui text-[13px] text-[#6b645a]">
-        Duration {Math.round(rundown.durationSec / 60)} min · Director {rundown.airtime.director}s ·
-        Kavita {rundown.airtime.kavita}s · Sameer {rundown.airtime.sameer}s · Aditya {rundown.airtime.aditya}s ·
-        Neelam {rundown.airtime.neelam}s
+        Duration {Math.round(rundown.durationSec / 60)} min · Director {Math.round(rundown.airtime.director)}s ·
+        Kavita {Math.round(rundown.airtime.kavita)}s · Sameer {Math.round(rundown.airtime.sameer)}s · Aditya {Math.round(rundown.airtime.aditya)}s ·
+        Neelam {Math.round(rundown.airtime.neelam)}s
       </p>
     </div>
   );

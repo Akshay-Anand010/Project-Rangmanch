@@ -41,6 +41,25 @@ body {
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+.font-devanagari {
+  font-family: var(--font-devanagari), "Noto Sans Devanagari", "Noto Sans", sans-serif;
+}
+
+.newsroom-bg {
+  background:
+    radial-gradient(900px 280px at 50% 0%, rgba(251, 191, 36, 0.12), transparent 55%),
+    radial-gradient(700px 400px at 50% 100%, rgba(22, 78, 99, 0.25), transparent 50%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 28px);
+  pointer-events: none;
+}
+
+.led-wall {
+  background: linear-gradient(180deg, #0b1c33, #082038);
+  border: 2px solid #1e5078;
+  box-shadow: 0 0 40px rgba(14, 116, 144, 0.35), inset 0 0 30px rgba(0, 0, 0, 0.4);
+  color: #e7f0ff;
+}
+
 .kicker {
   letter-spacing: 0.22em;
   text-transform: uppercase;

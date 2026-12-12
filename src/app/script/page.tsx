@@ -1,9 +1,10 @@
 import { produceEpisode, readableScript } from "@/lib/director";
+import { loadAudioDurations } from "@/lib/audioDurations";
 
 export const dynamic = "force-dynamic";
 
 export default function ScriptPage() {
-  const rundown = produceEpisode();
+  const rundown = produceEpisode(new Date(), loadAudioDurations());
   const md = readableScript(rundown);
   return (
     <div className="grid gap-4">

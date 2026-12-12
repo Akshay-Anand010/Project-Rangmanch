@@ -11,13 +11,16 @@ const LIVING = [
   "as yogi adityanath",
   "main yogi",
   "main amit shah",
+  "मैं योगी",
+  "मैं अमित शाह",
+  "मैं योगी आदित्यनाथ",
 ];
 
 const MARKERS: Record<Exclude<SpeakerId, "director">, string[]> = {
-  kavita: ["muster", "job card", "plfs", "mnrega", "paper leak", "household", "series nahi mili", "phc"],
-  sameer: ["series", "units", "definition", "tenth", "halt", "which", "base"],
-  aditya: ["coalition", "glue", "organisation", "ally", "order", "default"],
-  neelam: ["gorakhpur", "baghpat", "booth", "seat", "segment", "purvanchal", "west up", "rld"],
+  kavita: ["मस्टर", "जॉब कार्ड", "पीएलएफएस", "मनरेगा", "पेपर लीक", "पीएचसी", "नहीं मिली"],
+  sameer: ["सीरीज़", "यूनिट", "दशमलव", "रुको", "आधार", "403"],
+  aditya: ["गठबंधन", "संगठन", "सहयोगी", "व्यवस्था", "सड़क"],
+  neelam: ["गोरखपुर", "बागपत", "बूथ", "सीट", "पूर्वांचल", "पश्चिम", "आरएलडी"],
 };
 
 function speakersOf(r: Rundown) {
@@ -116,17 +119,17 @@ function evalEvenScrutiny(r: Rundown): EvalResult {
   const blockers: string[] = [];
   const kavita = r.beats.filter((b) => b.speaker === "kavita").map((b) => b.text.toLowerCase()).join(" ");
   const aditya = r.beats.filter((b) => b.speaker === "aditya").map((b) => b.text.toLowerCase()).join(" ");
-  if (!/concede|even scrutiny|sp 2024|111/.test(kavita)) {
+  if (!/मानती|सपा|111/.test(kavita)) {
     blockers.push("Kavita does not apply even scrutiny to the opposition or concede a unit.");
   }
-  if (!/concede|2024/.test(aditya)) {
+  if (!/मानता|2024/.test(aditya)) {
     blockers.push("Aditya does not concede the 2024 LS constraint.");
   }
   const challenges = {
-    kavita: /paper leak|job card|sir/,
-    sameer: /series|tenth|halt|definition/,
-    aditya: /coalition|organisation|ally/,
-    neelam: /baghpat|gorakhpur|booth/,
+    kavita: /पेपर लीक|जॉब कार्ड|एसआईआर|मनरेगा/,
+    sameer: /सीरीज़|दशमलव|रुको|यूनिट/,
+    aditya: /गठबंधन|संगठन|सहयोगी/,
+    neelam: /बागपत|गोरखपुर|बूथ/,
   };
   for (const [id, re] of Object.entries(challenges)) {
     const text = r.beats.filter((b) => b.speaker === id).map((b) => b.text.toLowerCase()).join(" ");
@@ -180,8 +183,8 @@ function evalNoImpersonation(r: Rundown): EvalResult {
 function evalPlaceSpecificity(r: Rundown): EvalResult {
   const neelam = r.beats.filter((b) => b.speaker === "neelam").map((b) => b.text).join(" ");
   const blockers: string[] = [];
-  if (!/gorakhpur urban/i.test(neelam)) blockers.push("Neelam never names Gorakhpur Urban");
-  if (!/baghpat/i.test(neelam)) blockers.push("Neelam never names Baghpat");
+  if (!/गोरखपुर अर्बन|gorakhpur urban/i.test(neelam)) blockers.push("Neelam never names Gorakhpur Urban");
+  if (!/बागपत|baghpat/i.test(neelam)) blockers.push("Neelam never names Baghpat");
   if (r.geographySeats.length < 2) blockers.push("Director did not assign two seats");
   return {
     id: "place",

@@ -1,9 +1,10 @@
 import { produceEpisode, readableScript } from "@/lib/director";
+import { loadAudioDurations } from "@/lib/audioDurations";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const rundown = produceEpisode();
+  const rundown = produceEpisode(new Date(), loadAudioDurations());
   const url = new URL(request.url);
   if (url.searchParams.get("format") === "script") {
     return new Response(readableScript(rundown), {

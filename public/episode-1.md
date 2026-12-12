@@ -1,271 +1,271 @@
-# The letterhead and the booth
+# लेटरहेड और बूथ
 
-**Question.** Does the BJP’s 2027 map in Uttar Pradesh belong to the Chief Minister’s brand, or to the organisation’s booth machine?
+**Question.** क्या भाजपा का 2027 का उत्तर प्रदेश नक्शा मुख्यमंत्री के चेहरे का है, या संगठन के बूथ मशीन का?
 
-**Object.** The 15 November 2026 joint denial, on UP BJP letterhead, of a rumoured 209-candidate list
+**Object.** 15 नवम्बर 2026 का संयुक्त खंडन — 209 उम्मीदवारों की अफ़वाह वाली लिस्ट
 
 **Seats.** Gorakhpur Urban (Gorakhpur) · Baghpat (Baghpat)
 
-**Duration.** 26:08
+**Duration.** 23:30
 
 > This episode is AI-generated commentary performed by four original fictional experts. It is not a deepfake of any living person, not an election advertisement, and not a surrogate for any party. Empirical lines bind to public sources in the index. A human editor must sign before a public ship.
 
 ## Cold open
 
-**[0:00–0:34] DIRECTOR**
+**[0:00–0:28] DIRECTOR**
 
-Lucknow. A letterhead. Two names under a denial. The number on the rumour is 209. The House is 403. A government needs 202. We are not going to perform the Chief Minister or the Home Minister. We are going to ask what that number is doing in the room.
+लखनऊ। एक लेटरहेड। इनकार के नीचे दो नाम। अफ़वाह का नंबर है 209। सदन चार सौ तीन सीटों का है — 403। सरकार के लिए 202 चाहिए। हम यहाँ मुख्यमंत्री या गृह मंत्री बनकर नहीं बोलेंगे। हम पूछेंगे — ये नंबर कमरे में क्या कर रहा है।
 
 - Cite: The Wire, 16 Nov 2026 · denial 2026-11-15 · House 403 · majority 202 (wire-209-2026)
 
-**[0:34–1:17] Neelam Verma**
+**[0:28–0:59] Neelam Verma**
 
-Yeh kagaz kisi booth se nahi nikla. Headline se nikla. 9 November ko India TV ne unnamed sources ke hawaley se kaha — 209 Category A tickets Lucknow se Delhi gayi. 15 November ko state president aur mukhya mantri ne milkar kaha: aisi koi list nahi bheji. Main Neelam Verma. Main un dono aadmiyon ki awaaz nahi banungi. Main do seats ki baat karungi: Gorakhpur Urban, aur Baghpat.
+ई कागज बूथ से नइखे निकला भाई, हेडलाइन से निकला। नौ नवंबर को इंडिया टीवी ने बिना नाम के सूत्रों से कहा — दो सौ नौ कैटेगरी ए टिकट लखनऊ से दिल्ली गई। पंद्रह नवंबर दो हज़ार छब्बीस को प्रदेश अध्यक्ष और मुख्यमंत्री ने मिलके कहा — ऐसी कोई लिस्ट नहीं भेजी। मैं नीलम वर्मा। उन दो आदमियों की आवाज़ मैं नहीं बनूँगी। आज दो सीटें: गोरखपुर अर्बन, और बागपत।
 
 - Cite: India TV report 2026-11-09, as relayed by The Wire · joint denial 2026-11-15 (wire-209-2026)
 
 ## The week’s question
 
-**[1:17–2:08] DIRECTOR** · disclosure
+**[0:59–1:49] DIRECTOR** · disclosure
 
-This week’s question, one sentence: Does the BJP’s 2027 map in Uttar Pradesh belong to the Chief Minister’s brand, or to the organisation’s booth machine? First episode: ninety extra seconds on who is speaking. Four original fictional experts. Not deepfakes. Not party IT. Hindi–English as people actually talk. Every empirical line must bind to a public source. This is commentary, not a surrogate advertisement.
+आज का सवाल एक वाक्य में: क्या भाजपा का 2027 का उत्तर प्रदेश नक्शा मुख्यमंत्री के चेहरे का है, या संगठन के बूथ मशीन का? पहली कड़ी है, इसलिए नब्बे सेकंड और — ये चार कौन हैं। चार मूल काल्पनिक विशेषज्ञ। कोई डीपफेक नहीं। पार्टी आईटी नहीं। बोलचाल की हिंदी, जैसे लोग बात करते हैं। जो संख्या कही, वो सार्वजनिक स्रोत से बँधी हो। ये टिप्पणी है, चुनाव का विज्ञापन नहीं। This episode is AI-generated commentary. Fictional experts. Not a surrogate advertisement.
 
-**[2:08–2:38] Dr. Kavita Banerjee** · opinion
+**[1:49–2:12] Dr. Kavita Banerjee** · opinion
 
-Main Kavita Banerjee. Labour economist. Agar campaign ka chehra ek aadmi hai, phir bhi wage aur job card kisi aur ke naam par hote hain. Main party ka poster nahi padhti. Main poochhti hoon: muster roll par naam kis ka hai.
+मैं कविता बनर्जी। श्रम की बात करती हूँ। अभियान का चेहरा एक आदमी हो, तो भी मज़दूरी और जॉब कार्ड किसी और के नाम पर चलते हैं। मैं पार्टी का पोस्टर नहीं पढ़ती। मैं पूछती हूँ — मस्टर रोल पर नाम किसका है?
 
-**[2:38–3:05] Sameer Khanna** · opinion
+**[2:12–2:31] Sameer Khanna** · opinion
 
-Sameer Khanna. Data desk. Teen alag series hain — Assembly 2022, Lok Sabha 2024, aur ek rumoured ticket list. Agar aap ek se doosri prove kar rahe ho, that is a story, not a test.
+समीर खन्ना। डेटा डेस्क। तीन अलग सीरीज़ हैं — विधानसभा 2022, लोकसभा 2024, और एक अफ़वाह वाली टिकट लिस्ट। अगर आप एक से दूसरी साबित कर रहे हो, वो कहानी है, परीक्षा नहीं। यूनिट बताओ, फिर बोलो।
 
-**[3:05–3:32] Dr. Aditya Sharma** · opinion
+**[2:31–2:53] Dr. Aditya Sharma** · opinion
 
-Aditya Sharma. Political economy. Coalition us expectation ke around banti hai jo voter default maan chuka hai — road, order, a finished file — manifesto ke around nahi. Main kisi neta ki nakal nahi karunga.
+आदित्य शर्मा। राजनीतिक अर्थव्यवस्था। गठबंधन उस उम्मीद के चारों ओर बनता है जो मतदाता अब डिफ़ॉल्ट मान चुका है — सड़क, कानून-व्यवस्था, पूरा हुआ फ़ाइल। घोषणापत्र के चारों ओर नहीं। मैं किसी नेता की नकल नहीं करूँगा।
 
-**[3:32–3:58] Neelam Verma** · opinion
+**[2:53–3:10] Neelam Verma** · opinion
 
-Aur main woh hoon jo kehti hai: OBC vote nahi hota. Seat hoti hai. Purvanchal aur West UP ek show nahi hain. Aaj ke do segment: Gorakhpur Urban 322, Baghpat. Baaki abstract hai.
+और मैं वही हूँ जो कहती है — ओबीसी वोट नहीं होता, सीट होती है। पूर्वांचल और पश्चिम यूपी एक शो नहीं हैं। आज के दो खंड: गोरखपुर अर्बन 322, बागपत। बाकी हवाबाज़ी है।
 
 ## Opening marks
 
-**[3:58–4:40] Dr. Kavita Banerjee**
+**[3:10–4:05] Dr. Kavita Banerjee**
 
-2024 ke baad jo review Indian Express ne party sources se likha, usme sirf overconfidence nahi tha. Paper leaks, berozgari, Constitution-reservation ka campaign, aur karyakarta versus administration. Agar 2027 ka map sirf mukhya mantri ke brand par tikega, to woh gusse ka unit change nahi hota. Job card aur exam hall dono organisation ke baahar bhi toot sakte hain. Mujhe PLFS ka naya UP cut is index mein nahi mila — isliye main unemployment ko adjective nahi, open question rakhti hoon.
+2024 के बाद इंडियन एक्सप्रेस ने पार्टी सूत्रों से लिखा — सिर्फ़ अति-आत्मविश्वास नहीं था। पेपर लीक, बेरोज़गारी, संविधान-आरक्षण का डर, और कार्यकर्ता बनाम प्रशासन। अगर 2027 का नक्शा सिर्फ़ मुख्यमंत्री के ब्रांड पर टिका, गुस्से की इकाई नहीं बदलती। जॉब कार्ड और परीक्षा हॉल दोनों संगठन के बाहर भी टूट सकते हैं। पीएलएफएस का नया यूपी कट इस इंडेक्स में नहीं मिला — इसलिए बेरोज़गारी को विशेषण नहीं, खुला सवाल रखती हूँ। भाजपा 33 सीटें, वोट शेयर 41.37 प्रतिशत के मुकाबले 49.98।
 
 - Cite: Indian Express, 2 Jul 2024 · BJP 33/80 · share 41.37% vs 49.98% (ie-up-review-2024)
 
-**[4:40–5:22] Sameer Khanna**
+**[4:05–4:52] Sameer Khanna**
 
-Units. House 403, majority 202. 209 is seven above the line — that is why the rumour had teeth, not because it is a result. It is not a result. 15 November denial exists; 9 November India TV allegation exists. Lok Sabha 2024: BJP 33, SP 37, Congress 6, RLD 2, Apna Dal (S) 1, of 80. Vote share: Indian Express 41.37 versus 49.98; ABP 41.39 versus 49.97. Main ek tenth pick nahi karunga. Definition ke bina 209 ko seat mat samjhiye.
+रुको। पहले यूनिट। सदन 403, बहुमत 202। 209 लाइन से सात ऊपर है — अफ़वाह के दाँत इसलिए हैं, नतीजा इसलिए नहीं। ये नतीजा है ही नहीं। पंद्रह नवंबर का खंडन है; नौ नवंबर की इंडिया टीवी की शिकायत है। लोकसभा 2024: भाजपा 33, सपा 37, कांग्रेस 6, आरएलडी 2, अपना दल एस 1 — अस्सी में से। वोट शेयर: इंडियन एक्सप्रेस 41.37 बनाम 49.98; एबीपी 41.39 बनाम 49.97। मैं एक दशमलव नहीं चुनूँगा। परिभाषा के बिना 209 को सीट मत समझिए।
 
 - Cite: The Hindu / ECI, 4 Jun 2024 (hindu-ls-2024-up)
 - Cite: IE 41.37% · ABP 41.39% (ie-up-review-2024)
 - Cite: ABP Live, 6 Jun 2024 (abp-vs-share)
 
-**[5:22–6:05] Dr. Aditya Sharma**
+**[4:52–5:42] Dr. Aditya Sharma**
 
-Outlook ne 14 July 2024 ko public remark report kiya: overconfidence aur vote shifting. Woh quote yahan voice-over nahi, citation hai. 2022 Assembly par BJP 255 seats, 41.29 percent — NDA compile 273. Third-term coalition us floor ke around banti hai. Telegraph ke unnamed sources kehte hain Shah principal strategist banenge; main unnamed ko fact nahi maanunga, lekin organisation ka daava khud party ke joint statement mein hai: cadre-based mechanism, CM list nahi. That is the glue they want the voter to see.
+आउटलुक ने 14 जुलाई 2024 को सार्वजनिक टिप्पणी छापी — अति-आत्मविश्वास और वोट खिसकना। वो यहाँ आवाज़ नहीं, हवाला है। 2022 विधानसभा पर भाजपा 255 सीटें, 41.29 प्रतिशत — एनडीए जोड़ो तो 273। तीसरी बार का गठबंधन उसी फ़र्श के आसपास बनता है। टेलीग्राफ़ के बिना-नाम सूत्र कहते हैं शाही मुख्य रणनीतिकार बनेंगे; बिना-नाम को मैं तथ्य नहीं मानूँगा। लेकिन संगठन का दावा पार्टी के संयुक्त बयान में है — कैडर तंत्र, मुख्यमंत्री की लिस्ट नहीं। वही चिपकने वाली चीज़ वो मतदाता को दिखाना चाहते हैं।
 
 - Cite: Outlook, 14 Jul 2024 · public remark, paraphrased (outlook-overconfidence)
 - Cite: ECI 2022 · BJP 255 / 41.29% (eci-up-2022-parties)
 - Cite: Joint statement via The Telegraph, 18 Nov 2026 (telegraph-delhi-dash-2026)
 
-**[6:05–6:42] Neelam Verma**
+**[5:42–6:30] Neelam Verma**
 
-Brand versus machine do jagah alag dikhega. Gorakhpur Urban 2022: 66.18 percent, margin ek lakh teen hazaar. Wahan mukhya mantri ki seat hai. Baghpat 2022: BJP 1,01,420, RLD 94,687 — 6,733 ka farq, turnout 67.6. 2024 mein RLD jab NDA ke saath thi, segment par RLD aage. West UP ka booth transfer slogan se nahi, ally se dikha. In do seats ke baahar aaj ke episode mein statewide adjective chalega nahi.
+ब्रांड और मशीन दो जगह अलग दिखेगा। गोरखपुर अर्बन 2022: 66.18 प्रतिशत, अंतर एक लाख तीन हज़ार तीन सौ नब्बे — 103390। वहाँ मुख्यमंत्री की सीट है। बागपत 2022: भाजपा एक लाख एक हज़ार चार सौ बीस, आरएलडी 94687 — फ़र्क़ 6733, मतदान 67.6। 2024 में आरएलडी जब एनडीए के साथ थी, खंड पर आरएलडी आगे। पश्चिम यूपी का बूथ ट्रांसफ़र नारे से नहीं, सहयोगी से दिखा। इन दो सीटों के बाहर आज राज्यव्यापी विशेषण नहीं चलेगा।
 
 - Cite: Gorakhpur Urban AC 322 · 66.18% · margin 103390 · ECI 2022 (wiki-gorakhpur-urban)
 - Cite: Baghpat 2022 margin 6733 · 2024 LS segment RLD 88880 · India Today, IndiaVotes (indiatoday-baghpat)
 
 ## Clash I — data duel
 
-**[6:42–7:20] Sameer Khanna**
+**[6:30–7:06] Sameer Khanna**
 
-Table. Lok Sabha Uttar Pradesh: 71, then 62, then 33. Allies in 2024: RLD 2, Apna Dal (S) 1 — NDA 36, INDIA 43, of 80. Alag series: 2022 Vidhan Sabha BJP 255 on 41.29 percent. Do not paste 41.29 onto 2024. Different electorate, different office, different opponent map. 2024 share is the IE/ABP pair I already flagged.
+टेबल रखो। लोकसभा उत्तर प्रदेश: 71, फिर 62, फिर 33। 2024 के सहयोगी: आरएलडी 2, अपना दल एस 1 — एनडीए 36, इंडिया 43, अस्सी में से। अलग सीरीज़: 2022 विधानसभा भाजपा 255, 41.29 प्रतिशत पर। 41.29 को 2024 पर मत चिपकाओ। अलग मतदाता, अलग पद, अलग विरोधी नक्शा। 2024 का शेयर वही आईई-एबीपी जोड़ा है जो मैंने पहले कहा।
 
 - Cite: Al Jazeera, 6 Jun 2024 · 71 / 62 / 33 (aljazeera-up-2024)
 - Cite: The Hindu · NDA 36 / INDIA 43 (hindu-ls-2024-up)
 - Cite: ECI 2022 Assembly (eci-up-2022-parties)
 
-**[7:20–8:07] Dr. Kavita Banerjee**
+**[7:06–7:50] Dr. Kavita Banerjee**
 
-Sameer ki table seats ki hai. Review ki language labour market ki taraf jaati hai. Indian Express: paper leak, unemployment, Dalit-OBC par Constitution campaign, karyakarta ko administration se beizzati. Yeh centre versus state soap nahi — yeh delivery ka breakdown hai. Agar ticket list 209 ki rumours hai, to worker already sun raha hai ki uska naam kisi aur ke brand se katega. Main NCRB nahi kholungi. Woh series is index mein methodology ke saath nahi hai.
+समीर की टेबल सीटों की है। समीक्षा की भाषा श्रम बाज़ार की तरफ़ जाती है। इंडियन एक्सप्रेस: पेपर लीक, बेरोज़गारी, दलित-ओबीसी पर संविधान का अभियान, कार्यकर्ता को प्रशासन से बेइज्ज़ती। ये केंद्र बनाम प्रदेश का सीरियल नहीं — डिलीवरी टूटी है। अगर 209 की अफ़वाह चल रही है, तो कार्यकर्ता पहले से सुन रहा है कि उसका नाम किसी और के ब्रांड से कटेगा। एनसीआरबी नहीं खोलूँगी। वो सीरीज़ इस इंडेक्स में पद्धति के साथ है ही नहीं।
 
 - Cite: IE, 2 Jul 2024 · internal review language (ie-up-review-2024)
 
-**[8:07–8:53] Dr. Aditya Sharma** *[interrupt]*
+**[7:50–8:36] Dr. Aditya Sharma** *[interrupt]*
 
-Kavita, paper leak ek cited grievance hai — main usko deny nahi karunga. Lekin 2022 ka floor ab bhi 255 hai, NDA 273. FPTP mein BSP 12.88 percent par ek seat. Alliance glue seats convert karti hai. 2024 LS compression real hai. Usse yeh nahi nikalta ki order-and-road coalition toot gayi. Telegraph ke unnamed blame-game ko main on-record nahi banaunga. Joint statement on-record hai: mechanism cadre ka hai.
+कविता, एक सेकंड — पेपर लीक हवाले वाली शिकायत है, मैं काटता नहीं। लेकिन 2022 का फ़र्श अभी भी 255 है, एनडीए 273। पहले आओ पहले पाओ में बसपा 12.88 प्रतिशत पर एक सीट। गठबंधन की चिपक सीटें बदलती है। 2024 लोकसभा की कटौती सच है। उससे ये नहीं निकलता कि कानून-व्यवस्था और सड़क वाला गठबंधन टूट गया। टेलीग्राफ़ के बिना-नाम आरोप-प्रत्यारोप को मैं ऑन-रिकॉर्ड नहीं बनाऊँगा। संयुक्त बयान ऑन-रिकॉर्ड है — तंत्र कैडर का है।
 
 - Cite: ECI 2022 · BSP 12.88% / 1 seat (eci-up-2022-parties)
 - Cite: Joint statement (telegraph-delhi-dash-2026)
 
-**[8:53–9:31] Sameer Khanna** *[interrupt]*
+**[8:36–9:04] Sameer Khanna** *[interrupt]*
 
-Halt. “Compression” kis series ka? Seats 62 to 33 is one series. Vote share IE 49.98 to 41.37 is another. Gorakhpur Urban segment share 66.1 to 58.6 is a third, and it is a compile, not a Form 20 I have in-hand. Teen series, teen bases. Ek se doosri prove mat karo.
+रुको रुको। कटौती किस सीरीज़ की? सीटें 62 से 33 — एक सीरीज़। वोट शेयर आईई 49.98 से 41.37 — दूसरी। गोरखपुर अर्बन खंड 66.1 से 58.6 — तीसरी, और वो संकलन है, फ़ॉर्म 20 मेरे हाथ में नहीं। तीन सीरीज़, तीन आधार। एक से दूसरी सिद्ध मत करो।
 
 - Cite: Seats vs share (ie-up-review-2024)
 - Cite: Segment compile · PolityPolicy / ECI-TCPD (polity-gorakhpur-ls)
 
-**[9:31–10:07] Neelam Verma** *[interrupt]*
+**[9:04–9:31] Neelam Verma** *[interrupt]*
 
-Aur chauthi series geography hai. Statewide 33 un eighty ka average hai. Baghpat 2022 mein BJP-RLD almost knife-edge. 2024 mein RLD ally thi to segment palat gaya. Yeh “organisation” ka matlab hai: kaun symbol par khada hai. Gorakhpur Urban mein symbol se zyada chehra. Doosri duniya.
+और चौथी सीरीज़ जगह है, समीर। राज्य की 33 उन अस्सी का औसत है। बागपत 2022 में भाजपा-आरएलडी लगभग चाकू की धार। 2024 में आरएलडी सहयोगी थी तो खंड पलट गया। संगठन का मतलब ये है — कौन से चिह्न पर खड़ा है। गोरखपुर अर्बन में चिह्न से ज़्यादा चेहरा। दूसरी दुनिया।
 
 - Cite: Baghpat 2022 knife-edge · 2024 RLD-ally lead (indiatoday-baghpat)
 - Cite: Gorakhpur Urban 66.18% (wiki-gorakhpur-urban)
 
-**[10:07–10:45] Dr. Kavita Banerjee** · opinion
+**[9:31–10:05] Dr. Kavita Banerjee** · opinion
 
-Opinion, marked. Agar worker ko lage ki ticket kisi camp ki property hai, to paper-leak wala gussa organisation ke booth par nahi baithta. Brand us gusse ko absorb nahi karta. Yeh moralising nahi — yeh 2024 review ki language ko 2027 ke map par rakhna hai. Series missing: scheme saturation by district. Mujhe woh table yahan nahi mili.
+राय, साफ़ कह रही हूँ। अगर कार्यकर्ता को लगे टिकट किसी खेमे की जागीर है, तो पेपर लीक वाला गुस्सा संगठन के बूथ पर नहीं बैठता। ब्रांड उस गुस्से को सोखता नहीं। उपदेश नहीं है — 2024 की भाषा को 2027 के नक्शे पर रखना है। सीरीज़ गायब: ज़िलेवार योजना संतृप्ति। वो तालिका यहाँ नहीं मिली।
 
 - Cite: Opinion bound to IE review language, not a new number (ie-up-review-2024)
 
 ## Ground geography
 
-**[10:45–11:28] Neelam Verma**
+**[10:05–10:55] Neelam Verma**
 
-Pehli seat. Gorakhpur Urban, AC 322, Gorakhpur Lok Sabha ke andar. 2022: 1,65,499 votes, 66.18 percent, margin 1,03,390, turnout 53.8, electors 4,64,784. Yeh Purvanchal ka shahar hai, Jat belt nahi. Yahan mukhya mantri ka personal hold documented hai. 2024 Lok Sabha segment par compile ke mutabik BJP 58.6 percent — lead reh gaya, hawa kam hui. Brand strong hai. Immortal nahi.
+पहली सीट। गोरखपुर अर्बन, विधानसभा 322, गोरखपुर लोकसभा के अंदर। 2022: 165499 वोट — एक लाख पैंसठ हज़ार चार सौ निन्यानवे — 66.18 प्रतिशत, अंतर 103390, मतदान 53.8, मतदाता चार लाख चौंसठ हज़ार सात सौ चौरासी। ई पूर्वांचल का शहर है, जाट बेल्ट नइखे। यहाँ मुख्यमंत्री की निजी पकड़ दर्ज है। 2024 लोकसभा खंड पर संकलन के मुताबिक भाजपा 58.6 प्रतिशत — बढ़त रही, हवा कम हुई। ब्रांड मज़बूत है। अमर नहीं।
 
 - Cite: AC 322 · ECI 2022 (wiki-gorakhpur-urban)
 - Cite: 2024 segment 58.6% · compile (polity-gorakhpur-ls)
 
-**[11:28–12:12] Neelam Verma**
+**[10:55–11:46] Neelam Verma**
 
-Doosri seat. Baghpat. 2022: Yogesh Dhama, BJP, 1,01,420; RLD 94,687; 6,733 votes. Share 47.5 versus 44.3. Turnout 67.6 — Gorakhpur Urban se kaafi upar. Yeh Charan Singh country hai, lekin family party ka automatic hold nahi. 2017 se BJP yahan personally jeeti. 2024 LS mein RLD NDA ke saath: segment 88,880 versus SP 79,089. Alliance ne booth par number diya. Poster nahi, transfer.
+दूसरी सीट। बागपत। 2022: योगेश धामा, भाजपा, 101420; आरएलडी 94687; फ़र्क़ 6733 वोट। हिस्सा 47.5 बनाम 44.3। मतदान 67.6 — गोरखपुर अर्बन से काफ़ी ऊपर। ई चरण सिंह का इलाका है, लेकिन परिवार पार्टी का ऑटोमैटिक कब्ज़ा नहीं। 2017 से भाजपा यहाँ खुद जीती। 2024 लोकसभा में आरएलडी एनडीए के साथ: खंड 88880 बनाम सपा 79089। गठबंधन ने बूथ पर नंबर दिया। पोस्टर नहीं, ट्रांसफ़र।
 
 - Cite: Baghpat 2022 · IndiaVotes / India Today (indiavotes-baghpat-2022)
 - Cite: 2024 LS segment · RLD ally lead (indiatoday-baghpat)
 
-**[12:12–12:54] Dr. Aditya Sharma**
+**[11:46–12:27] Dr. Aditya Sharma**
 
-Baghpat par main concede karta hoon: 6,733 ka margin brand-story nahi hai. Ally arithmetic hai. 2022 mein RLD opposite thi; 2024 mein saath. NDA 2022 Assembly par Apna Dal 12, NISHAD 6 — chhote partners, concentrated votes. 2027 ka map un symbols ko ignore karke sirf ek chehra nahi chhap sakta. Organisation yahan alliance desk hai, Lucknow gossip nahi.
+बागपत पर मैं मानता हूँ: 6733 का अंतर ब्रांड-कहानी नहीं है। सहयोगी का हिसाब है। 2022 में आरएलडी सामने थी; 2024 में साथ। एनडीए 2022 विधानसभा पर अपना दल 12, निषाद 6 — छोटे साथी, सघन वोट। आरएलडी की 8 सीटें तब सपा के साथ थीं। 2027 का नक्शा उन चिह्नों को छोड़कर सिर्फ़ एक चेहरा नहीं छाप सकता। संगठन यहाँ गठबंधन की मेज़ है, लखनऊ की गप नहीं।
 
 - Cite: ECI 2022 · ADAL 12 · NISHAD 6 · RLD 8 (then SP+) (eci-up-2022-parties)
 - Cite: Baghpat margin 6,733 (indiatoday-baghpat)
 
-**[12:54–13:45] Dr. Kavita Banerjee**
+**[12:27–13:18] Dr. Kavita Banerjee**
 
-Gorakhpur Urban turnout 53.8. Baghpat 67.6. Sameer, yeh alag electorates hain — main mix nahi kar rahi. Lekin low-turnout city seat par brand jeet sakta hai; high-turnout west seat par wage, sugar, and police naakaa dono sune jaate hain. Mujhe Baghpat ka MNREGA person-days ka series nahi mila. Isliye main yahan rural distress ka number nahi ghadungi. Main itna kahungi: 6,733 votes par koi bhi paper-leak ya cane-price gussa seat hila sakta hai. Brand usko cover nahi karta.
+गोरखपुर अर्बन मतदान 53.8। बागपत 67.6। समीर, ये अलग मतदाता हैं — मैं मिला नहीं रही। लेकिन कम मतदान वाली शहर सीट पर ब्रांड जीत सकता है; ज़्यादा मतदान वाली पश्चिम सीट पर मज़दूरी, गन्ना, और थाने का नाका दोनों सुनाई देते हैं। बागपत का मनरेगा व्यक्ति-दिन की सीरीज़ नहीं मिली। इसलिए गाँव की तंगी का नंबर यहाँ नहीं गढ़ूँगी। इतना कहूँगी: 6733 वोट पर कोई भी पेपर लीक या गन्ने का गुस्सा सीट हिला सकता है। ब्रांड ढक नहीं पाता।
 
 - Cite: Gorakhpur Urban turnout 53.8% (wiki-gorakhpur-urban)
 - Cite: Baghpat turnout 67.6% (indiavotes-baghpat-2022)
 
-**[13:45–14:22] Sameer Khanna** *[interrupt]*
+**[13:18–13:39] Sameer Khanna** *[interrupt]*
 
-Which cane-price series? Not in index. Thank you for not inventing it. Turnout comparison is legal because both are 2022 Assembly, different geographies, same office. Do not drag 2024 LS turnout into that sentence; I do not have a matched pair here.
+कौन सी गन्ना-भाव सीरीज़? इंडेक्स में है ही नहीं। शुक्रिया कि गढ़ी नहीं। मतदान की तुलना चल सकती है क्योंकि दोनों 2022 विधानसभा हैं, अलग जगह, एक ही पद। 2024 लोकसभा मतदान उस वाक्य में मत घसीटो; जोड़ा हुआ जोड़ा मेरे पास नहीं।
 
-**[14:22–14:57] Neelam Verma** · opinion
+**[13:39–14:01] Neelam Verma** · opinion
 
-Opinion. 209 ki list agar sach hoti, to Baghpat jaisi knife-edge seats par naam organisation decide karti, Gorakhpur Urban par chehra. Joint denial ke baad bhi worker yahi poochhega: meri seat Category A hai ya nahi. Yeh geography ka sawal hai, succession soap ka nahi.
+राय। 209 की लिस्ट अगर सच होती, तो बागपत जैसी धार वाली सीटों पर नाम संगठन तय करता, गोरखपुर अर्बन पर चेहरा। संयुक्त खंडन के बाद भी कार्यकर्ता यही पूछेगा — मेरी सीट कैटेगरी ए है कि नहीं। ई भूगोल का सवाल है, उत्तराधिकार का धारावाहिक नहीं।
 
 - Cite: Opinion · bound to the denial event, not to an unpublished list (wire-209-2026)
 
 ## Clash II — values under evidence
 
-**[14:57–15:24] DIRECTOR** · opinion
+**[14:01–14:22] DIRECTOR** · opinion
 
-Clash two. What should a government — and a party — optimise in Uttar Pradesh going into 2027: jobs and dignity, measurable delivery, order and coalition, or booth transfer? Still cited. No shouting track.
+दूसरी टक्कर। उत्तर प्रदेश में 2027 की तरफ़ सरकार और पार्टी किस चीज़ को साधें — नौकरी और इज़्ज़त, नापने लायक डिलीवरी, व्यवस्था और गठबंधन, या बूथ ट्रांसफ़र? हवाला फिर भी चाहिए। चिल्लाने का ट्रैक नहीं।
 
-**[15:24–16:15] Dr. Kavita Banerjee** · opinion
+**[14:22–15:09] Dr. Kavita Banerjee** · opinion
 
-Optimise the household that does not sit in the median. 2024 review ne youth aur reservation scare ko named kiya. Agar 2027 ka machine SIR aur rolls par ladai karega, to The Wire ke mutabik mukhya mantri ne 1.27 crore Hindu deletions ka daava kiya — yeh unka public claim hai, audited table nahi. Main us number ko fact nahi banaungi. Main itna kahungi: rolls ki ladai labour ki ladai nahi hai. Job card aur PHC alag series hain. Unhe ticket-list se replace mat karo.
+उस घर को साधो जो औसत में बैठता ही नहीं। 2024 की समीक्षा ने युवा और आरक्षण के डर का नाम लिया। अगर 2027 की मशीन एसआईआर और सूचियों पर लड़ेगी, तो द वायर के मुताबिक मुख्यमंत्री ने 1.27 करोड़ हिंदू कटौती का दावा किया — उनका सार्वजनिक दावा है, ऑडिट की तालिका नहीं। उस नंबर को तथ्य नहीं बनाऊँगी। इतना कहूँगी: सूचियों की लड़ाई श्रम की लड़ाई नहीं है। जॉब कार्ड और पीएचसी अलग सीरीज़ हैं। उन्हें टिकट-लिस्ट से मत बदलो।
 
 - Cite: SIR 1.27 crore = reported public claim, unaudited in this index (wire-209-2026)
 
-**[16:15–17:05] Dr. Aditya Sharma**
+**[15:09–16:01] Dr. Aditya Sharma**
 
-Keshav Prasad Maurya, 13 November, as reported: organisation comes first. Brajesh Pathak in Mathura: party worker is supreme. Yeh values statements hain party ke andar se. Main unhe gospel nahi, evidence of what the organisation wants to be seen to optimise. Coalition glue — AD(S), NISHAD, 2024 mein RLD — us worker line ke bina nahi tikti. Order and a finished road remain the default the 2022 majority was built on. 2024 LS ne seats kaati; usne House 2022 ko un-elect nahi kiya.
+केशव प्रसाद मौर्य, तेरह नवंबर, जैसा छपा: संगठन पहले आता है। ब्रजेश पाठक मथुरा में: पार्टी कार्यकर्ता सर्वोपरि। ये पार्टी के अंदर की मूल्य-बातें हैं। मैं उन्हें सुसमाचार नहीं मानता, इस बात का सबूत मानता हूँ कि संगठन क्या दिखाना चाहता है। गठबंधन की चिपक — अपना दल एस, निषाद, 2024 में आरएलडी — उस कार्यकर्ता पंक्ति के बिना नहीं टिकती। व्यवस्था और बनी सड़क वही डिफ़ॉल्ट हैं जिन पर 2022 का बहुमत खड़ा हुआ। 2024 लोकसभा ने सीटें काटी; उसने 2022 के सदन को अनचुना नहीं किया। 255 अभी भी है।
 
 - Cite: Maurya, 13 Nov 2026, via The Wire (wire-209-2026)
 - Cite: Pathak via The Telegraph (telegraph-delhi-dash-2026)
 - Cite: 2022 House still 255 BJP until 2027 (eci-up-2022-parties)
 
-**[17:05–17:42] Sameer Khanna** *[interrupt]*
+**[16:01–16:25] Sameer Khanna** *[interrupt]*
 
-“Default expectation” is not a series. If you mean 2022 seats, say 255. If you mean crime, stop: NCRB is not in this index with methodology. If you mean roads, show a budget line. We do not have one. Optimise, for this desk, means: do not mix those units.
+डिफ़ॉल्ट उम्मीद कोई सीरीज़ नहीं है। अगर 2022 की सीटें कहना है तो 255 कहो। अगर अपराध कहना है तो रुको — एनसीआरबी पद्धति के साथ इस इंडेक्स में नहीं। अगर सड़कें, बजट की पंक्ति दिखाओ। हमारे पास नहीं है। इस डेस्क पर साधना का मतलब है — यूनिट मत मिलाओ।
 
-**[17:42–18:31] Neelam Verma** · opinion
+**[16:25–17:01] Neelam Verma** · opinion
 
-Main order versus jobs ka abstract nahi loongi. Baghpat par optimise booth transfer hai — RLD symbol 2024 mein NDA ke saath. Gorakhpur Urban par optimise personal hold hai. Party in dono ko ek circular se nahi jod sakti. Pankaj Chaudhary, ANI via The Wire: tickets district se Delhi board tak jati hain, ek aadmi nahi. Woh process ka value statement hai. Worker usko tab hi maanta hai jab Baghpat jaisi seat par naam us process se aaye, leak se nahi.
+मैं व्यवस्था बनाम नौकरी का निबंध नहीं लूँगी। बागपत पर साधो बूथ ट्रांसफ़र — आरएलडी का चिह्न 2024 में एनडीए के साथ। गोरखपुर अर्बन पर साधो निजी पकड़। पार्टी इन दोनों को एक परिपत्र से नहीं जोड़ सकती। पंकज चौधरी, एएनआई, द वायर: टिकट ज़िले से दिल्ली बोर्ड तक जाती हैं, एक आदमी नहीं। वो प्रक्रिया का मूल्य-कथन है। कार्यकर्ता तब मानेगा जब बागपत जैसी सीट पर नाम उस प्रक्रिया से आए, लीक से नहीं।
 
 - Cite: Chaudhary via ANI / The Wire (wire-209-2026)
 
-**[18:31–19:09] Dr. Kavita Banerjee** *[interrupt]*
+**[17:01–17:42] Dr. Kavita Banerjee** *[interrupt]*
 
-Even scrutiny, apne taraf. Agar SP 2024 mein 37 LS seats le gayi, to opposition ko bhi unit chahiye — PDA language labour ko touch karti hai, lekin mere paas yahan SP scheme-delivery table nahi. Main unhe bhi adjective nahi dungi. 111 Assembly seats 2022, 32.06 percent. Woh floor hai, halo nahi.
+एक मिनट। अपनी तरफ़ भी वही नज़र। अगर सपा 2024 में 37 लोकसभा सीटें ले गई, तो विपक्ष को भी इकाई चाहिए — पीडीए भाषा श्रम को छूती है, लेकिन मेरे पास यहाँ सपा की योजना-डिलीवरी तालिका नहीं। उन्हें भी विशेषण नहीं दूँगी। 111 विधानसभा सीटें 2022, 32.06 प्रतिशत। वो फ़र्श है, प्रभामंडल नहीं। ये मैं मानती हूँ।
 
 - Cite: SP 37 LS seats 2024 (hindu-ls-2024-up)
 - Cite: SP 111 / 32.06% in 2022 Assembly (eci-up-2022-parties)
 
 ## Floating-voter synthesis
 
-**[19:09–19:26] DIRECTOR** · opinion
+**[17:42–17:53] DIRECTOR** · opinion
 
-Floating-voter synthesis. Not what Twitter hears. A first-time voter in those two seats.
+तैरते मतदाता की बात। ट्विटर जो सुनता है वो नहीं। उन दो सीटों का पहली बार वोट डालने वाला क्या सुनता है।
 
-**[19:26–20:22] Neelam Verma** · opinion
+**[17:53–18:38] Neelam Verma** · opinion
 
-Baghpat ka first-time voter 2024 mein RLD-plus-BJP ka joint poster dekh chuka hai. Uske liye 209 ki list ek Delhi soap hai; uske liye sawal hai: ganna, thana, aur kya symbol ballot par hai. Gorakhpur Urban ka first-time voter CM face se bada poster dekhta hai, lekin 2024 segment 58.6 uske campus mein already softer hawa hai. Dono ko “Hindu voter deleted” ka claim alag sunai dega — ek ko organisation ki na-liyaqati, doosre ko Delhi conspiracy. The Wire yeh framing opposition ke hawaley se likhti hai. Hum usko fact nahi, available story kehte hain.
+बागपत का पहली बार वाला 2024 में आरएलडी प्लस भाजपा का संयुक्त पोस्टर देख चुका है। उसके लिए 209 की लिस्ट दिल्ली का नाटक है; उसके लिए सवाल है गन्ना, थाना, और बैलेट पर कौन सा चिह्न है। गोरखपुर अर्बन वाला मुख्यमंत्री के चेहरे से बड़ा पोस्टर देखता है, लेकिन 2024 खंड 58.6 उसके कैंपस में पहले से नरम हवा है। दोनों को हिंदू मतदाता कटे का दावा अलग सुनाई देगा — एक को संगठन की ना-लायकी, दूसरे को दिल्ली की साज़िश। द वायर ये फ्रेम विपक्ष के हवाले से लिखती है। हम उसे तथ्य नहीं, उपलब्ध कहानी कहते हैं।
 
 - Cite: Gorakhpur Urban 2024 segment 58.6% (polity-gorakhpur-ls)
 - Cite: SIR claim as reported, not audited (wire-209-2026)
 - Cite: Baghpat 2024 ally segment (indiatoday-baghpat)
 
-**[20:22–21:06] Sameer Khanna**
+**[18:38–19:12] Sameer Khanna**
 
-What that voter can legally know from this index: 2022 results on those seats; 2024 LS seat tally statewide; a joint denial dated 15 November; a Lucknow airport photo-op on 30 October; a Delhi dash reported 18 November. What they cannot know: an unpublished 209 list, an unaudited 1.27 crore deletion table, and who will print 2027 tickets. Floating voters hear rumours. This desk will not launder them into numbers.
+उस मतदाता को इस इंडेक्स से क़ानूनी तौर पर क्या पता चल सकता है: उन सीटों के 2022 नतीजे; 2024 लोकसभा की राज्यभर सीट गिनती; पंद्रह नवंबर का संयुक्त खंडन; तीस अक्टूबर का लखनऊ एयरपोर्ट फ़ोटो-ऑप; अठारह नवंबर की दिल्ली दौड़। क्या नहीं पता: अप्रकाशित 209 लिस्ट, बिना ऑडिट की 1.27 करोड़ कटौती तालिका, और 2027 की टिकट कौन छापेगा। तैरते मतदाता अफ़वाह सुनते हैं। ये डेस्क उन्हें नंबर नहीं बनाएगा।
 
 - Cite: NIE, visit 2026-10-30 · published 31 Oct 2026 (nie-shah-lucknow-2026)
 - Cite: Telegraph, 18 Nov 2026 (telegraph-delhi-dash-2026)
 - Cite: Denial 2026-11-15 (wire-209-2026)
 
-**[21:06–21:52] Dr. Aditya Sharma** · opinion
+**[19:12–19:52] Dr. Aditya Sharma** · opinion
 
-Opinion. Us voter ko succession-race wala foreign commentary nahi chahiye. ThePrint ne Sasse wagairah ka summary diya — woh yahan colour hai, proof nahi. Us voter ko chahiye: kya double-engine collision hai ya ek campaign. 30 October ka airport shawl ek signal tha. 15 November ka joint denial doosra. Dono public. Main unhe unity bhi nahi, rupture bhi nahi — main unhe constraints kehta hoon. 2027 jeetne ke liye dono camps ko same booth chahiye.
+राय। उस मतदाता को उत्तराधिकार-रेस वाली विदेशी टीका नहीं चाहिए। दप्रिंट ने सासे वग़ैरह का सार दिया — यहाँ रंग है, सबूत नहीं। उसे चाहिए: डबल इंजन की टक्कर है या एक अभियान। तीस अक्टूबर का एयरपोर्ट शॉल एक संकेत था। पंद्रह नवंबर का संयुक्त खंडन दूसरा। दोनों सार्वजनिक। मैं उन्हें एकता भी नहीं कहूँगा, दरार भी नहीं — बाधाएँ कहूँगा। 2027 जीतने के लिए दोनों खेमों को एक ही बूथ चाहिए।
 
 - Cite: Airport optics (nie-shah-lucknow-2026)
 - Cite: ThePrint Global Pulse, 19 Nov 2026 · commentary, not a fact table (print-sasse-2026)
 
-**[21:52–22:34] Dr. Kavita Banerjee** · opinion
+**[19:52–20:25] Dr. Kavita Banerjee** · opinion
 
-Us first-time voter ko, especially the one whose cousin lost a year to a paper leak, brand versus machine ka sawal luxury lag sakta hai. 2024 review ne us gusse ko named kiya. Main usko SP ka vote bhi nahi, BJP ka vote bhi nahi — main usko a constraint kehti hoon jo dono camps ignore nahi kar sakte. Dignity yahan abstract nahi. Exam hall hai.
+उस पहली बार वाले को, खासकर जिसके भाई का एक साल पेपर लीक में गया, ब्रांड बनाम मशीन का सवाल विलास लग सकता है। 2024 की समीक्षा ने उस गुस्से का नाम लिया। मैं उसे सपा का वोट भी नहीं कहूँगी, भाजपा का भी नहीं — एक बाधा कहूँगी जिसे दोनों खेमे नज़रअंदाज़ नहीं कर सकते। इज़्ज़त यहाँ निबंध नहीं। परीक्षा हॉल है।
 
 - Cite: Paper-leak grievance in IE review (ie-up-review-2024)
 
 ## Closing bets + unresolved
 
-**[22:34–22:58] DIRECTOR** · opinion
+**[20:25–20:43] DIRECTOR** · opinion
 
-Closing bets. Labelled opinion. Then one unanswered question. Then sources. Then the AI disclosure. No auto-publish in the real pipeline; a human editor holds the ship button.
+आख़िरी दाँव। राय लिखी जाएगी। फिर एक अधूरा सवाल। फिर स्रोत। फिर एआई का खुलासा। असली पाइपलाइन में अपने आप प्रकाशन नहीं; इंसान का दस्तख़त चाहिए।
 
-**[22:58–23:30] Dr. Kavita Banerjee** · opinion
+**[20:43–21:09] Dr. Kavita Banerjee** · opinion
 
-Bet, opinion: if 2027 is fought only as a face, the paper-leak and reservation-scare unit from 2024 returns in the east and the cities. I am not naming a seat total I cannot defend. Unresolved for me: where is the district-wise welfare saturation table?
+दाँव, राय: अगर 2027 सिर्फ़ चेहरे के तौर पर लड़ा गया, तो 2024 वाला पेपर लीक और आरक्षण-डर पूरब और शहरों में लौटेगा। जो सीट-योग मैं बचा नहीं सकती, वो नहीं बोलूँगी। मेरे लिए अधूरा: ज़िलेवार कल्याण संतृप्ति की तालिका कहाँ है?
 
-**[23:30–24:07] Sameer Khanna** · opinion
+**[21:09–21:40] Sameer Khanna** · opinion
 
-Bet, opinion: do not forecast 200-plus from a rumoured 209. Forecast from 2022’s 255 and 2024’s 33, which are different offices. If the party prints tickets through the board Chaudhary described, the rumour dies as a number and survives as a mood. Unresolved: a reconciled official 2024 UP LS vote-share to the tenth, IE versus ABP.
+दाँव, राय: अफ़वाह के 209 से दो सौ प्लस मत निकालो। 2022 की 255 और 2024 की 33 से सोचो, वो अलग पद हैं। अगर पार्टी टिकट चौधरी वाले बोर्ड से छापती है, अफ़वाह नंबर की तरह मरती है और मूड की तरह बचती है। अधूरा: 2024 यूपी लोकसभा वोट शेयर का मेल खाता आधिकारिक दशमलव, आईई बनाम एबीपी — 41.37 और 41.39।
 
 - Cite: IE 41.37 (ie-up-review-2024)
 - Cite: ABP 41.39 (abp-vs-share)
 
-**[24:07–24:41] Dr. Aditya Sharma** · opinion
+**[21:40–22:15] Dr. Aditya Sharma** · opinion
 
-Bet, opinion: the third-term coalition still runs through organisation plus allies, not around them. Gorakhpur Urban can carry a face; Baghpat cannot. I concede 2024 LS as a real constraint. I do not concede that the 2022 glue is already dissolved. Unresolved: who actually signs the first published candidate list.
+दाँव, राय: तीसरी बार का गठबंधन अभी भी संगठन प्लस सहयोगियों से चलता है, उनके आसपास से नहीं। गोरखपुर अर्बन चेहरा ढो सकता है; बागपत नहीं। 2024 लोकसभा को मैं असली बाधा मानता हूँ। ये नहीं मानता कि 2022 की चिपक पहले ही घुल गई। एनडीए 273, भाजपा 33 लोकसभा। अधूरा: पहली प्रकाशित उम्मीदवार सूची पर दस्तख़त कौन करता है।
 
 - Cite: NDA 273 in 2022 (eci-up-2022-parties)
 - Cite: BJP 33 in 2024 LS (hindu-ls-2024-up)
 
-**[24:41–25:19] Neelam Verma** · opinion
+**[22:15–22:44] Neelam Verma** · opinion
 
-Bet, opinion: watch Baghpat and a Purvanchal city seat together, not a statewide thermometer. If RLD transfer holds in the west and Gorakhpur Urban stays above 55, the machine and the face can coexist. If either breaks, 209 was never the point — booth was. Unresolved: the first Form 20 of 2027, not the last leak of 2026.
+दाँव, राय: बागपत और एक पूर्वांचल शहर की सीट साथ देखो, राज्य का थर्मामीटर नहीं। अगर पश्चिम में आरएलडी ट्रांसफ़र टिका और गोरखपुर अर्बन 55 के ऊपर रहा, मशीन और चेहरा साथ चल सकते हैं। कोई एक टूटा, तो 209 मुद्दा ही नहीं था — बूथ था। अधूरा: 2027 का पहला फ़ॉर्म 20, 2026 की आख़िरी लीक नहीं।
 
 - Cite: Baghpat as west test (indiatoday-baghpat)
 - Cite: Gorakhpur Urban 58.6% in 2024 segment (polity-gorakhpur-ls)
 
-**[25:19–26:08] DIRECTOR** · disclosure
+**[22:44–23:29] DIRECTOR** · disclosure
 
-Unresolved beat: who prints the 2027 ticket list, and whether voter-roll claims become a campaign against Delhi or against the cadre. Sources on screen and in the source pack. Rangmanch characters are fictional. This episode is AI-generated commentary, human-signed before it would ship. It is not a surrogate advertisement for any party. No living person was impersonated. Credits follow.
+अधूरा सवाल: 2027 की टिकट लिस्ट कौन छापता है, और मतदाता-सूची के दावे दिल्ली के ख़िलाफ़ अभियान बनेंगे या कैडर के ख़िलाफ़। स्रोत स्क्रीन पर और स्रोत पैक में। रंगमंच के किरदार काल्पनिक हैं। ये एआई-निर्मित टिप्पणी है, छपने से पहले इंसान के दस्तख़त से। किसी पार्टी का स्थानापन्न विज्ञापन नहीं। किसी जीवित व्यक्ति की नकल नहीं हुई। This episode is AI-generated commentary. Fictional experts. Not a surrogate advertisement. Credits follow.
 
 - Cite: The Wire 16 Nov 2026 (wire-209-2026)
 - Cite: The Telegraph 18 Nov 2026 (telegraph-delhi-dash-2026)
@@ -274,6 +274,6 @@ Unresolved beat: who prints the 2027 ticket list, and whether voter-roll claims 
 
 ## Unresolved
 
-Who prints the 2027 ticket list, and whether voter-roll claims become a campaign against Delhi or against the cadre.
+2027 की टिकट लिस्ट कौन छापता है, और मतदाता-सूची के दावे दिल्ली के ख़िलाफ़ बनेंगे या कैडर के ख़िलाफ़।
 
 Rangmanch is editorial commentary. It does not solicit votes. During an election notification period, distribution should be reviewed against MCC and advertising rules.
