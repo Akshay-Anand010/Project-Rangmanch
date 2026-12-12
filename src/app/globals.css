@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3eee4;
+  --paper-2: #ebe4d6;
+  --card: #fffaf2;
+  --ink: #1a1714;
+  --ink-soft: #3d3832;
+  --muted: #6b645a;
+  --rule: #d8cfc0;
+  --rule-strong: #c4b8a4;
+  --terracotta: #9c4221;
+  --teal: #164e63;
+  --gold: #b08968;
+  --left: #7f1d1d;
+  --center: #1e3a5f;
+  --right: #3f4a28;
+  --local: #92400e;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(156, 66, 33, 0.07), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(22, 78, 99, 0.06), transparent 45%),
+    var(--paper);
+}
+
+.font-serif-display {
+  font-family: var(--font-source-serif), "Iowan Old Style", Palatino, serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.kicker {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.disclosure-bar {
+  background: #1a1714;
+  color: #f3eee4;
+}
+
+.speaker-kavita { --s: var(--left); }
+.speaker-sameer { --s: var(--center); }
+.speaker-aditya { --s: var(--right); }
+.speaker-neelam { --s: var(--local); }
+.speaker-director { --s: var(--teal); }

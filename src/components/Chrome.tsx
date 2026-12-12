@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { getIdentity } from "../../cursor/identity";
+
+export async function Chrome({ children }: { children: React.ReactNode }) {
+  const identity = await getIdentity(await headers());
+  const viewerLabel = identity.verified
+    ? identity.kind === "key"
+      ? identity.name || "API key"
+      : identity.name || identity.email || "Signed-in editor"
+    : "Signed out";
+  const simulated = identity.verified && "simulated" in identity && identity.simulated;
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <div className="disclosure-bar font-sans-ui text-[12px] px-4 py-2 flex flex-wrap gap-x-4 gap-y-1 justify-between">
+        <span>
+          AI-generated commentary · fictional experts · not a deepfake · not an election advertisement
+        </span>
+        <span className="opacity-80">
+          Editor: {viewerLabel}
+          {simulated ? " (simulated on this machine)" : ""}
+        </span>
+      </div>
+      <header className="border-b border-[#c4b8a4] bg-[#fffaf2]/90 backdrop-blur sticky top-0 z-20">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-end justify-between gap-3">
+          <Link href="/" className="no-underline text-inherit">
+            <div className="kicker font-sans-ui">Project Rangmanch · UP</div>
+            <div className="text-xl leading-tight">Studio</div>
+          </Link>
+          <nav className="font-sans-ui text-[13px] flex flex-wrap gap-1">
+            {[
+              ["/", "Episode"],
+              ["/company", "Company"],
+              ["/sources", "Evidence"],
+              ["/script", "Script"],
+              ["/evals", "Evals"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                className="px-3 py-1.5 rounded-lg border border-[#d8cfc0] bg-white text-[#3d3832] no-underline hover:border-[#9c4221]"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">{children}</main>
+      <footer className="font-sans-ui text-[12px] text-[#6b645a] border-t border-[#c4b8a4] px-4 py-4">
+        <div className="max-w-6xl mx-auto">
+          Rangmanch · original characters only · even scrutiny · public sources · human sign-off required
+          before a public ship. Viewer identity is provided by Cursor sign-in on the published app.
+        </div>
+      </footer>
+    </div>
+  );
+}
