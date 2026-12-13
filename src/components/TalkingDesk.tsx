@@ -76,7 +76,7 @@ export function TalkingDesk({
       <ellipse cx="700" cy="760" rx="620" ry="40" fill="#000" opacity="0.45" />
       {SEATS.map((seat) => {
         const on = live.includes(seat.id);
-        const look = seat.look0 + (focusX - seat.x) / 70;
+        const look = seat.look0 + (focusX - seat.x) / 42;
         return (
           <g key={seat.id} transform={`translate(${seat.x} 0)`}>
             {on && <ellipse cx="70" cy="360" rx="110" ry="160" fill="url(#spot)" />}
@@ -136,8 +136,9 @@ function SeatHuman({
     idle.defaultMuted = true;
     idle.loop = true;
     idle.playsInline = true;
-    void idle.play().catch(() => undefined);
-  }, []);
+    if (useTalk) idle.pause();
+    else void idle.play().catch(() => undefined);
+  }, [useTalk]);
 
   useEffect(() => {
     const talk = talkRef.current;
@@ -179,7 +180,7 @@ function SeatHuman({
             loop
             playsInline
             autoPlay
-            className={useTalk ? "opacity-0" : "opacity-100"}
+            className={useTalk ? "hidden" : "opacity-100"}
           />
           <video
             ref={talkRef}

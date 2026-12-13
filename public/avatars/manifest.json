@@ -2,10 +2,44 @@
   "talk": {
     "c1": "/avatars/talk/c1.mp4",
     "c2": "/avatars/talk/c2.mp4",
+    "cl1": "/avatars/talk/cl1.mp4",
+    "cl2": "/avatars/talk/cl2.mp4",
+    "cl3": "/avatars/talk/cl3.mp4",
+    "cl4": "/avatars/talk/cl4.mp4",
+    "cl5": "/avatars/talk/cl5.mp4",
+    "cl6": "/avatars/talk/cl6.mp4",
+    "d1": "/avatars/talk/d1.mp4",
+    "d2": "/avatars/talk/d2.mp4",
+    "d3": "/avatars/talk/d3.mp4",
+    "d4": "/avatars/talk/d4.mp4",
+    "d5": "/avatars/talk/d5.mp4",
+    "d6": "/avatars/talk/d6.mp4",
+    "f1": "/avatars/talk/f1.mp4",
     "f2": "/avatars/talk/f2.mp4",
     "f3": "/avatars/talk/f3.mp4",
     "f4": "/avatars/talk/f4.mp4",
-    "f5": "/avatars/talk/f5.mp4"
+    "f5": "/avatars/talk/f5.mp4",
+    "fv1": "/avatars/talk/fv1.mp4",
+    "fv2": "/avatars/talk/fv2.mp4",
+    "fv3": "/avatars/talk/fv3.mp4",
+    "fv4": "/avatars/talk/fv4.mp4",
+    "fv5": "/avatars/talk/fv5.mp4",
+    "g1": "/avatars/talk/g1.mp4",
+    "g2": "/avatars/talk/g2.mp4",
+    "g3": "/avatars/talk/g3.mp4",
+    "g4": "/avatars/talk/g4.mp4",
+    "g5": "/avatars/talk/g5.mp4",
+    "g6": "/avatars/talk/g6.mp4",
+    "o1": "/avatars/talk/o1.mp4",
+    "o2": "/avatars/talk/o2.mp4",
+    "o3": "/avatars/talk/o3.mp4",
+    "o4": "/avatars/talk/o4.mp4",
+    "v1": "/avatars/talk/v1.mp4",
+    "v2": "/avatars/talk/v2.mp4",
+    "v3": "/avatars/talk/v3.mp4",
+    "v4": "/avatars/talk/v4.mp4",
+    "v5": "/avatars/talk/v5.mp4",
+    "v6": "/avatars/talk/v6.mp4"
   },
   "idle": {
     "aditya": "/avatars/idle/aditya.mp4",
@@ -18,7 +52,7 @@
     {
       "id": "c1",
       "speaker": "director",
-      "durationSec": 21.22,
+      "durationSec": 22.92,
       "src": "/audio/ep01/c1.mp3",
       "phrases": 9,
       "belt": "awadh",
@@ -27,16 +61,25 @@
     {
       "id": "c2",
       "speaker": "neelam",
-      "durationSec": 23.02,
+      "durationSec": 26.28,
       "src": "/audio/ep01/c2.mp3",
       "phrases": 8,
       "belt": "purvanchal",
       "voice": "hi-IN-SwaraNeural"
     },
     {
+      "id": "f1",
+      "speaker": "director",
+      "durationSec": 40.7,
+      "src": "/audio/ep01/f1.mp3",
+      "phrases": 17,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
       "id": "f2",
       "speaker": "kavita",
-      "durationSec": 14.71,
+      "durationSec": 16.63,
       "src": "/audio/ep01/f2.mp3",
       "phrases": 6,
       "belt": "awadh",
@@ -45,7 +88,7 @@
     {
       "id": "f3",
       "speaker": "sameer",
-      "durationSec": 16.68,
+      "durationSec": 19.08,
       "src": "/audio/ep01/f3.mp3",
       "phrases": 5,
       "belt": "awadh",
@@ -54,7 +97,7 @@
     {
       "id": "f4",
       "speaker": "aditya",
-      "durationSec": 17.54,
+      "durationSec": 19.51,
       "src": "/audio/ep01/f4.mp3",
       "phrases": 5,
       "belt": "braj",
@@ -63,11 +106,308 @@
     {
       "id": "f5",
       "speaker": "neelam",
-      "durationSec": 11.88,
+      "durationSec": 13.2,
       "src": "/audio/ep01/f5.mp3",
       "phrases": 5,
       "belt": "purvanchal",
       "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "o1",
+      "speaker": "kavita",
+      "durationSec": 44.93,
+      "src": "/audio/ep01/o1.mp3",
+      "phrases": 14,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "o2",
+      "speaker": "sameer",
+      "durationSec": 41.23,
+      "src": "/audio/ep01/o2.mp3",
+      "phrases": 12,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "o3",
+      "speaker": "aditya",
+      "durationSec": 46.46,
+      "src": "/audio/ep01/o3.mp3",
+      "phrases": 10,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "o4",
+      "speaker": "neelam",
+      "durationSec": 43.9,
+      "src": "/audio/ep01/o4.mp3",
+      "phrases": 9,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "d1",
+      "speaker": "sameer",
+      "durationSec": 36.0,
+      "src": "/audio/ep01/d1.mp3",
+      "phrases": 8,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "d2",
+      "speaker": "kavita",
+      "durationSec": 35.11,
+      "src": "/audio/ep01/d2.mp3",
+      "phrases": 11,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "d3",
+      "speaker": "aditya",
+      "durationSec": 38.57,
+      "src": "/audio/ep01/d3.mp3",
+      "phrases": 11,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "d4",
+      "speaker": "sameer",
+      "durationSec": 23.76,
+      "src": "/audio/ep01/d4.mp3",
+      "phrases": 8,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "d5",
+      "speaker": "neelam",
+      "durationSec": 24.38,
+      "src": "/audio/ep01/d5.mp3",
+      "phrases": 8,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "d6",
+      "speaker": "kavita",
+      "durationSec": 24.1,
+      "src": "/audio/ep01/d6.mp3",
+      "phrases": 8,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "g1",
+      "speaker": "neelam",
+      "durationSec": 48.05,
+      "src": "/audio/ep01/g1.mp3",
+      "phrases": 11,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "g2",
+      "speaker": "neelam",
+      "durationSec": 48.43,
+      "src": "/audio/ep01/g2.mp3",
+      "phrases": 12,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "g3",
+      "speaker": "aditya",
+      "durationSec": 33.19,
+      "src": "/audio/ep01/g3.mp3",
+      "phrases": 9,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "g4",
+      "speaker": "kavita",
+      "durationSec": 42.53,
+      "src": "/audio/ep01/g4.mp3",
+      "phrases": 10,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "g5",
+      "speaker": "sameer",
+      "durationSec": 18.43,
+      "src": "/audio/ep01/g5.mp3",
+      "phrases": 9,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "g6",
+      "speaker": "neelam",
+      "durationSec": 20.64,
+      "src": "/audio/ep01/g6.mp3",
+      "phrases": 6,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "v1",
+      "speaker": "director",
+      "durationSec": 18.6,
+      "src": "/audio/ep01/v1.mp3",
+      "phrases": 9,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "v2",
+      "speaker": "kavita",
+      "durationSec": 37.63,
+      "src": "/audio/ep01/v2.mp3",
+      "phrases": 10,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "v3",
+      "speaker": "aditya",
+      "durationSec": 42.82,
+      "src": "/audio/ep01/v3.mp3",
+      "phrases": 12,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "v4",
+      "speaker": "sameer",
+      "durationSec": 18.5,
+      "src": "/audio/ep01/v4.mp3",
+      "phrases": 7,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "v5",
+      "speaker": "neelam",
+      "durationSec": 31.46,
+      "src": "/audio/ep01/v5.mp3",
+      "phrases": 10,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "v6",
+      "speaker": "kavita",
+      "durationSec": 30.77,
+      "src": "/audio/ep01/v6.mp3",
+      "phrases": 9,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "fv1",
+      "speaker": "director",
+      "durationSec": 16.39,
+      "src": "/audio/ep01/fv1.mp3",
+      "phrases": 4,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "fv2",
+      "speaker": "neelam",
+      "durationSec": 43.78,
+      "src": "/audio/ep01/fv2.mp3",
+      "phrases": 12,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "fv3",
+      "speaker": "sameer",
+      "durationSec": 32.74,
+      "src": "/audio/ep01/fv3.mp3",
+      "phrases": 14,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "fv4",
+      "speaker": "aditya",
+      "durationSec": 38.95,
+      "src": "/audio/ep01/fv4.mp3",
+      "phrases": 11,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "fv5",
+      "speaker": "kavita",
+      "durationSec": 25.97,
+      "src": "/audio/ep01/fv5.mp3",
+      "phrases": 9,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "cl1",
+      "speaker": "director",
+      "durationSec": 11.69,
+      "src": "/audio/ep01/cl1.mp3",
+      "phrases": 6,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "cl2",
+      "speaker": "kavita",
+      "durationSec": 21.77,
+      "src": "/audio/ep01/cl2.mp3",
+      "phrases": 6,
+      "belt": "awadh",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "cl3",
+      "speaker": "sameer",
+      "durationSec": 29.18,
+      "src": "/audio/ep01/cl3.mp3",
+      "phrases": 9,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "cl4",
+      "speaker": "aditya",
+      "durationSec": 34.3,
+      "src": "/audio/ep01/cl4.mp3",
+      "phrases": 9,
+      "belt": "braj",
+      "voice": "hi-IN-MadhurNeural"
+    },
+    {
+      "id": "cl5",
+      "speaker": "neelam",
+      "durationSec": 25.66,
+      "src": "/audio/ep01/cl5.mp3",
+      "phrases": 8,
+      "belt": "purvanchal",
+      "voice": "hi-IN-SwaraNeural"
+    },
+    {
+      "id": "cl6",
+      "speaker": "director",
+      "durationSec": 34.32,
+      "src": "/audio/ep01/cl6.mp3",
+      "phrases": 11,
+      "belt": "awadh",
+      "voice": "hi-IN-MadhurNeural"
     }
   ],
   "model": "wav2lip-onnx-256"

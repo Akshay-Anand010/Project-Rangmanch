@@ -32,6 +32,7 @@ export function EpisodeFilm() {
         ref={ref}
         data-testid="episode-film"
         src="/episode-1-full.mp4"
+        poster="/newsroom-still.png"
         controls
         playsInline
         preload="auto"
@@ -46,9 +47,10 @@ export function EpisodeFilm() {
           onClick={() => void start()}
           className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/55"
         >
-          <span className="text-4xl sm:text-5xl font-semibold">पूरी कड़ी चलाएँ</span>
-          <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            कड़ी 01 · ~26 मिनट · अवध, पूर्वांचल, ब्रज की बोलचाल · आवाज़ यहीं से चालू होती है। एआई-निर्मित टिप्पणी। कोई डीपफेक नहीं।
+          <img src="/newsroom-still.png" alt="" className="absolute inset-0 h-full w-full object-contain opacity-90" />
+          <span className="relative z-10 text-4xl sm:text-5xl font-semibold">पूरी कड़ी चलाएँ</span>
+          <span className="relative z-10 mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
+            कड़ी 01 · अवध, पूर्वांचल, ब्रज की बोलचाल · आवाज़ यहीं से चालू होती है। एआई-निर्मित टिप्पणी। कोई डीपफेक नहीं।
           </span>
         </button>
       )}
