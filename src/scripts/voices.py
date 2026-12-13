@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
-"""Generate Hindi neural TTS stems for Episode 1. No secrets. Voices are synthetic, not clones of public figures."""
+"""Episode 1 Hindi stems — conversational UP-belt, not broadcast TTS.
+
+Edge custom SSML is rejected by the service, so this script *implements the
+same controls* phrase by phrase: <break> as silence, <prosody> as rate/pitch
+jitter, breath as a short inhale, human pace as slow neural + formant shift.
+
+Voices are synthetic. Not clones of public figures. No Yogi/Shah impersonation.
+"""
 
 from __future__ import annotations
 
 import asyncio
 import json
+import os
+import random
+import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 import edge_tts
@@ -13,14 +24,51 @@ import edge_tts
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public" / "audio" / "ep01"
 LINES = OUT / "lines.json"
+CACHE = Path(tempfile.gettempdir()) / "rangmanch-voice-cache"
+FORCE = os.environ.get("FORCE_VOICES", "0").lower() in {"1", "true", "yes"}
 
+# Distinct Hindi neural seats. Formant is a small asetrate shift so five
+# people do not collapse into two newscasters. Belt is documentation for
+# the written line; the model catalog has no Purvanchal/Awadh/Braj SKU.
 VOICES = {
-    "director": {"voice": "hi-IN-MadhurNeural", "rate": "-8%"},
-    "kavita": {"voice": "hi-IN-SwaraNeural", "rate": "-12%"},
-    "sameer": {"voice": "hi-IN-MadhurNeural", "rate": "+10%"},
-    "aditya": {"voice": "hi-IN-MadhurNeural", "rate": "-4%"},
-    "neelam": {"voice": "hi-IN-SwaraNeural", "rate": "+8%"},
+    "director": {  # Lucknow desk · Awadh
+        "voice": "hi-IN-MadhurNeural",
+        "rate": -12,
+        "pitch": -5,
+        "formant": 0.97,
+        "belt": "awadh",
+    },
+    "kavita": {  # unhurried Awadh / household Hindi
+        "voice": "hi-IN-SwaraNeural",
+        "rate": -15,
+        "pitch": -4,
+        "formant": 0.98,
+        "belt": "awadh",
+    },
+    "sameer": {  # clipped Lucknow copy desk
+        "voice": "hi-IN-MadhurNeural",
+        "rate": -8,
+        "pitch": 5,
+        "formant": 1.035,
+        "belt": "awadh",
+    },
+    "aditya": {  # measured Braj / west
+        "voice": "hi-IN-MadhurNeural",
+        "rate": -11,
+        "pitch": -2,
+        "formant": 0.945,
+        "belt": "braj",
+    },
+    "neelam": {  # Purvanchal energy, not parody
+        "voice": "hi-IN-SwaraNeural",
+        "rate": -6,
+        "pitch": 6,
+        "formant": 1.045,
+        "belt": "purvanchal",
+    },
 }
+
+PHRASE_SPLIT = re.compile(r"(?<=[।?!…])\s+")
 
 
 def probe_sec(path: Path) -> float:
@@ -40,42 +88,203 @@ def probe_sec(path: Path) -> float:
     return float(out.strip())
 
 
-async def synth_one(beat: dict) -> dict:
-    cfg = VOICES[beat["speaker"]]
-    dest = OUT / f"{beat['id']}.mp3"
+def run_ffmpeg(args: list[str]) -> None:
+    subprocess.check_call(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args])
+
+
+def make_silence(dest: Path, ms: int) -> None:
+    run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{ms / 1000:.3f}", str(dest)])
+
+
+def make_breath(dest: Path, seed: int) -> None:
+    rng = random.Random(seed)
+    dur = rng.uniform(0.11, 0.19)
+    vol = rng.uniform(-28.0, -22.5)
+    hp = rng.randint(650, 900)
+    lp = rng.randint(2600, 3400)
+    run_ffmpeg(
+        [
+            "-f",
+            "lavfi",
+            "-i",
+            f"anoisesrc=duration={dur:.3f}:color=pink:sample_rate=24000,highpass=f={hp},lowpass=f={lp},volume={vol:.1f}dB",
+            "-t",
+            f"{dur:.3f}",
+            str(dest),
+        ]
+    )
+
+
+def split_phrases(text: str) -> list[str]:
+    text = text.replace("...", "…")
+    raw = [p.strip() for p in PHRASE_SPLIT.split(text) if p.strip()]
+    merged: list[str] = []
+    for part in raw or [text.strip()]:
+        if merged and len(part.split()) <= 6:
+            merged[-1] = f"{merged[-1]} {part}"
+        else:
+            merged.append(part)
+    phrases: list[str] = []
+    for part in merged:
+        words = part.split()
+        if len(words) <= 18:
+            phrases.append(part)
+            continue
+        buf: list[str] = []
+        for chunk in re.split(r"(?<=[,;])\s+", part):
+            trial = (" ".join(buf + [chunk])).strip()
+            if buf and len(trial.split()) > 16:
+                phrases.append(" ".join(buf).strip())
+                buf = [chunk]
+            else:
+                buf.append(chunk)
+        if buf:
+            phrases.append(" ".join(buf).strip())
+    return [p for p in phrases if p]
+
+
+def rate_str(pct: int) -> str:
+    return f"{pct:+d}%".replace("+", "+") if pct != 0 else "+0%"
+
+
+def pitch_str(hz: int) -> str:
+    return f"{hz:+d}Hz"
+
+
+async def synth_phrase(text: str, voice: str, rate: int, pitch: int, dest: Path) -> None:
     last_err: Exception | None = None
-    for attempt in range(5):
+    for attempt in range(6):
         try:
-            comm = edge_tts.Communicate(beat["text"], cfg["voice"], rate=cfg["rate"])
+            comm = edge_tts.Communicate(text, voice, rate=rate_str(rate), pitch=pitch_str(pitch))
             await comm.save(str(dest))
-            last_err = None
-            break
+            if dest.stat().st_size > 800:
+                last_err = None
+                break
+            last_err = RuntimeError("tiny audio")
         except Exception as err:  # noqa: BLE001 — retry transient Edge closes
             last_err = err
-            await asyncio.sleep(1.5 * (attempt + 1))
+            await asyncio.sleep(1.2 * (attempt + 1))
     if last_err is not None:
         raise last_err
+
+
+def humanize(src: Path, dest: Path, formant: float) -> None:
+    # Pitch/timbre without changing tempo, then a mild compressor so it sits
+    # in a room instead of a news-read chain.
+    f = max(0.92, min(1.08, formant))
+    atempo = 1.0 / f
+    # atempo only accepts 0.5–2.0
+    filt = (
+        f"asetrate=24000*{f:.4f},aresample=24000,atempo={atempo:.4f},"
+        "highpass=f=70,lowpass=f=8200,"
+        "acompressor=threshold=-20dB:ratio=2.2:attack=10:release=90:makeup=1.5,"
+        "loudnorm=I=-16:TP=-1.5:LRA=12"
+    )
+    run_ffmpeg(["-i", str(src), "-af", filt, str(dest)])
+
+
+def concat_wavs(parts: list[Path], dest: Path) -> None:
+    lst = dest.with_suffix(".concat.txt")
+    lines = []
+    for p in parts:
+        lines.append(f"file '{p}'")
+    lst.write_text("\n".join(lines) + "\n")
+    run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1", str(dest)])
+    lst.unlink(missing_ok=True)
+
+
+async def synth_beat(beat: dict, tmp: Path) -> dict:
+    speaker = beat["speaker"]
+    cfg = VOICES[speaker]
+    dest = OUT / f"{beat['id']}.mp3"
+    phrases = split_phrases(beat["text"])
+    rng = random.Random(f"{beat['id']}:{speaker}")
+    interrupt = bool(beat.get("interrupt"))
+    parts: list[Path] = []
+
+    for i, phrase in enumerate(phrases):
+        rate = cfg["rate"] + rng.randint(-3, 2)
+        if interrupt and i == 0:
+            rate += 4  # first overlap phrase leans in
+        pitch = cfg["pitch"] + rng.randint(-1, 2)
+        raw_mp3 = tmp / f"{beat['id']}_p{i}.mp3"
+        raw = tmp / f"{beat['id']}_p{i}.wav"
+        await synth_phrase(phrase, cfg["voice"], rate, pitch, raw_mp3)
+        run_ffmpeg(
+            [
+                "-i",
+                str(raw_mp3),
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                "-af",
+                "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-50dB,"
+                "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-50dB,areverse",
+                str(raw),
+            ]
+        )
+        parts.append(raw)
+
+        last = i == len(phrases) - 1
+        if last:
+            continue
+        # Longer pause after a danda / question; shorter after a comma-split.
+        heavy = phrase.endswith(("।", "?", "!", "…"))
+        gap_ms = rng.randint(120, 200) if heavy else rng.randint(60, 110)
+        if interrupt and i == 0:
+            gap_ms = rng.randint(50, 90)
+        sil = tmp / f"{beat['id']}_s{i}.wav"
+        make_silence(sil, gap_ms)
+        parts.append(sil)
+        if i % 4 == 1:
+            br = tmp / f"{beat['id']}_b{i}.wav"
+            make_breath(br, rng.randint(0, 10_000))
+            parts.append(br)
+        await asyncio.sleep(0.15)
+
+    glued = tmp / f"{beat['id']}_glue.wav"
+    concat_wavs(parts, glued)
+    humanize(glued, dest, float(cfg["formant"]))
     sec = probe_sec(dest)
-    print(f"{beat['id']:4} {beat['speaker']:8} {sec:6.1f}s  {dest.name}", flush=True)
-    return {"id": beat["id"], "speaker": beat["speaker"], "durationSec": round(sec, 2), "src": f"/audio/ep01/{beat['id']}.mp3"}
+    print(f"{beat['id']:4} {speaker:8} {cfg['belt']:11} {sec:6.1f}s  {len(phrases)}phr  {dest.name}", flush=True)
+    return {
+        "id": beat["id"],
+        "speaker": beat["speaker"],
+        "durationSec": round(sec, 2),
+        "src": f"/audio/ep01/{beat['id']}.mp3",
+        "phrases": len(phrases),
+        "belt": cfg["belt"],
+        "voice": cfg["voice"],
+    }
 
 
 async def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
     beats = json.loads(LINES.read_text())
     durations = []
-    for beat in beats:
-        dest = OUT / f"{beat['id']}.mp3"
-        if dest.exists() and dest.stat().st_size > 1000:
-            sec = probe_sec(dest)
-            print(f"{beat['id']:4} skip     {sec:6.1f}s  {dest.name}", flush=True)
-            durations.append({"id": beat["id"], "speaker": beat["speaker"], "durationSec": round(sec, 2), "src": f"/audio/ep01/{beat['id']}.mp3"})
-            continue
-        durations.append(await synth_one(beat))
-        await asyncio.sleep(0.4)
+    with tempfile.TemporaryDirectory(prefix="rangmanch-tts-") as td:
+        tmp = Path(td)
+        for beat in beats:
+            dest = OUT / f"{beat['id']}.mp3"
+            if not FORCE and dest.exists() and dest.stat().st_size > 1000:
+                sec = probe_sec(dest)
+                print(f"{beat['id']:4} skip     {sec:6.1f}s  {dest.name}", flush=True)
+                durations.append(
+                    {
+                        "id": beat["id"],
+                        "speaker": beat["speaker"],
+                        "durationSec": round(sec, 2),
+                        "src": f"/audio/ep01/{beat['id']}.mp3",
+                    }
+                )
+                continue
+            durations.append(await synth_beat(beat, tmp))
+            await asyncio.sleep(0.25)
     (OUT / "durations.json").write_text(json.dumps(durations, ensure_ascii=False, indent=2) + "\n")
     total = sum(d["durationSec"] for d in durations)
-    print(json.dumps({"clips": len(durations), "totalSec": round(total, 1)}, indent=2))
+    print(json.dumps({"clips": len(durations), "totalSec": round(total, 1), "force": FORCE}, indent=2))
 
 
 if __name__ == "__main__":

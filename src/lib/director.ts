@@ -15,7 +15,7 @@ const ACTS: { id: ActId; title: string; clock: string; job: string }[] = [
   { id: "closing", title: "Closing bets + unresolved", clock: "24:30–26:30", job: "Opinion-labelled bets. Source card. AI disclosure." },
 ];
 
-const HINDI_WPM = 105;
+const HINDI_WPM = 88;
 
 function durationFor(text: string, kind: Beat["kind"], interrupt?: boolean, act?: ActId): number {
   const words = text.trim().split(/\s+/).length;
@@ -99,7 +99,7 @@ export function produceEpisode(now = new Date(), audioDurations: Record<string, 
       { id: "AC-Baghpat", name: "Baghpat", district: "Baghpat" },
     ],
     durationSec,
-    language: "बोलचाल की हिंदी (देवनागरी), यूपी की ज़बान; आँकड़ों के नाम अंग्रेज़ी में",
+    language: "बोलचाल की हिंदी — अवध / पूर्वांचल / ब्रज, देवनागरी; आँकड़ों के नाम अंग्रेज़ी में",
     disclosure:
       "This episode is AI-generated commentary performed by four original fictional experts. It is not a deepfake of any living person, not an election advertisement, and not a surrogate for any party. Empirical lines bind to public sources in the index. A human editor must sign before a public ship.",
     electionNotice:

@@ -53,6 +53,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
   const [live, setLive] = useState<SpeakerId[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [heard, setHeard] = useState(false);
+  const [headClock, setHeadClock] = useState(0);
 
   const beat = rundown.beats[idx];
   const firstSrc = rundown.beats[0]?.audioSrc ?? "/audio/ep01/c1.mp3";
@@ -146,6 +147,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
     const onTime = () => {
       if (el.currentTime > 0.15 && !el.paused && !el.muted) setHeard(true);
       const i = idxRef.current;
+      setHeadClock((starts[i] ?? 0) + el.currentTime);
       const current = rundown.beats[i];
       const nxt = rundown.beats[i + 1];
       if (!playingRef.current || !nxt?.interrupt || !nxt.overlapSec) return;
@@ -160,34 +162,26 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
       }
     };
 
-    const onEnded = () => {
-      if (!playingRef.current) return;
-      const i = idxRef.current;
-      if (i >= rundown.beats.length - 1) {
+    const playNextOn = (fromIdx: number, el: HTMLAudioElement) => {
+      if (fromIdx >= rundown.beats.length - 1) {
         setPlaying(false);
         setLive([]);
         return;
       }
-      const nxt = rundown.beats[i + 1];
+      const nxt = rundown.beats[fromIdx + 1];
       const src = nxt.audioSrc;
       if (!src) {
         setError("अगली ऑडियो फ़ाइल नहीं मिली।");
         setPlaying(false);
         return;
       }
-      const other = bRef.current;
-      if (other && nxt.interrupt && !other.paused && other.src.includes(src.replace(/^\//, ""))) {
-        other.pause();
-      }
-      const primary = aRef.current;
-      if (!primary) return;
-      primary.muted = false;
-      primary.volume = 1;
-      primary.src = srcUrl(src);
-      primary.currentTime = 0;
-      void primary.play().then(
+      el.muted = false;
+      el.volume = 1;
+      el.src = srcUrl(src);
+      el.currentTime = 0;
+      void el.play().then(
         () => {
-          setIdx(i + 1);
+          setIdx(fromIdx + 1);
           setLive([nxt.speaker]);
         },
         () => {
@@ -197,6 +191,26 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
       );
     };
 
+    const onEnded = () => {
+      if (!playingRef.current) return;
+      const i = idxRef.current;
+      const nxt = rundown.beats[i + 1];
+      const other = bRef.current;
+      const overlapping =
+        Boolean(nxt?.interrupt && nxt.overlapSec && other && !other.paused && other.currentTime > 0.05);
+      if (overlapping) {
+        setIdx(i + 1);
+        setLive([nxt.speaker]);
+        return;
+      }
+      playNextOn(i, el);
+    };
+
+    const onBEnded = () => {
+      if (!playingRef.current) return;
+      playNextOn(idxRef.current, el);
+    };
+
     const onError = () => {
       setError(`ऑडियो लोड नहीं हुआ: ${el.getAttribute("src") ?? el.src}`);
     };
@@ -204,12 +218,15 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
     el.addEventListener("timeupdate", onTime);
     el.addEventListener("ended", onEnded);
     el.addEventListener("error", onError);
+    const other = bRef.current;
+    other?.addEventListener("ended", onBEnded);
     return () => {
       el.removeEventListener("timeupdate", onTime);
       el.removeEventListener("ended", onEnded);
       el.removeEventListener("error", onError);
+      other?.removeEventListener("ended", onBEnded);
     };
-  }, [rundown.beats]);
+  }, [rundown.beats, starts]);
 
   const t = starts[idx] ?? 0;
   const cite = beat.citations[0];
@@ -237,7 +254,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         <span className="bg-[#b91c1c] text-white px-2 py-0.5 rounded-sm font-bold">LIVE</span>
         <span className="opacity-80 hidden sm:inline">रंगमंच · कड़ी 01</span>
         <span className="opacity-60">
-          {formatClock(t)} / {formatClock(rundown.durationSec)}
+          {formatClock(started ? headClock : t)} / {formatClock(rundown.durationSec)}
         </span>
         {playing && heard && <span className="text-[#86efac] normal-case tracking-normal">आवाज़ चल रही है</span>}
       </div>
@@ -336,7 +353,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         >
           <span className="text-4xl sm:text-5xl font-semibold">चलाएँ</span>
           <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर। बोलचाल की हिंदी। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~23 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
+            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर बैठे। अवध, पूर्वांचल, ब्रज की बोलचाल। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~26 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
           </span>
         </button>
       )}

@@ -48,7 +48,7 @@ export function EpisodeFilm() {
         >
           <span className="text-4xl sm:text-5xl font-semibold">पूरी कड़ी चलाएँ</span>
           <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            कड़ी 01 · ~23 मिनट · बोलचाल की हिंदी · आवाज़ यहीं से चालू होती है। एआई-निर्मित टिप्पणी। कोई डीपफेक नहीं।
+            कड़ी 01 · ~26 मिनट · अवध, पूर्वांचल, ब्रज की बोलचाल · आवाज़ यहीं से चालू होती है। एआई-निर्मित टिप्पणी। कोई डीपफेक नहीं।
           </span>
         </button>
       )}

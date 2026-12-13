@@ -1,6 +1,6 @@
 # Rangmanch
 
-Four original fictional experts sit together at a **newsroom debate desk** and **speak Hindi**. Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men. Cartoon characters. Voiced lines. Not a text dump.
+Four original fictional experts sit together at a **newsroom debate desk** and **speak conversational UP Hindi** (Awadh / Purvanchal / Braj as fits each seat). Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men. Cartoon characters. Human-paced voiced lines, not broadcast TTS. Not a text dump.
 
 This is P0–P1: constitutions, a shared evidence index, a debate director, Hindi TTS stems, a TV-floor UI, and ship-blocker evals. It is **AI-generated commentary**, not an election advertisement.
 
@@ -9,9 +9,10 @@ This is P0–P1: constitutions, a shared evidence index, a debate director, Hind
 ```bash
 npm install
 npm run produce   # writes public/episode-1.json and runs evals
-npm run voices    # Hindi neural TTS into public/audio/ep01 (optional regen)
+pip install -r requirements-voices.txt
+FORCE_VOICES=1 npm run voices   # phrase-level UP-belt Hindi TTS + breath/pace into public/audio/ep01
 npm run produce   # again, to stamp real clip lengths
-npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch (~23 min Hindi)
+npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch (~26 min Hindi)
 ```
 
 On this machine the signed-in editor is a **simulated** viewer (`Dev Viewer`). The published private app uses Cursor sign-in.
