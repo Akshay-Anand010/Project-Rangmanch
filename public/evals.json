@@ -1,6 +1,6 @@
 {
   "episodeId": "ep01-yogi-shah",
-  "ranAt": "2026-12-12T18:51:35.963Z",
+  "ranAt": "2026-12-13T06:06:02.288Z",
   "pass": true,
   "results": [
     {
@@ -49,7 +49,7 @@
       "id": "airtime",
       "name": "Airtime floor + duration band",
       "pass": true,
-      "detail": "Duration 24 min. Director 174.2s, Kavita 352.9s, Sameer 241s, Aditya 285.3s, Neelam 356.6s.",
+      "detail": "Duration 26 min. Director 180.9s, Kavita 352s, Sameer 292.5s, Aditya 306.1s, Neelam 404.2s.",
       "blockers": []
     },
     {

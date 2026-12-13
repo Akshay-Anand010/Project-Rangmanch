@@ -9,6 +9,7 @@
     "lint": "next lint",
     "produce": "tsx src/scripts/produce.ts",
     "voices": "python3 src/scripts/voices.py",
+    "mix-film": "python3 src/scripts/mix_film.py",
     "eval": "tsx src/scripts/produce.ts"
   },
   "dependencies": {
