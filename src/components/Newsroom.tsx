@@ -336,7 +336,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         >
           <span className="text-4xl sm:text-5xl font-semibold">चलाएँ</span>
           <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर। बोलचाल की हिंदी। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है।
+            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर। बोलचाल की हिंदी। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~23 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
           </span>
         </button>
       )}
