@@ -1,6 +1,6 @@
 # Rangmanch
 
-Four original fictional experts sit together at a **newsroom debate desk** and **speak conversational UP Hindi** (Awadh / Purvanchal / Braj as fits each seat). Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men. Cartoon characters. Human-paced voiced lines, not broadcast TTS. Not a text dump.
+Four original fictional experts sit together at a **newsroom debate desk** and **speak conversational UP Hindi** (Awadh / Purvanchal / Braj as fits each seat). Episode 1 is the Yogi Adityanath / Amit Shah **center–state tension inside the BJP**, never performed as those men. Illustrated humans, not living-politician likenesses: **Wav2Lip-class lip sync**, blink, head turns, listening gaze. Human-paced voiced lines, not broadcast TTS. Not a text dump.
 
 This is P0–P1: constitutions, a shared evidence index, a debate director, Hindi TTS stems, a TV-floor UI, and ship-blocker evals. It is **AI-generated commentary**, not an election advertisement.
 
@@ -12,6 +12,8 @@ npm run produce   # writes public/episode-1.json and runs evals
 pip install -r requirements-voices.txt
 FORCE_VOICES=1 npm run voices   # phrase-level UP-belt Hindi TTS + breath/pace into public/audio/ep01
 npm run produce   # again, to stamp real clip lengths
+pip install -r requirements-talking.txt
+npm run talking -- --beats c1,c2 --proof   # Wav2Lip-256 ONNX talking heads (CPU)
 npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch (~26 min Hindi)
 ```
 
@@ -29,7 +31,7 @@ On this machine the signed-in editor is a **simulated** viewer (`Dev Viewer`). T
 | `src/lib/director.ts` | Rundown clock, airtime, script |
 | `src/lib/evals.ts` | Factuality, persona, scrutiny, disclosure |
 
-Characters: Dr. Kavita Banerjee (left), Sameer Khanna (center), Dr. Aditya Sharma (right), Neelam Verma (local geography). Illustrated as initials. No generated faces of living politicians.
+Characters: Dr. Kavita Banerjee (left), Sameer Khanna (center), Dr. Aditya Sharma (right), Neelam Verma (local geography). Original illustrated humans at the desk. Lip-sync is the published **wav2lip-onnx-256** model (Linly-Talker 256 checkpoint). Speech is the UP-belt Hindi stems. The ARTPARK Vaani checkpoint is ASR, not a talking-head, and is not used for visemes. No generated faces of living politicians.
 
 ## License
 
