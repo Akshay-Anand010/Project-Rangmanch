@@ -15,7 +15,7 @@ const ACTS: { id: ActId; title: string; clock: string; job: string }[] = [
   { id: "closing", title: "Closing bets + unresolved", clock: "24:30–26:30", job: "Opinion-labelled bets. Source card. AI disclosure." },
 ];
 
-const HINDI_WPM = 88;
+const HINDI_WPM = 108;
 
 function durationFor(text: string, kind: Beat["kind"], interrupt?: boolean, act?: ActId): number {
   const words = text.trim().split(/\s+/).length;

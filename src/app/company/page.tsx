@@ -18,7 +18,7 @@ export default function CompanyPage() {
         <h1 className="text-3xl mt-1">Four original fictional experts</h1>
         <p className="text-[#3d3832] max-w-2xl">
           They do not impersonate living journalists or politicians. Stance is a lens on the same
-          evidence index. Visuals are initials, never likenesses of public figures.
+          evidence index. Visuals are original illustrated humans, never likenesses of public figures.
         </p>
       </header>
       <div className="grid md:grid-cols-2 gap-4">

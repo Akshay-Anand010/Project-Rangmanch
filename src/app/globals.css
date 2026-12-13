@@ -78,3 +78,27 @@ body {
 .speaker-aditya { --s: var(--right); }
 .speaker-neelam { --s: var(--local); }
 .speaker-director { --s: var(--teal); }
+
+.talk-seat {
+  position: relative;
+  width: 196px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 18px 18px 8px 8px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 70%;
+  transition: transform 380ms ease;
+}
+.talk-seat video {
+  position: absolute;
+  inset: 0;
+  width: 196px;
+  height: 420px;
+  object-fit: cover;
+  object-position: center 12%;
+  pointer-events: none;
+}
+.talk-seat-on {
+  filter: saturate(1.08) contrast(1.04);
+  box-shadow: 0 0 28px rgba(253, 230, 138, 0.28);
+}

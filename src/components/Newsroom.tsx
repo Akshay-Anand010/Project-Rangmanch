@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Rundown, SpeakerId } from "@/lib/types";
 import { formatClock } from "@/lib/director";
+import { TalkingDesk, type TalkClip } from "@/components/TalkingDesk";
 
 const NAMES: Record<SpeakerId, string> = {
   kavita: "कविता",
@@ -19,23 +20,6 @@ const FULL: Record<SpeakerId, string> = {
   neelam: "नीलम वर्मा",
   director: "रंगमंच एंकर",
 };
-
-type Seat = {
-  id: SpeakerId;
-  x: number;
-  hair: string;
-  skin: string;
-  cloth: string;
-  chair: string;
-};
-
-const SEATS: Seat[] = [
-  { id: "kavita", x: 155, hair: "#2a1510", skin: "#d4a574", cloth: "#7f1d1d", chair: "#3f1d1d" },
-  { id: "sameer", x: 405, hair: "#1a1a1a", skin: "#c68642", cloth: "#1e3a5f", chair: "#152536" },
-  { id: "director", x: 655, hair: "#3d2b1f", skin: "#e0b089", cloth: "#164e63", chair: "#0f2f3a" },
-  { id: "aditya", x: 905, hair: "#24180f", skin: "#c68642", cloth: "#3f4a28", chair: "#2a321c" },
-  { id: "neelam", x: 1155, hair: "#4a2c14", skin: "#d4a574", cloth: "#92400e", chair: "#4a2808" },
-];
 
 function srcUrl(path: string) {
   if (path.startsWith("http")) return path;
@@ -54,6 +38,8 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
   const [error, setError] = useState<string | null>(null);
   const [heard, setHeard] = useState(false);
   const [headClock, setHeadClock] = useState(0);
+  const [clipTime, setClipTime] = useState(0);
+  const [overlapTime, setOverlapTime] = useState(0);
 
   const beat = rundown.beats[idx];
   const firstSrc = rundown.beats[0]?.audioSrc ?? "/audio/ep01/c1.mp3";
@@ -147,6 +133,9 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
     const onTime = () => {
       if (el.currentTime > 0.15 && !el.paused && !el.muted) setHeard(true);
       const i = idxRef.current;
+      setClipTime(el.currentTime);
+      const other = bRef.current;
+      setOverlapTime(other && !other.paused ? other.currentTime : 0);
       setHeadClock((starts[i] ?? 0) + el.currentTime);
       const current = rundown.beats[i];
       const nxt = rundown.beats[i + 1];
@@ -230,6 +219,12 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
 
   const t = starts[idx] ?? 0;
   const cite = beat.citations[0];
+  const nxt = rundown.beats[idx + 1];
+  const talking: TalkClip[] = [];
+  if (live.includes(beat.speaker)) talking.push({ id: beat.speaker, beatId: beat.id, time: clipTime });
+  if (nxt && live.includes(nxt.speaker) && nxt.speaker !== beat.speaker) {
+    talking.push({ id: nxt.speaker, beatId: nxt.id, time: overlapTime });
+  }
 
   return (
     <div className="relative h-full min-h-[620px] w-full overflow-hidden bg-[#07080d] text-[#f4efe6] font-devanagari select-none">
@@ -266,50 +261,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         </div>
       </div>
 
-      <svg viewBox="0 0 1400 780" className="absolute inset-0 h-full w-full" role="img" aria-label="न्यूज़ रूम में चार काल्पनिक विशेषज्ञ एक डेस्क पर बैठे हैं">
-        <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#141821" />
-            <stop offset="1" stopColor="#0b0d12" />
-          </linearGradient>
-          <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#6b4a2b" />
-            <stop offset="0.4" stopColor="#4a321c" />
-            <stop offset="1" stopColor="#2a1b10" />
-          </linearGradient>
-          <radialGradient id="spot" cx="50%" cy="30%" r="50%">
-            <stop offset="0" stopColor="#fde68a" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#fde68a" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1400" height="780" fill="url(#wall)" />
-        <rect x="80" y="28" width="1240" height="168" rx="10" fill="#0a1220" stroke="#1e3a5f" strokeWidth="4" />
-        <rect x="96" y="42" width="1208" height="140" rx="6" fill="#102033" />
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <circle key={i} cx={180 + i * 175} cy="22" r="7" fill="#fbbf24" opacity="0.85" />
-        ))}
-        <g opacity="0.45">
-          <rect x="40" y="210" width="70" height="46" rx="4" fill="#1f2937" />
-          <circle cx="75" cy="280" r="18" fill="#111827" />
-          <rect x="1290" y="210" width="70" height="46" rx="4" fill="#1f2937" />
-          <circle cx="1325" cy="280" r="18" fill="#111827" />
-        </g>
-        <ellipse cx="700" cy="760" rx="620" ry="40" fill="#000" opacity="0.45" />
-        <path d="M40 560 C 200 500, 1200 500, 1360 560 L 1360 780 L 40 780 Z" fill="url(#desk)" />
-        <path d="M80 548 C 240 498, 1160 498, 1320 548 L 1288 572 C 1140 532, 260 532, 112 572 Z" fill="#8b5a32" />
-        <text x="700" y="628" textAnchor="middle" fill="#e8c38a" fontSize="22" fontFamily="ui-sans-serif, system-ui" letterSpacing="6">
-          रंगमंच
-        </text>
-        {SEATS.map((seat) => {
-          const on = live.includes(seat.id);
-          return (
-            <g key={seat.id} transform={`translate(${seat.x} 0)`}>
-              {on && <ellipse cx="70" cy="360" rx="110" ry="160" fill="url(#spot)" />}
-              <SeatedCartoon seat={seat} speaking={on} />
-            </g>
-          );
-        })}
-      </svg>
+      <TalkingDesk live={live} talking={talking} playing={playing} />
 
       <div className="absolute bottom-0 inset-x-0 z-30 bg-gradient-to-t from-black via-black/90 to-transparent px-4 pb-3 pt-6">
         <div className="max-w-5xl mx-auto">
@@ -353,7 +305,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         >
           <span className="text-4xl sm:text-5xl font-semibold">चलाएँ</span>
           <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर बैठे। अवध, पूर्वांचल, ब्रज की बोलचाल। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~26 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
+            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर बात कर रहे हैं। होंठ, पलक, सर — अवध, पूर्वांचल, ब्रज की बोलचाल। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~26 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
           </span>
         </button>
       )}
@@ -361,48 +313,3 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
   );
 }
 
-function SeatedCartoon({ seat, speaking }: { seat: Seat; speaking: boolean }) {
-  const mouth = speaking ? 11 : 3;
-  const isWoman = seat.id === "kavita" || seat.id === "neelam";
-  return (
-    <g className={speaking ? "origin-center animate-pulse" : undefined} style={{ transformBox: "fill-box" }}>
-      <rect x="28" y="390" width="84" height="130" rx="10" fill={seat.chair} />
-      <ellipse cx="70" cy="500" rx="58" ry="22" fill={seat.cloth} />
-      <rect x="32" y="400" width="76" height="110" rx="18" fill={seat.cloth} />
-      <rect x="18" y="470" width="36" height="18" rx="8" fill={seat.skin} />
-      <rect x="86" y="470" width="36" height="18" rx="8" fill={seat.skin} />
-      <circle cx="70" cy="348" r="42" fill={seat.skin} />
-      {isWoman ? (
-        <path d="M28 348 C 28 300, 112 300, 112 348 L 108 390 Q 70 410 32 390 Z" fill={seat.hair} />
-      ) : (
-        <path d="M32 330 C 40 300, 100 300, 108 330 L 110 348 Q 70 338 30 348 Z" fill={seat.hair} />
-      )}
-      {seat.id === "aditya" && <path d="M48 368 Q 70 382 92 368 Q 70 390 48 368" fill="#3f2a1a" />}
-      {seat.id === "sameer" && (
-        <g stroke="#111" strokeWidth="2" fill="none">
-          <circle cx="56" cy="348" r="9" />
-          <circle cx="84" cy="348" r="9" />
-          <path d="M65 348 H75" />
-        </g>
-      )}
-      {seat.id === "kavita" && (
-        <g stroke="#111" strokeWidth="1.6" fill="none">
-          <circle cx="56" cy="348" r="8" />
-          <circle cx="84" cy="348" r="8" />
-          <path d="M64 348 H76" />
-        </g>
-      )}
-      <ellipse cx="56" cy="346" rx="4" ry="5" fill="#1a1310" />
-      <ellipse cx="84" cy="346" rx="4" ry="5" fill="#1a1310" />
-      <ellipse cx="70" cy="372" rx="10" ry={mouth} fill="#4a1c1c" />
-      {speaking && (
-        <text x="70" y="318" textAnchor="middle" fill="#fbbf24" fontSize="18">
-          ●
-        </text>
-      )}
-      <text x="70" y="548" textAnchor="middle" fill="#f4efe6" fontSize="13" fontFamily="Noto Sans Devanagari, sans-serif">
-        {NAMES[seat.id]}
-      </text>
-    </g>
-  );
-}

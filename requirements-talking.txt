@@ -1,0 +1,8 @@
+onnxruntime>=1.17
+opencv-python-headless>=4.9
+numpy
+librosa
+scipy
+tqdm
+soundfile
+pillow
