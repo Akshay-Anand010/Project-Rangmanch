@@ -46,3 +46,4 @@ __pycache__/
 # Wav2Lip 256 ONNX (~205MB). YuNet stays in tools/models.
 /.cache/
 tools/checkpoints/
+public/audio/ep01/mix.m4a

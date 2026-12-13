@@ -218,7 +218,19 @@ def wav2lip_frames(portrait: np.ndarray, wav: np.ndarray, fps: float = FPS) -> l
         pred = (pred.transpose(1, 2, 0) * 255.0).clip(0, 255).astype(np.uint8)
         pred = cv2.resize(pred, (x2 - x1, y2 - y1))
         canvas = portrait.copy()
-        canvas[y1:y2, x1:x2] = pred
+        roi = canvas[y1:y2, x1:x2]
+        hh, ww = pred.shape[:2]
+        mask = np.zeros((hh, ww), np.float32)
+        cv2.ellipse(mask, (ww // 2, int(hh * 0.68)), (int(ww * 0.36), int(hh * 0.28)), 0, 0, 360, 1.0, -1)
+        mask = cv2.GaussianBlur(mask, (51, 51), 0)
+        # Match mouth lighting to the still so the paste is not a grey patch.
+        ref = roi[int(hh * 0.55) : int(hh * 0.9), int(ww * 0.25) : int(ww * 0.75)]
+        if ref.size:
+            scale = (np.median(ref.reshape(-1, 3), axis=0) + 1) / (np.median(pred[int(hh * 0.55) : int(hh * 0.9), int(ww * 0.25) : int(ww * 0.75)].reshape(-1, 3), axis=0) + 1)
+            pred = np.clip(pred.astype(np.float32) * scale, 0, 255).astype(np.uint8)
+        m = mask[..., None]
+        blended = pred.astype(np.float32) * m + roi.astype(np.float32) * (1.0 - m)
+        canvas[y1:y2, x1:x2] = blended.clip(0, 255).astype(np.uint8)
         frames.append(canvas)
     return frames
 

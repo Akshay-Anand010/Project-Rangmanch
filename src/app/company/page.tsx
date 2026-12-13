@@ -26,12 +26,11 @@ export default function CompanyPage() {
           const pack = PROMPT_PACKS.find((p) => p.id === c.id);
           return (
             <article key={c.id} className="bg-[#fffaf2] border border-[#d8cfc0] rounded-[14px] p-5" style={{ borderTop: `4px solid ${COLORS[c.stance]}` }}>
-              <div
-                className="w-11 h-11 rounded-full grid place-items-center text-white font-sans-ui font-bold text-sm mb-3"
-                style={{ background: COLORS[c.stance] }}
-              >
-                {c.initials}
-              </div>
+              <img
+                src={`/avatars/${c.id}.jpg`}
+                alt=""
+                className="w-16 h-16 rounded-full object-cover object-[center_18%] mb-3 border border-[#d8cfc0]"
+              />
               <p className="kicker font-sans-ui" style={{ color: COLORS[c.stance] }}>
                 {c.role}
               </p>

@@ -19,55 +19,37 @@
       "id": "c1",
       "speaker": "director",
       "durationSec": 21.22,
-      "src": "/audio/ep01/c1.mp3",
-      "phrases": 9,
-      "belt": "awadh",
-      "voice": "hi-IN-MadhurNeural"
+      "src": "/audio/ep01/c1.mp3"
     },
     {
       "id": "c2",
       "speaker": "neelam",
       "durationSec": 23.02,
-      "src": "/audio/ep01/c2.mp3",
-      "phrases": 8,
-      "belt": "purvanchal",
-      "voice": "hi-IN-SwaraNeural"
+      "src": "/audio/ep01/c2.mp3"
     },
     {
       "id": "f2",
       "speaker": "kavita",
       "durationSec": 14.71,
-      "src": "/audio/ep01/f2.mp3",
-      "phrases": 6,
-      "belt": "awadh",
-      "voice": "hi-IN-SwaraNeural"
+      "src": "/audio/ep01/f2.mp3"
     },
     {
       "id": "f3",
       "speaker": "sameer",
       "durationSec": 16.68,
-      "src": "/audio/ep01/f3.mp3",
-      "phrases": 5,
-      "belt": "awadh",
-      "voice": "hi-IN-MadhurNeural"
+      "src": "/audio/ep01/f3.mp3"
     },
     {
       "id": "f4",
       "speaker": "aditya",
       "durationSec": 17.54,
-      "src": "/audio/ep01/f4.mp3",
-      "phrases": 5,
-      "belt": "braj",
-      "voice": "hi-IN-MadhurNeural"
+      "src": "/audio/ep01/f4.mp3"
     },
     {
       "id": "f5",
       "speaker": "neelam",
       "durationSec": 11.88,
-      "src": "/audio/ep01/f5.mp3",
-      "phrases": 5,
-      "belt": "purvanchal",
-      "voice": "hi-IN-SwaraNeural"
+      "src": "/audio/ep01/f5.mp3"
     }
   ],
   "model": "wav2lip-onnx-256"

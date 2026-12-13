@@ -22,7 +22,7 @@
   "editorSignoff": {
     "name": "Studio (P1 text gate)",
     "role": "episode producer",
-    "at": "2026-12-13T11:34:31.761Z"
+    "at": "2026-12-13T11:43:53.517Z"
   },
   "acts": [
     {
@@ -96,7 +96,7 @@
       "act": "cold_open",
       "speaker": "director",
       "kind": "empirical",
-      "shot": "न्यूज़ रूम। चार काल्पनिक कार्टून मेहमान एक डेस्क पर। कोई असली नेता का चेहरा नहीं।",
+      "shot": "न्यूज़ रूम। चार काल्पनिक विशेषज्ञ और एंकर एक डेस्क पर। कोई असली नेता का चेहरा नहीं।",
       "object": "15 नवम्बर 2026 का संयुक्त खंडन — 209 उम्मीदवारों की अफ़वाह",
       "lowerThird": "आज की चीज़ · एक लेटरहेड, लिस्ट नहीं",
       "caption": "सदन 403। सरकार 202। अफ़वाह 209।",
@@ -150,7 +150,7 @@
       "act": "frame",
       "speaker": "director",
       "kind": "disclosure",
-      "shot": "चार कार्टून पोर्ट्रेट। एआई बग स्क्रीन पर।",
+      "shot": "चार मूल काल्पनिक विशेषज्ञ। एआई बग स्क्रीन पर।",
       "lowerThird": "रंगमंच · कड़ी 01 · एआई-निर्मित टिप्पणी",
       "caption": "काल्पनिक विशेषज्ञ। कोई डीपफेक नहीं।",
       "audioSrc": "/audio/ep01/f1.mp3",
@@ -1051,7 +1051,7 @@
     "neelam": 381.3
   },
   "unresolved": "2027 की टिकट लिस्ट कौन छापता है, और मतदाता-सूची के दावे दिल्ली के ख़िलाफ़ बनेंगे या कैडर के ख़िलाफ़।",
-  "producedAt": "2026-12-13T11:34:31.761Z",
+  "producedAt": "2026-12-13T11:43:53.517Z",
   "directorNotes": [
     "Opening mark long: kavita 60.94s",
     "Constitutions loaded: Dr. Kavita Banerjee; Sameer Khanna; Dr. Aditya Sharma; Neelam Verma.",
