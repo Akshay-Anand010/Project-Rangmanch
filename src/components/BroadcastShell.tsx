@@ -3,6 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const LINKS = [
+  ["/", "फ़्लोर"],
+  ["/watch", "पूरी कड़ी"],
+  ["/company", "मंडली"],
+  ["/sources", "सबूत"],
+  ["/script", "पटकथा"],
+  ["/evals", "मूल्यांकन"],
+] as const;
+
 export function BroadcastShell({
   children,
   viewerLabel,
@@ -13,7 +22,7 @@ export function BroadcastShell({
   simulated: boolean;
 }) {
   const path = usePathname();
-  const floor = path === "/";
+  const floor = path === "/" || path === "/watch";
 
   return (
     <div className={floor ? "h-dvh overflow-hidden bg-[#07080d] text-[#f4efe6] flex flex-col" : "min-h-screen flex flex-col"}>
@@ -28,13 +37,7 @@ export function BroadcastShell({
       </div>
       {floor ? (
         <div className="absolute top-9 right-2 z-40 max-w-[46%] flex flex-wrap justify-end gap-1 font-sans-ui text-[10px] sm:text-[11px]">
-          {[
-            ["/", "फ़्लोर"],
-            ["/company", "मंडली"],
-            ["/sources", "सबूत"],
-            ["/script", "पटकथा"],
-            ["/evals", "मूल्यांकन"],
-          ].map(([href, label]) => (
+          {LINKS.map(([href, label]) => (
             <Link key={href} href={href} className="px-1.5 py-0.5 rounded bg-black/55 text-white no-underline border border-white/20">
               {label}
             </Link>
@@ -48,13 +51,7 @@ export function BroadcastShell({
               <div className="text-lg sm:text-xl leading-tight">न्यूज़ रूम</div>
             </Link>
             <nav className="font-sans-ui text-[12px] sm:text-[13px] flex flex-wrap justify-end gap-1">
-              {[
-                ["/", "फ़्लोर"],
-                ["/company", "मंडली"],
-                ["/sources", "सबूत"],
-                ["/script", "पटकथा"],
-                ["/evals", "मूल्यांकन"],
-              ].map(([href, label]) => (
+              {LINKS.map(([href, label]) => (
                 <Link
                   key={href}
                   href={href}

@@ -11,7 +11,7 @@ npm install
 npm run produce   # writes public/episode-1.json and runs evals
 npm run voices    # Hindi neural TTS into public/audio/ep01 (optional regen)
 npm run produce   # again, to stamp real clip lengths
-npm run dev       # http://127.0.0.1:3000  — click चलाएँ to hear the desk
+npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch (~23 min Hindi)
 ```
 
 On this machine the signed-in editor is a **simulated** viewer (`Dev Viewer`). The published private app uses Cursor sign-in.

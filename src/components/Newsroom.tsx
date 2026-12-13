@@ -37,20 +37,25 @@ const SEATS: Seat[] = [
   { id: "neelam", x: 1155, hair: "#4a2c14", skin: "#d4a574", cloth: "#92400e", chair: "#4a2808" },
 ];
 
+function srcUrl(path: string) {
+  if (path.startsWith("http")) return path;
+  return path;
+}
+
 export function Newsroom({ rundown }: { rundown: Rundown }) {
+  const aRef = useRef<HTMLAudioElement>(null);
+  const bRef = useRef<HTMLAudioElement>(null);
+  const idxRef = useRef(0);
+  const playingRef = useRef(false);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [live, setLive] = useState<SpeakerId[]>([]);
-  const [muted, setMuted] = useState(false);
-  const aRef = useRef<HTMLAudioElement | null>(null);
-  const bRef = useRef<HTMLAudioElement | null>(null);
-  const overlapArmed = useRef(false);
-  const skipReload = useRef(false);
-  const idxRef = useRef(0);
-  const playingRef = useRef(false);
+  const [error, setError] = useState<string | null>(null);
+  const [heard, setHeard] = useState(false);
 
   const beat = rundown.beats[idx];
+  const firstSrc = rundown.beats[0]?.audioSrc ?? "/audio/ep01/c1.mp3";
   idxRef.current = idx;
   playingRef.current = playing;
 
@@ -64,62 +69,98 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
     return s;
   }, [rundown.beats]);
 
-  useEffect(() => {
-    aRef.current = new Audio();
-    bRef.current = new Audio();
-    aRef.current.preload = "auto";
-    bRef.current.preload = "auto";
-    return () => {
-      aRef.current?.pause();
-      bRef.current?.pause();
-    };
-  }, []);
+  async function unlockAudio() {
+    try {
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AC) {
+        const ctx = new AC();
+        if (ctx.state === "suspended") await ctx.resume();
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      }
+    } catch {
+      /* click-unlock only */
+    }
+  }
 
-  useEffect(() => {
-    if (aRef.current) aRef.current.muted = muted;
-    if (bRef.current) bRef.current.muted = muted;
-  }, [muted]);
-
-  useEffect(() => {
-    if (!playing) {
-      aRef.current?.pause();
-      bRef.current?.pause();
+  async function startShow() {
+    setError(null);
+    setStarted(true);
+    const el = aRef.current;
+    const src = rundown.beats[0]?.audioSrc;
+    if (!el || !src) {
+      setError("ऑडियो फ़ाइल नहीं मिली।");
       return;
     }
-    const current = rundown.beats[idx];
-    const audio = aRef.current;
-    if (!audio || !current.audioSrc) return;
-
-    const alreadyPlaying = skipReload.current;
-    skipReload.current = false;
-    overlapArmed.current = false;
-    if (!alreadyPlaying) {
-      audio.src = current.audioSrc;
-      audio.currentTime = 0;
-      setLive([current.speaker]);
-      void audio.play().catch(() => setPlaying(false));
-    } else {
-      setLive((prev) => (prev.includes(current.speaker) ? prev.filter((s) => s === current.speaker) : [current.speaker]));
+    try {
+      el.muted = false;
+      el.defaultMuted = false;
+      el.volume = 1;
+      if (el.getAttribute("src") !== src) el.src = srcUrl(src);
+      el.currentTime = 0;
+      const playingNow = el.play();
+      void unlockAudio();
+      await playingNow;
+      setPlaying(true);
+      setIdx(0);
+      setLive([rundown.beats[0].speaker]);
+      setHeard(true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "blocked";
+      setError(`आवाज़ नहीं चली (${msg})। एक बार और चलाएँ दबाएँ।`);
+      setPlaying(false);
     }
+  }
+
+  async function toggle() {
+    const el = aRef.current;
+    if (!el) return;
+    if (playing) {
+      el.pause();
+      bRef.current?.pause();
+      setPlaying(false);
+      return;
+    }
+    await unlockAudio();
+    try {
+      el.muted = false;
+      el.volume = 1;
+      await el.play();
+      bRef.current?.play().catch(() => undefined);
+      setPlaying(true);
+      setError(null);
+    } catch {
+      setError("आवाज़ रुक गई। चलाएँ फिर दबाएँ।");
+    }
+  }
+
+  useEffect(() => {
+    const el = aRef.current;
+    if (!el) return;
 
     const onTime = () => {
-      const nxt = rundown.beats[idxRef.current + 1];
-      if (!nxt?.interrupt || !nxt.overlapSec || overlapArmed.current) return;
-      const remain = (audio.duration || current.durationSec) - audio.currentTime;
-      if (remain <= nxt.overlapSec + 0.05) {
-        overlapArmed.current = true;
+      if (el.currentTime > 0.15 && !el.paused && !el.muted) setHeard(true);
+      const i = idxRef.current;
+      const current = rundown.beats[i];
+      const nxt = rundown.beats[i + 1];
+      if (!playingRef.current || !nxt?.interrupt || !nxt.overlapSec) return;
+      const remain = (el.duration || current.durationSec) - el.currentTime;
+      if (remain <= nxt.overlapSec + 0.08 && nxt.audioSrc && bRef.current && bRef.current.paused) {
         const other = bRef.current;
-        if (other && nxt.audioSrc) {
-          other.src = nxt.audioSrc;
-          other.currentTime = 0;
-          setLive([current.speaker, nxt.speaker]);
-          void other.play().catch(() => undefined);
-        }
+        other.muted = false;
+        other.volume = 0.9;
+        other.src = srcUrl(nxt.audioSrc);
+        void other.play().catch(() => undefined);
+        setLive([current.speaker, nxt.speaker]);
       }
     };
+
     const onEnded = () => {
-      audio.removeEventListener("timeupdate", onTime);
-      audio.removeEventListener("ended", onEnded);
       if (!playingRef.current) return;
       const i = idxRef.current;
       if (i >= rundown.beats.length - 1) {
@@ -128,41 +169,77 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
         return;
       }
       const nxt = rundown.beats[i + 1];
-      if (overlapArmed.current && nxt?.interrupt) {
-        aRef.current?.pause();
-        const swap = aRef.current;
-        aRef.current = bRef.current;
-        bRef.current = swap;
-        overlapArmed.current = false;
-        skipReload.current = true;
-        setIdx(i + 1);
+      const src = nxt.audioSrc;
+      if (!src) {
+        setError("अगली ऑडियो फ़ाइल नहीं मिली।");
+        setPlaying(false);
         return;
       }
-      setIdx(i + 1);
+      const other = bRef.current;
+      if (other && nxt.interrupt && !other.paused && other.src.includes(src.replace(/^\//, ""))) {
+        other.pause();
+      }
+      const primary = aRef.current;
+      if (!primary) return;
+      primary.muted = false;
+      primary.volume = 1;
+      primary.src = srcUrl(src);
+      primary.currentTime = 0;
+      void primary.play().then(
+        () => {
+          setIdx(i + 1);
+          setLive([nxt.speaker]);
+        },
+        () => {
+          setError("अगली पंक्ति नहीं चली। चलो दबाएँ।");
+          setPlaying(false);
+        },
+      );
     };
-    audio.addEventListener("timeupdate", onTime);
-    audio.addEventListener("ended", onEnded);
+
+    const onError = () => {
+      setError(`ऑडियो लोड नहीं हुआ: ${el.getAttribute("src") ?? el.src}`);
+    };
+
+    el.addEventListener("timeupdate", onTime);
+    el.addEventListener("ended", onEnded);
+    el.addEventListener("error", onError);
     return () => {
-      audio.removeEventListener("timeupdate", onTime);
-      audio.removeEventListener("ended", onEnded);
+      el.removeEventListener("timeupdate", onTime);
+      el.removeEventListener("ended", onEnded);
+      el.removeEventListener("error", onError);
     };
-  }, [playing, idx, rundown.beats]);
+  }, [rundown.beats]);
 
   const t = starts[idx] ?? 0;
   const cite = beat.citations[0];
 
-  function startShow() {
-    setStarted(true);
-    setPlaying(true);
-  }
-
   return (
     <div className="relative h-full min-h-[620px] w-full overflow-hidden bg-[#07080d] text-[#f4efe6] font-devanagari select-none">
+      <audio
+        ref={aRef}
+        data-testid="newsroom-audio-a"
+        preload="auto"
+        playsInline
+        src={firstSrc}
+        className="absolute w-0 h-0 opacity-0 pointer-events-none"
+      />
+      <audio
+        ref={bRef}
+        data-testid="newsroom-audio-b"
+        preload="auto"
+        playsInline
+        className="absolute w-0 h-0 opacity-0 pointer-events-none"
+      />
+
       <div className="absolute inset-0 newsroom-bg" />
       <div className="absolute left-3 top-3 z-20 flex items-center gap-2 font-sans-ui text-[11px] tracking-widest">
         <span className="bg-[#b91c1c] text-white px-2 py-0.5 rounded-sm font-bold">LIVE</span>
         <span className="opacity-80 hidden sm:inline">रंगमंच · कड़ी 01</span>
-        <span className="opacity-60">{formatClock(t)} / {formatClock(rundown.durationSec)}</span>
+        <span className="opacity-60">
+          {formatClock(t)} / {formatClock(rundown.durationSec)}
+        </span>
+        {playing && heard && <span className="text-[#86efac] normal-case tracking-normal">आवाज़ चल रही है</span>}
       </div>
 
       <div className="absolute left-1/2 top-[4.5%] z-10 w-[min(92%,920px)] -translate-x-1/2">
@@ -224,9 +301,7 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
               {beat.lowerThird}
             </div>
           )}
-          <p className="text-[clamp(1.05rem,2.4vw,1.55rem)] leading-snug font-medium">
-            {beat.caption ?? beat.text}
-          </p>
+          <p className="text-[clamp(1.05rem,2.4vw,1.55rem)] leading-snug font-medium">{beat.caption ?? beat.text}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2 font-sans-ui text-[12px] text-[#d6d3d1]">
             <span className={beat.kind === "opinion" ? "text-[#fbbf24]" : ""}>
               {FULL[beat.speaker]}
@@ -234,23 +309,17 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
             </span>
             {cite && <span className="opacity-80 truncate max-w-[min(100%,42rem)]">स्रोत: {cite.onScreen}</span>}
           </div>
+          {error && <p className="mt-2 text-[#fca5a5] font-sans-ui text-[13px]">{error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {!started ? (
-              <button type="button" className="px-5 py-2 rounded-md bg-[#fbbf24] text-black font-semibold" onClick={startShow}>
+              <button type="button" className="px-5 py-2 rounded-md bg-[#fbbf24] text-black font-semibold" onClick={() => void startShow()}>
                 चलाएँ — हिंदी में सुनो
               </button>
             ) : (
-              <button
-                type="button"
-                className="px-5 py-2 rounded-md bg-[#fbbf24] text-black font-semibold"
-                onClick={() => setPlaying((p) => !p)}
-              >
+              <button type="button" className="px-5 py-2 rounded-md bg-[#fbbf24] text-black font-semibold" onClick={() => void toggle()}>
                 {playing ? "रोको" : "चलो"}
               </button>
             )}
-            <button type="button" className="px-3 py-2 rounded-md border border-white/30" onClick={() => setMuted((m) => !m)}>
-              {muted ? "आवाज़ चालू" : "मूक"}
-            </button>
             <span className="self-center opacity-70">
               {NAMES[beat.speaker]} बोल रहे हैं · {idx + 1}/{rundown.beats.length}
             </span>
@@ -261,12 +330,13 @@ export function Newsroom({ rundown }: { rundown: Rundown }) {
       {!started && (
         <button
           type="button"
-          onClick={startShow}
+          data-testid="start-overlay"
+          onClick={() => void startShow()}
           className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/45 backdrop-blur-[1px]"
         >
           <span className="text-4xl sm:text-5xl font-semibold">चलाएँ</span>
           <span className="mt-3 max-w-md text-center text-sm sm:text-base opacity-90 px-4">
-            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर। बोलचाल की हिंदी। कोई जीवित नेता नहीं।
+            न्यूज़ रूम। चार काल्पनिक विशेषज्ञ एक डेस्क पर। बोलचाल की हिंदी। कोई जीवित नेता नहीं। आवाज़ यहीं से चालू होती है। पूरी फ़िल्म (~23 मिनट) के लिए ऊपर पूरी कड़ी खोलें।
           </span>
         </button>
       )}
@@ -308,7 +378,7 @@ function SeatedCartoon({ seat, speaking }: { seat: Seat; speaking: boolean }) {
       <ellipse cx="56" cy="346" rx="4" ry="5" fill="#1a1310" />
       <ellipse cx="84" cy="346" rx="4" ry="5" fill="#1a1310" />
       <ellipse cx="70" cy="372" rx="10" ry={mouth} fill="#4a1c1c" />
-                  {speaking && (
+      {speaking && (
         <text x="70" y="318" textAnchor="middle" fill="#fbbf24" fontSize="18">
           ●
         </text>
