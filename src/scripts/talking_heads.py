@@ -39,7 +39,8 @@ CACHE = Path.home() / ".cache" / "rangmanch"
 WAV2LIP_URL = "https://github.com/instant-high/wav2lip-onnx-256/releases/download/v1.0.0/wav2lip_256.onnx"
 YUNET_URL = "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
 
-FPS = 12.5
+# Native Wav2Lip rate. 12.5 fps smeared Hindi visemes across 80 ms.
+FPS = 25.0
 IMG_SIZE = 256
 MEL_STEP = 16
 SR = 16000
@@ -124,14 +125,19 @@ def load_wav(path: Path, max_sec: float | None = None) -> np.ndarray:
 
 
 def face_crop(bgr: np.ndarray, face: np.ndarray) -> tuple[np.ndarray, tuple[int, int, int, int]]:
+    """Tight box so the mouth sits in the lower half Wav2Lip actually generates.
+
+    Official pads are [0, 10, 0, 0]. Extra forehead/chest padding put the lips
+    on the 50% mask line, so the model painted the neck and left the mouth still.
+    """
     h, w = bgr.shape[:2]
-    x, y, fw, fh = face[:4]
-    pad_y2 = int(fh * 0.18)
-    pad_x = int(fw * 0.08)
-    x1 = max(0, int(x - pad_x))
-    y1 = max(0, int(y - int(fh * 0.08)))
-    x2 = min(w, int(x + fw + pad_x))
-    y2 = min(h, int(y + fh + pad_y2))
+    x, y, fw, fh = (float(v) for v in face[:4])
+    pady2 = max(10, int(round(fh * 0.04)))
+    padx = max(0, int(round(fw * 0.02)))
+    y1 = max(0, int(round(y)))
+    y2 = min(h, int(round(y + fh)) + pady2)
+    x1 = max(0, int(round(x)) - padx)
+    x2 = min(w, int(round(x + fw)) + padx)
     return bgr[y1:y2, x1:x2], (y1, y2, x1, x2)
 
 
@@ -169,7 +175,8 @@ def blink_amount(t: float, seed: float) -> float:
 def warp_live(frame: np.ndarray, t: float, speaking: bool, look_deg: float, seed: float) -> np.ndarray:
     h, w = frame.shape[:2]
     breathe = 1.0 + 0.006 * math.sin(t * 2.1 + seed)
-    nod = (0.9 * math.sin(t * 6.2 + seed) if speaking else 0.45 * math.sin(t * 1.4 + seed))
+    # Keep talk-frame warp tiny so Wav2Lip pixels are not smeared off the audio.
+    nod = (0.22 * math.sin(t * 2.4 + seed) if speaking else 0.45 * math.sin(t * 1.4 + seed))
     sway = 0.55 * math.sin(t * 0.9 + seed * 2) + look_deg * 0.08
     lean = 1.1 if speaking else 0.0
     M = cv2.getRotationMatrix2D((w / 2, h * 0.42), sway + nod * 0.15, breathe)
@@ -222,6 +229,10 @@ def pipe_writer(dest: Path, w: int, h: int, fps: float, audio: Path | None, crf:
         "veryfast",
         "-crf",
         str(crf),
+        "-r",
+        str(fps),
+        "-fps_mode",
+        "cfr",
         "-movflags",
         "+faststart",
         str(dest),
@@ -229,81 +240,64 @@ def pipe_writer(dest: Path, w: int, h: int, fps: float, audio: Path | None, crf:
     return subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 
-def _feather_mouth(portrait: np.ndarray, pred: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
+def _paste_face(portrait: np.ndarray, pred: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
+    """Official Wav2Lip paste: predicted face pixels, 4px edge only.
+
+    Interior is 100% the model (mouth must not mix with the still's closed lips).
+    """
     y1, y2, x1, x2 = box
     canvas = portrait.copy()
+    hh, ww = y2 - y1, x2 - x1
+    if pred.shape[0] != hh or pred.shape[1] != ww:
+        pred = cv2.resize(pred, (ww, hh), interpolation=cv2.INTER_CUBIC)
     roi = canvas[y1:y2, x1:x2]
-    hh, ww = pred.shape[:2]
-    mask = np.zeros((hh, ww), np.float32)
-    cv2.ellipse(mask, (ww // 2, int(hh * 0.68)), (int(ww * 0.36), int(hh * 0.28)), 0, 0, 360, 1.0, -1)
-    mask = cv2.GaussianBlur(mask, (51, 51), 0)
-    ref = roi[int(hh * 0.55) : int(hh * 0.9), int(ww * 0.25) : int(ww * 0.75)]
-    if ref.size:
-        scale = (np.median(ref.reshape(-1, 3), axis=0) + 1) / (
-            np.median(pred[int(hh * 0.55) : int(hh * 0.9), int(ww * 0.25) : int(ww * 0.75)].reshape(-1, 3), axis=0) + 1
-        )
-        pred = np.clip(pred.astype(np.float32) * scale, 0, 255).astype(np.uint8)
+    mask = np.ones((hh, ww), np.float32)
+    edge = 4
+    ramp = np.linspace(0.0, 1.0, edge, dtype=np.float32)
+    mask[:edge, :] *= ramp[:, None]
+    mask[-edge:, :] *= ramp[::-1, None]
+    mask[:, :edge] *= ramp
+    mask[:, -edge:] *= ramp[::-1]
     m = mask[..., None]
     blended = pred.astype(np.float32) * m + roi.astype(np.float32) * (1.0 - m)
     canvas[y1:y2, x1:x2] = blended.clip(0, 255).astype(np.uint8)
     return canvas
 
 
-def wav2lip_frames(portrait: np.ndarray, wav: np.ndarray, fps: float = FPS):
-    """Yield lip-synced frames. Mouth is feathered onto the still, not a hard square."""
+def wav2lip_frames(portrait: np.ndarray, wav: np.ndarray, fps: float = FPS, n_frames: int | None = None):
+    """Yield one lip-synced frame per video tick, locked to the stem clock."""
     face = yunet_detect(portrait)
     crop, box = face_crop(portrait, face)
     y1, y2, x1, x2 = box
     mel = melspectrogram(wav)
+    if n_frames is None:
+        n_frames = int(round(len(wav) / SR * fps))
+    n_frames = max(1, n_frames)
     chunks = []
-    step = 80.0 / fps
-    i = 0
-    while True:
-        start = int(i * step)
-        if start + MEL_STEP > mel.shape[1]:
-            chunks.append(mel[:, max(0, mel.shape[1] - MEL_STEP) :])
-            break
-        chunks.append(mel[:, start : start + MEL_STEP])
-        i += 1
+    for i in range(n_frames):
+        # Official Wav2Lip index: 80 mel hops / second, not int(i * 80/fps) rounded early.
+        start = int(80.0 * (i / float(fps)))
+        if start + MEL_STEP <= mel.shape[1]:
+            chunk = mel[:, start : start + MEL_STEP]
+        else:
+            chunk = mel[:, max(0, mel.shape[1] - MEL_STEP) :]
+        if chunk.shape[1] < MEL_STEP:
+            pad = np.repeat(chunk[:, -1:], MEL_STEP - chunk.shape[1], axis=1) if chunk.size else np.zeros((mel.shape[0], MEL_STEP), np.float32)
+            chunk = np.concatenate([chunk, pad], axis=1) if chunk.size else pad
+        chunks.append(chunk)
     session = w2l_session()
-    face_r = cv2.resize(crop, (IMG_SIZE, IMG_SIZE))
-    batch = 4
-    for b0 in tqdm(range(0, len(chunks), batch), desc="wav2lip", leave=False):
-        group = chunks[b0 : b0 + batch]
-        videos = []
-        mels = []
-        for chunk in group:
-            if chunk.shape[1] < MEL_STEP:
-                pad = np.repeat(chunk[:, -1:], MEL_STEP - chunk.shape[1], axis=1)
-                chunk = np.concatenate([chunk, pad], axis=1)
-            img = face_r.copy()
-            masked = img.copy()
-            masked[IMG_SIZE // 2 :] = 0
-            stacked = np.concatenate([masked, img], axis=2).astype(np.float32) / 255.0
-            videos.append(stacked.transpose(2, 0, 1))
-            mels.append(chunk.astype(np.float32)[None, ...])
-        try:
-            pred_b = session.run(
-                None,
-                {
-                    "mel_spectrogram": np.stack(mels, axis=0),
-                    "video_frames": np.stack(videos, axis=0),
-                },
-            )[0]
-        except Exception:
-            pred_b = []
-            for mel_in, video in zip(mels, videos):
-                pred_b.append(
-                    session.run(
-                        None,
-                        {"mel_spectrogram": mel_in[None, ...], "video_frames": video[None, ...]},
-                    )[0][0]
-                )
-            pred_b = np.stack(pred_b, axis=0)
-        for pred in pred_b:
-            pred = (pred.transpose(1, 2, 0) * 255.0).clip(0, 255).astype(np.uint8)
-            pred = cv2.resize(pred, (x2 - x1, y2 - y1))
-            yield _feather_mouth(portrait, pred, box)
+    # Model is exported with batch=1. Feeding 8 silently failed and fell back anyway.
+    face_r = cv2.resize(crop, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_CUBIC)
+    masked = face_r.copy()
+    masked[IMG_SIZE // 2 :] = 0
+    stacked = np.concatenate([masked, face_r], axis=2).astype(np.float32) / 255.0
+    video = stacked.transpose(2, 0, 1)[None, ...]
+    for chunk in tqdm(chunks, desc="wav2lip", leave=False):
+        mel_in = chunk.astype(np.float32)[None, None, ...]
+        pred = session.run(None, {"mel_spectrogram": mel_in, "video_frames": video})[0][0]
+        pred = (pred.transpose(1, 2, 0) * 255.0).clip(0, 255).astype(np.uint8)
+        pred = cv2.resize(pred, (x2 - x1, y2 - y1), interpolation=cv2.INTER_CUBIC)
+        yield _paste_face(portrait, pred, box)
 
 
 def write_avi(frames: list[np.ndarray], path: Path, fps: float = FPS) -> None:
@@ -355,7 +349,7 @@ def make_talk(beat_id: str, speaker: str, audio: Path, max_sec: float | None = N
         return dest
     portrait = load_portrait(speaker)
     wav = load_wav(audio, max_sec=max_sec)
-    seed = float(SEATS.index(speaker))
+    n_frames = int(round(len(wav) / SR * FPS))
     h, w = portrait.shape[:2]
     wav_path = Path("/tmp") / f"talk-{beat_id}.wav"
     import soundfile as sf
@@ -363,10 +357,20 @@ def make_talk(beat_id: str, speaker: str, audio: Path, max_sec: float | None = N
     sf.write(wav_path, wav, SR)
     proc = pipe_writer(dest, w, h, FPS, wav_path, crf=22)
     assert proc.stdin is not None
-    for i, base in enumerate(wav2lip_frames(portrait, wav)):
-        t = i / FPS
-        fr = warp_live(base, t, True, LOOK0[speaker], seed)
-        proc.stdin.write(np.ascontiguousarray(fr).tobytes())
+    written = 0
+    fr = portrait
+    for i, base in enumerate(wav2lip_frames(portrait, wav, n_frames=n_frames)):
+        # Do not warp talk frames: even a 0.2px nod smears visemes off the stem.
+        fr = np.ascontiguousarray(base)
+        proc.stdin.write(fr.tobytes())
+        written += 1
+    # Pad if the encoder would otherwise end short of the stem.
+    if written == 0:
+        raise RuntimeError(f"no wav2lip frames for {beat_id}")
+    last = fr
+    while written < n_frames:
+        proc.stdin.write(np.ascontiguousarray(last).tobytes())
+        written += 1
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError(f"ffmpeg talk {beat_id} failed")
@@ -640,10 +644,10 @@ def draw_wide(t: float, live_ids: set[str], readers: dict[str, FwdReader], idle:
         speaking = seat in live_ids
         if speaking and seat in by_speaker:
             p = by_speaker[seat]
-            idx = int((t - p["start"]) * FPS)
+            idx = int(round((t - p["start"]) * FPS))
             src = readers[p["id"]].at(idx)
         else:
-            src = idle[seat].at(int(t * FPS) % max(1, idle[seat].n))
+            src = idle[seat].at(int(round(t * FPS)) % max(1, idle[seat].n))
         if src is None:
             src = cv2.imread(str(AVATAR / f"{seat}.jpg"))
         look = LOOK0[seat] + (focus_i - si) * 4.5
@@ -712,8 +716,8 @@ def composite_episode(placed: list[dict], audio: Path, dest: Path, still_out: Pa
         lower = live[-1]["lowerThird"] if live else ""
         if kind == "split" and len(live) >= 2:
             a, b = live[0], live[1]
-            fa = readers[a["id"]].at(int((t - a["start"]) * FPS))
-            fb = readers[b["id"]].at(int((t - b["start"]) * FPS))
+            fa = readers[a["id"]].at(int(round((t - a["start"]) * FPS)))
+            fb = readers[b["id"]].at(int(round((t - b["start"]) * FPS)))
             if fa is None:
                 fa = cv2.imread(str(AVATAR / f"{a['speaker']}.jpg"))
             if fb is None:
@@ -721,7 +725,7 @@ def composite_episode(placed: list[dict], audio: Path, dest: Path, still_out: Pa
             frame = draw_split(fa, fb, a["speaker"], b["speaker"])
         elif kind == "cu" and live:
             p = live[-1]
-            src = readers[p["id"]].at(int((t - p["start"]) * FPS))
+            src = readers[p["id"]].at(int(round((t - p["start"]) * FPS)))
             if src is None:
                 src = cv2.imread(str(AVATAR / f"{p['speaker']}.jpg"))
             frame = draw_cu(src, p["speaker"])
