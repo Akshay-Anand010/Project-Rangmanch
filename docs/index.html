@@ -328,6 +328,264 @@
       .diagram svg { min-width: 720px; }
       .table-wrap.wide table { min-width: 720px; }
     }
+
+    /* —— Live studio —— */
+    .studio {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #1a1612, #12100e);
+      border: 1px solid var(--rule-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .studio-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--rule);
+      background: #1c1813;
+    }
+    .studio-bar .clock {
+      font-family: var(--mono); font-size: 15px; font-weight: 700;
+      color: var(--gold); min-width: 4.2em;
+    }
+    .studio-bar .now {
+      flex: 1; min-width: 180px;
+      font-size: 13px; color: var(--ink-soft);
+    }
+    .btn {
+      font: 700 12.5px var(--sans);
+      letter-spacing: 0.04em;
+      border: 1px solid var(--rule-strong);
+      background: #2a241c;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn.primary { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+    .btn.primary[aria-pressed="true"] { background: #166534; border-color: #166534; }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .speed {
+      font: 650 12px var(--sans); color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .seat-picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 4px; }
+    .seat-pick {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      cursor: pointer;
+      font: 650 13px var(--sans);
+    }
+    .seat-pick .orb {
+      width: 10px; height: 10px; border-radius: 50%;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+      background: var(--c);
+    }
+    .seat-pick[aria-pressed="true"] {
+      border-color: var(--c);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px;
+    }
+    .node {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      position: relative;
+      min-height: 86px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .node .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .node strong { display: block; margin: 4px 0 2px; font-size: 14px; }
+    .node .s { font-size: 12px; color: var(--muted); }
+    .node:hover { border-color: var(--gold-dim); }
+    .node.on {
+      border-color: var(--live, var(--gold));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--live, var(--gold)) 35%, transparent),
+                  0 12px 28px rgba(0,0,0,.25);
+      transform: translateY(-1px);
+    }
+    .node.on::after {
+      content: "";
+      position: absolute; top: 10px; right: 10px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--live, var(--gold));
+      box-shadow: 0 0 10px var(--live, var(--gold));
+      animation: blink 1s ease-in-out infinite;
+    }
+    @keyframes blink { 50% { opacity: .35; } }
+    .studio-split {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .explain {
+      padding: 16px 18px;
+      border-right: 1px solid var(--rule);
+      min-height: 140px;
+    }
+    .explain h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .explain .tag {
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin: 0 0 8px;
+    }
+    .console {
+      margin: 0; padding: 14px 16px;
+      background: #0c0b0a;
+      color: #c6e6a5;
+      font: 12.5px/1.5 var(--mono);
+      height: 180px; overflow: auto;
+      white-space: pre-wrap;
+    }
+    .console .dim { color: #6b7a62; }
+    .console .hi { color: #ffe08a; }
+    .desk-live {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 14px 16px;
+      background: #14110e;
+      border-top: 1px solid var(--rule);
+    }
+    .face {
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      background: #1a1612;
+      padding: 10px 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      position: relative;
+    }
+    .face .head {
+      width: 54px; height: 64px; margin: 0 auto 8px;
+      border-radius: 28px 28px 22px 22px;
+      background: linear-gradient(180deg, #3a3228, #241e18);
+      position: relative;
+      overflow: hidden;
+    }
+    .face .eye {
+      position: absolute; top: 24px; width: 7px; height: 7px; border-radius: 50%; background: #f3eee4;
+    }
+    .face .eye.l { left: 14px; }
+    .face .eye.r { right: 14px; }
+    .face.talking .eye { animation: look 2.4s ease-in-out infinite; }
+    .face .mouth {
+      position: absolute; left: 50%; bottom: 12px; width: 16px; height: 4px;
+      margin-left: -8px; border-radius: 0 0 8px 8px;
+      background: #2a221c; transform-origin: 50% 0;
+    }
+    .face.talking .mouth { animation: talk .28s ease-in-out infinite alternate; background: #5a4030; }
+    .face.idle .mouth { height: 2px; }
+    .face.live {
+      border-color: var(--c);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent);
+    }
+    .face.live .head { box-shadow: 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
+    .face .nm { font-weight: 700; font-size: 12.5px; }
+    .face .sk { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+    .face .mic {
+      position: absolute; top: 8px; right: 8px;
+      width: 7px; height: 7px; border-radius: 50%; background: #3a342c;
+    }
+    .face.live .mic { background: #5ec27a; box-shadow: 0 0 8px #5ec27a; }
+    @keyframes talk { from { transform: scaleY(.4); } to { transform: scaleY(1.6); } }
+    @keyframes look { 0%,70%,100% { transform: translateX(0); } 40% { transform: translateX(2px); } }
+    .timeline {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      gap: 4px; padding: 0 14px 14px;
+    }
+    .act {
+      font-size: 10.5px; color: var(--muted); text-align: center;
+      border-top: 3px solid var(--rule); padding-top: 6px;
+    }
+    .act.on { color: var(--gold); border-top-color: var(--gold); font-weight: 700; }
+    li[data-act].on { color: var(--ink); }
+    li[data-act].on::before { background: var(--gold); border-color: var(--gold); }
+    .hint { font-size: 12.5px; color: var(--muted); padding: 0 14px 12px; }
+    button.card { width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    button.card:hover { border-color: var(--gold-dim); }
+    tr.hl td { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+    .w2l-strip {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .w2l-cell {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 12px; text-align: center; font-size: 12.5px; color: var(--ink-soft);
+    }
+    .w2l-cell.on { border-color: var(--terracotta); box-shadow: 0 0 0 2px rgba(196,92,56,.25); }
+    .w2l-cell strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .rag-loop {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .rag-cell {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 12px; cursor: pointer; text-align: left; color: inherit; font: inherit;
+    }
+    .rag-cell.on { border-color: var(--teal); }
+    .rag-cell strong { display: block; font-size: 13px; }
+    .tts-fan { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 10px; margin-top: 12px; align-items: stretch; }
+    .sku-chip {
+      border-radius: 12px; padding: 14px; color: #fff; font-weight: 700; cursor: pointer; border: 0;
+    }
+    .sku-chip.madhur { background: #164e63; }
+    .sku-chip.swara { background: #7f1d1d; }
+    .sku-chip.on { outline: 2px solid var(--gold); }
+    @media (max-width: 900px) {
+      .flow, .desk-live, .timeline, .w2l-strip, .rag-loop, .tts-fan, .studio-split { grid-template-columns: 1fr 1fr; }
+      .explain { border-right: 0; border-bottom: 1px solid var(--rule); }
+    }
+    @media (max-width: 640px) {
+      .flow, .desk-live, .timeline, .w2l-strip, .rag-loop, .tts-fan { grid-template-columns: 1fr; }
+    }
+    .parts-group { margin-top: 22px; }
+    .parts-group h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .parts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .part {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .part:hover { border-color: var(--gold-dim); }
+    .part .n {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700;
+    }
+    .part h4 { margin: 4px 0 6px; font-size: 1.02rem; }
+    .part p { margin: 0; font-size: 14.5px; }
+    .part .now { display: block; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .parts { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .node.on::after, .face.talking .mouth, .face.talking .eye { animation: none; }
+    }
+
     @media print {
       body { background: #fff; color: #111; }
       .mast, .card, .diagram { box-shadow: none; background: #fff; color: #111; border-color: #ccc; }
@@ -337,7 +595,7 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#overview">Skip to architecture</a>
+  <a class="skip" href="#live">Skip to live architecture</a>
   <div class="wrap">
     <header class="mast">
       <div class="kicker">Project Rangmanch · Public architecture</div>
@@ -345,7 +603,7 @@
       <p class="subtitle">
         Rangmanch is a newsroom debate studio: original fictional panelists argue Uttar Pradesh
         as a 20–30 minute film. Currency is retrieval. Speech is named Azure Neural SKUs.
-        Picture is Wav2Lip-256 on illustrated humans — never living politicians.
+        Picture is Wav2Lip-256 on illustrated humans — never living politicians. Open the live studio below and press Play.
       </p>
       <div class="meta-row">
         <span><b>Repo</b> <a href="https://github.com/Akshay-Anand010/Project-Rangmanch">Akshay-Anand010/Project-Rangmanch</a></span>
@@ -355,19 +613,304 @@
         <span><b>Updated</b> 18 Dec 2026, Asia/Calcutta</span>
       </div>
       <nav class="toc" aria-label="Sections">
-        <a href="#overview">1. Overview</a>
-        <a href="#company">2. Company + director</a>
-        <a href="#director">3. Director runtime</a>
-        <a href="#rag">4. RAG loop</a>
-        <a href="#tts">5. Azure TTS SKUs</a>
-        <a href="#wav2lip">6. Wav2Lip</a>
-        <a href="#pipeline">7. Produce pipeline</a>
-        <a href="#evals">8. Evals &amp; disclosure</a>
+        <a href="#live">0. Live studio</a>
+        <a href="#parts">1. All the parts</a>
+        <a href="#overview">2. Overview</a>
+        <a href="#company">3. Company + director</a>
+        <a href="#director">4. Director runtime</a>
+        <a href="#rag">5. RAG loop</a>
+        <a href="#tts">6. Azure TTS SKUs</a>
+        <a href="#wav2lip">7. Wav2Lip</a>
+        <a href="#pipeline">8. Produce pipeline</a>
+        <a href="#evals">9. Evals &amp; disclosure</a>
       </nav>
     </header>
 
+    <section id="live">
+      <p class="num">00 — Watch a beat travel</p>
+      <h2>Live architecture</h2>
+      <p class="lead">
+        Press <strong>Play</strong>. One Hindi line moves through the real pipeline:
+        evidence index → stance-aware retrieve → director cite-gate → an Azure Neural SKU →
+        Wav2Lip-256 → the five-seat desk. Click a seat or a node anytime. Nothing here calls a secret API.
+      </p>
+      <div class="studio" id="studio">
+        <div class="studio-bar">
+          <button type="button" class="btn primary" id="btn-play" aria-pressed="false">Play episode</button>
+          <button type="button" class="btn" id="btn-step">Step</button>
+          <button type="button" class="btn" id="btn-reset">Reset</button>
+          <label class="speed">Speed
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.6">0.6×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.8">1.8×</option>
+            </select>
+          </label>
+          <span class="clock" id="ep-clock" aria-live="off">00:00</span>
+          <span class="now" id="now-line">Idle · pick a seat or press Play</span>
+        </div>
+        <div class="seat-picks" id="seat-picks" role="toolbar" aria-label="Seats"></div>
+        <div class="flow" id="flow"></div>
+        <p class="hint">Click any box for a plain-language explainer. The green mic on the desk is who has the floor.</p>
+        <div class="studio-split">
+          <div class="explain" id="explain">
+            <p class="tag">Layer</p>
+            <h3>The newsroom path</h3>
+            <p>A beat is not “the model talks.” It is assigned, retrieved, cited, voiced on a named SKU, lip-synced, then mixed. The director can still kill it.</p>
+          </div>
+          <pre class="console" id="booth" aria-live="polite"><span class="dim">booth log · waiting</span></pre>
+        </div>
+        <div class="desk-live" id="desk-live"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section id="parts">
+      <p class="num">01 — Plain English</p>
+      <h2>All the parts</h2>
+      <p class="lead">
+        If you only remember one picture: <strong>a fact pile, four made-up experts plus a host,
+        a lookup-before-talk rule, Hindi voices, drawn faces whose mouths follow the audio,
+        then a human who presses publish.</strong> Click a card to jump to that layer in the live studio.
+      </p>
+
+      <div class="parts-group">
+        <h3>Data (the fact pile)</h3>
+        <div class="parts">
+          <button type="button" class="part" data-node="sources" data-go="live">
+            <span class="n">1</span>
+            <h4>Public source pile</h4>
+            <p>Election Commission tables, budgets, news, PDFs — things you could look up yourself. Not leaked chats, not paywalled dumps.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="sources" data-go="live">
+            <span class="n">2</span>
+            <h4>Librarian (clean and cite)</h4>
+            <p>Cuts those documents into labeled clips: who published, when, URL or file hash, what kind of licence.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="sources" data-go="live">
+            <span class="n">3</span>
+            <h4>Story drawer</h4>
+            <p>Narrative clippings (a joint denial, a quoted remark). Good for “what was said.” Tagged so each expert’s search can lean toward their field.</p>
+            <span class="now">18 passages in Episode 1</span>
+          </button>
+          <button type="button" class="part" data-node="sources" data-go="live">
+            <span class="n">4</span>
+            <h4>Number ledger</h4>
+            <p>Hard figures that must not fuzz: 403 seats, 202 for a majority, 41.29%. Kept as a table so search cannot smear a decimal.</p>
+            <span class="now">37 fact rows in Episode 1</span>
+          </button>
+          <button type="button" class="part" data-node="sources" data-go="live">
+            <span class="n">5</span>
+            <h4>Freshness clock</h4>
+            <p>A schedule to refresh the pile. Characters may not invent yesterday’s rally if it is not in the index yet.</p>
+            <span class="now">Designed; campaign mode is later</span>
+          </button>
+          <button type="button" class="part" data-go="evals">
+            <span class="n">6</span>
+            <h4>Exam set of known facts</h4>
+            <p>Twenty UP claims we already know are true. If the episode never surfaces them, it fails the test.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>The company (who is on stage)</h3>
+        <div class="parts">
+          <button type="button" class="part" data-pick="kavita" data-go="live">
+            <span class="n">7</span>
+            <h4>Four original experts</h4>
+            <p>Kavita (labour), Sameer (numbers), Aditya (coalition), Neelam (local seats). Fictional people. Not party mascots. Not living politicians.</p>
+            <span class="now">Rulebooks in the repo</span>
+          </button>
+          <button type="button" class="part" data-pick="director" data-go="live">
+            <span class="n">8</span>
+            <h4>A director / host</h4>
+            <p>Owns the clock. Not a fifth pundit. Hands out jobs, cuts campaigning, protects Neelam’s geography block, keeps airtime fair.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="expand" data-go="live">
+            <span class="n">9</span>
+            <h4>How-they-talk packs</h4>
+            <p>Each seat has a short instruction: mix of Hindi, how long a turn is, when they may interrupt, extra search words for their job.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="expand" data-go="live">
+            <span class="n">10</span>
+            <h4>Shared language model</h4>
+            <p>One general writing brain for everyone. Personality is supposed to come from the rulebook and (later) a small personal add-on — not from “just prompt it to be left-wing.”</p>
+            <span class="now">P1 uses the rulebook + pack, not a private hosted model in git</span>
+          </button>
+          <button type="button" class="part" data-node="expand" data-go="live">
+            <span class="n">11</span>
+            <h4>Per-person fine-tunes (planned)</h4>
+            <p>A small trained adapter per expert so Kavita does not drift into Sameer’s voice. Trained on method and style — not on this week’s headlines.</p>
+            <span class="now">Proposed; not shipped in P1</span>
+          </button>
+          <button type="button" class="part" data-node="director" data-go="live">
+            <span class="n">12</span>
+            <h4>Memory of last week</h4>
+            <p>Claims and concessions already made on camera become next episode’s constraints, so nobody silently rewrites history.</p>
+            <span class="now">Designed; append-only memory is later</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>Lookup before talk (RAG)</h3>
+        <div class="parts">
+          <button type="button" class="part" data-node="expand" data-go="live">
+            <span class="n">13</span>
+            <h4>Extra search words</h4>
+            <p>Same question, different extras: Kavita adds job cards; Sameer adds “which series”; Neelam adds Gorakhpur and Baghpat.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="retrieve" data-go="live">
+            <span class="n">14</span>
+            <h4>Search the pile</h4>
+            <p>Find the best matching clips. Prefer the same underlying document when two experts argue the same number.</p>
+            <span class="now">Simple word-overlap search in P1</span>
+          </button>
+          <button type="button" class="part" data-node="cite" data-go="live">
+            <span class="n">15</span>
+            <h4>Cite-or-don’t-say</h4>
+            <p>If a number is not in the pile, they must refuse out loud. Rumour stays labelled rumour. No cite, no empirical line.</p>
+            <span class="now">In the repo now — this is the load-bearing rule</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>Running the debate</h3>
+        <div class="parts">
+          <button type="button" class="part" data-node="director" data-go="live">
+            <span class="n">16</span>
+            <h4>Episode outline</h4>
+            <p>A 20–30 minute shape: cold open, question, opening marks, data duel, two real seats, values, floating voter, closing bets.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="director" data-go="live">
+            <span class="n">17</span>
+            <h4>Timed Hindi script</h4>
+            <p>Each line is assigned to a person, marked fact or opinion, and (if it is a fact) tied to a source. This is the “beats” file.</p>
+            <span class="now">Episode 1 in the repo</span>
+          </button>
+          <button type="button" class="part" data-node="director" data-go="live">
+            <span class="n">18</span>
+            <h4>Turn-taking and overlap</h4>
+            <p>Sameer may halt for a definition. Neelam may relocate to a district. Others may interrupt only with a cite. Overlap is allowed — it should sound like a desk, not a queue.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>Checking the work</h3>
+        <div class="parts">
+          <button type="button" class="part" data-go="evals">
+            <span class="n">19</span>
+            <h4>Automatic exam board</h4>
+            <p>Ship-blockers: did they cite, do they still sound like four people, is scrutiny even, are two real seats named, is airtime fair, is the AI label present, did anyone impersonate Yogi or Shah?</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="desk" data-go="evals">
+            <span class="n">20</span>
+            <h4>Human editor</h4>
+            <p>A person watches at normal speed and signs the episode. The machine never publishes by itself.</p>
+            <span class="now">Required on every public ship</span>
+          </button>
+          <button type="button" class="part" data-go="evals">
+            <span class="n">21</span>
+            <h4>“This is AI” labels</h4>
+            <p>On-screen and at the end: fictional experts, not an election ad, not a deepfake of a real person.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>Sound (Hindi voices)</h3>
+        <div class="parts">
+          <button type="button" class="part" data-node="tts" data-go="tts">
+            <span class="n">22</span>
+            <h4>Two Microsoft Hindi voices</h4>
+            <p>Named catalog voices: Madhur (male) and Swara (female). Same names as Azure AI Speech. Not clones of anchors or politicians.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="tts" data-go="tts">
+            <span class="n">23</span>
+            <h4>Five seats from two voices</h4>
+            <p>Speed, pitch, and a slight timbre shift so the director, Sameer, and Aditya do not collapse into one newscaster. There is no “Purvanchal voice” in the catalog — that colour is homemade.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="tts" data-go="tts">
+            <span class="n">24</span>
+            <h4>Breath, pauses, loudness</h4>
+            <p>The voice service rejects fancy markup, so the script chops lines and adds silence, a little inhale, and matched volume so it sits in a room, not a news-read.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>Picture and the film (what you called video editing + lip-sync)</h3>
+        <div class="parts">
+          <button type="button" class="part" data-node="wav2lip" data-go="wav2lip">
+            <span class="n">25</span>
+            <h4>Drawn portraits</h4>
+            <p>Original illustrated humans. Never generated faces of living politicians.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="wav2lip" data-go="wav2lip">
+            <span class="n">26</span>
+            <h4>Find the face</h4>
+            <p>A small face-finder locates eyes and mouth so blinks and lip-sync land on the right pixels.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="wav2lip" data-go="wav2lip">
+            <span class="n">27</span>
+            <h4>Lip-sync from the audio</h4>
+            <p>A public Wav2Lip model reads the sound and moves the mouth. That is the “talking head,” not a second brain.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="desk" data-go="wav2lip">
+            <span class="n">28</span>
+            <h4>Listening bodies</h4>
+            <p>When someone else is talking: blink, small head turn, look toward the speaker. Idle faces must not chew.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-node="desk" data-go="wav2lip">
+            <span class="n">29</span>
+            <h4>Desk mix (the actual video edit)</h4>
+            <p>Five people at one table, overlapping audio, a “LIVE” sting, Hindi lower-thirds, captions, one 20–30 minute film — not a Zoom grid of four.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="parts-group">
+        <h3>What you open</h3>
+        <div class="parts">
+          <button type="button" class="part" data-go="pipeline">
+            <span class="n">30</span>
+            <h4>The newsroom website</h4>
+            <p>A page that plays the desk, plus backstage: sources, script, exam board. That is the studio app, separate from this architecture page.</p>
+            <span class="now">In the repo now</span>
+          </button>
+          <button type="button" class="part" data-go="pipeline">
+            <span class="n">31</span>
+            <h4>The produce line</h4>
+            <p>A sequence of commands: write the rundown, make voices, stamp timings, lip-sync, run exams, then a human signs. Each step is a file, not a hidden cloud.</p>
+            <span class="now">In the repo now</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section id="overview">
-      <p class="num">01 — Layers</p>
+      <p class="num">02 — Layers</p>
       <h2>System at a glance</h2>
       <p class="lead">
         Four layers, one ship button. The runtime never publishes. A human editor signs
@@ -507,7 +1050,7 @@
       </figure>
 
       <div class="grid-5" style="margin-top:16px">
-        <article class="card left">
+        <article class="card left" data-pick="kavita">
           <div class="dot left">KB</div>
           <p class="role">Left · labour</p>
           <h3>Dr. Kavita Banerjee</h3>
@@ -518,7 +1061,7 @@
             <span class="chip">Awadh Hindi</span>
           </div>
         </article>
-        <article class="card center">
+        <article class="card center" data-pick="sameer">
           <div class="dot center">SK</div>
           <p class="role">Center · data</p>
           <h3>Sameer Khanna</h3>
@@ -529,7 +1072,7 @@
             <span class="chip">Lucknow desk</span>
           </div>
         </article>
-        <article class="card director">
+        <article class="card director" data-pick="director">
           <div class="dot director">RD</div>
           <p class="role">Director · clock</p>
           <h3>Rangmanch Director</h3>
@@ -540,7 +1083,7 @@
             <span class="chip">Geo block 240s</span>
           </div>
         </article>
-        <article class="card right">
+        <article class="card right" data-pick="aditya">
           <div class="dot right">AS</div>
           <p class="role">Right · coalition</p>
           <h3>Dr. Aditya Sharma</h3>
@@ -551,7 +1094,7 @@
             <span class="chip">Braj colour</span>
           </div>
         </article>
-        <article class="card local">
+        <article class="card local" data-pick="neelam">
           <div class="dot local">NV</div>
           <p class="role">Local · geography</p>
           <h3>Neelam Verma</h3>
@@ -582,14 +1125,14 @@
       <div class="grid-2">
         <div>
           <ol class="rundown">
-            <li><span class="time">0:00 – 1:30</span> <strong> Cold open.</strong> One object, one number. No welcome-to-the-debate.</li>
-            <li><span class="time">1:30 – 3:30</span> <strong> Frame.</strong> One sentence on screen. First-episode intros only here.</li>
-            <li><span class="time">3:30 – 6:30</span> <strong> Opening marks.</strong> 40–48s cap. Cut anyone who campaigns.</li>
-            <li><span class="time">6:30 – 11:30</span> <strong> Clash I — data duel.</strong> Sameer tables a series.</li>
-            <li><span class="time">11:30 – 16:30</span> <strong> Ground geography.</strong> Neelam’s protected block. Two seats.</li>
-            <li><span class="time">16:30 – 21:30</span> <strong> Clash II — values.</strong> Still cited.</li>
-            <li><span class="time">21:30 – 24:30</span> <strong> Floating voter.</strong> What those two seats actually hear.</li>
-            <li><span class="time">24:30 – 26:30+</span> <strong> Bets + disclosure.</strong> Opinion labelled. Source card. AI sting.</li>
+            <li data-act="cold_open"><span class="time">0:00 – 1:30</span> <strong> Cold open.</strong> One object, one number. No welcome-to-the-debate.</li>
+            <li data-act="frame"><span class="time">1:30 – 3:30</span> <strong> Frame.</strong> One sentence on screen. First-episode intros only here.</li>
+            <li data-act="opening_marks"><span class="time">3:30 – 6:30</span> <strong> Opening marks.</strong> 40–48s cap. Cut anyone who campaigns.</li>
+            <li data-act="data_duel"><span class="time">6:30 – 11:30</span> <strong> Clash I — data duel.</strong> Sameer tables a series.</li>
+            <li data-act="geography"><span class="time">11:30 – 16:30</span> <strong> Ground geography.</strong> Neelam’s protected block. Two seats.</li>
+            <li data-act="values"><span class="time">16:30 – 21:30</span> <strong> Clash II — values.</strong> Still cited.</li>
+            <li data-act="floating_voter"><span class="time">21:30 – 24:30</span> <strong> Floating voter.</strong> What those two seats actually hear.</li>
+            <li data-act="closing"><span class="time">24:30 – 26:30+</span> <strong> Bets + disclosure.</strong> Opinion labelled. Source card. AI sting.</li>
           </ol>
         </div>
         <div class="card">
@@ -619,6 +1162,13 @@
         assert it as fact. Missing series are refused out loud:
         <em>mujhe yeh series nahi mili</em>.
       </p>
+
+      <div class="rag-loop" id="rag-loop">
+        <button type="button" class="rag-cell" data-node="expand"><strong>1–2 Expand</strong>constitution + prompt hints</button>
+        <button type="button" class="rag-cell" data-node="retrieve"><strong>3 Score</strong>overlap × stance 1.4</button>
+        <button type="button" class="rag-cell" data-node="cite"><strong>4 citeExists</strong>source + fact + passage</button>
+        <button type="button" class="rag-cell" data-node="director"><strong>5 Speak or refuse</strong>missing series said aloud</button>
+      </div>
       <figure class="diagram" aria-label="Stance-aware RAG">
         <div class="diagram-pane">
         <svg viewBox="0 0 1040 340" role="img">
@@ -700,6 +1250,21 @@
         Purvanchal SKU. Belt is a written property plus local DSP. The neural voice
         <em>names</em> are Azure AI Speech SKUs.
       </p>
+
+      <div class="tts-fan" id="tts-fan">
+        <div style="display:grid;gap:8px">
+          <button type="button" class="sku-chip madhur" data-sku="hi-IN-MadhurNeural">hi-IN-MadhurNeural</button>
+          <button type="button" class="sku-chip swara" data-sku="hi-IN-SwaraNeural">hi-IN-SwaraNeural</button>
+        </div>
+        <div class="card" id="tts-explain">
+          <h3 style="margin-top:0">Two SKUs, five seats</h3>
+          <p>Click a SKU to see who uses it. Click Play above to watch rate, pitch and formant applied live. Belt (Awadh / Braj / Purvanchal) is not a Microsoft locale.</p>
+        </div>
+        <div class="card" id="tts-chain">
+          <p class="num">DSP chain</p>
+          <p>phrase synth → local silence/breath → asetrate formant → compressor → loudnorm −16 LUFS</p>
+        </div>
+      </div>
       <div class="table-wrap wide">
       <table>
         <thead>
@@ -715,7 +1280,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr data-pick="director">
             <td><strong>Director</strong></td>
             <td class="sku">hi-IN-MadhurNeural</td>
             <td>hi-IN</td>
@@ -725,7 +1290,7 @@
             <td>0.97</td>
             <td>Awadh · Lucknow desk</td>
           </tr>
-          <tr>
+          <tr data-pick="kavita">
             <td><strong>Kavita</strong></td>
             <td class="sku">hi-IN-SwaraNeural</td>
             <td>hi-IN</td>
@@ -735,7 +1300,7 @@
             <td>0.98</td>
             <td>Awadh · household</td>
           </tr>
-          <tr>
+          <tr data-pick="sameer">
             <td><strong>Sameer</strong></td>
             <td class="sku">hi-IN-MadhurNeural</td>
             <td>hi-IN</td>
@@ -745,7 +1310,7 @@
             <td>1.035</td>
             <td>Awadh · copy desk</td>
           </tr>
-          <tr>
+          <tr data-pick="aditya">
             <td><strong>Aditya</strong></td>
             <td class="sku">hi-IN-MadhurNeural</td>
             <td>hi-IN</td>
@@ -755,7 +1320,7 @@
             <td>0.945</td>
             <td>Braj · west UP</td>
           </tr>
-          <tr>
+          <tr data-pick="neelam">
             <td><strong>Neelam</strong></td>
             <td class="sku">hi-IN-SwaraNeural</td>
             <td>hi-IN</td>
@@ -839,6 +1404,14 @@
         (Kedreamix / Linly-Talker 256 checkpoint). Portraits are original illustrated humans.
         The ARTPARK Vaani checkpoint is ASR, not a talking-head, and is not used for visemes.
       </p>
+      <div class="w2l-strip" id="w2l-strip">
+        <div class="w2l-cell" data-w2l="portrait"><strong>Portrait</strong>original JPG</div>
+        <div class="w2l-cell" data-w2l="yunet"><strong>YuNet</strong>face + blink</div>
+        <div class="w2l-cell" data-w2l="mel"><strong>Mel 80×16</strong>from Hindi stem</div>
+        <div class="w2l-cell" data-w2l="onnx"><strong>wav2lip_256</strong>ONNX CPU</div>
+        <div class="w2l-cell" data-w2l="talk"><strong>Talk / idle</strong>12.5 fps</div>
+        <div class="w2l-cell" data-w2l="desk"><strong>Desk mux</strong>1280×720 LIVE</div>
+      </div>
       <figure class="diagram" aria-label="Wav2Lip pipeline">
         <div class="diagram-pane">
         <svg viewBox="0 0 1040 300" role="img">
@@ -999,26 +1572,309 @@
       </p>
     </footer>
   </div>
-  <script>
+<script>
     (function () {
-      var links = [].slice.call(document.querySelectorAll("nav.toc a"));
-      if (!("IntersectionObserver" in window) || !links.length) return;
-      var map = {};
-      links.forEach(function (a) {
-        var id = a.getAttribute("href").slice(1);
-        map[id] = a;
+      var SEATS = {
+        director: { id:"director", name:"Director", full:"Rangmanch Director", color:"#c9a227", sku:"hi-IN-MadhurNeural", rate:"−2%", pitch:"−3 Hz", formant:"0.97", belt:"Awadh · Lucknow desk", look:"0°", expand:["rundown","airtime","cite-or-fail"], beat:"लखनऊ। एक लेटरहेड। अफ़वाह का नंबर है 209। सदन 403।", act:"cold_open", interrupt:"clock" },
+        kavita: { id:"kavita", name:"Kavita", full:"Dr. Kavita Banerjee", color:"#c45454", sku:"hi-IN-SwaraNeural", rate:"−4%", pitch:"−2 Hz", formant:"0.98", belt:"Awadh · household", look:"+10°", expand:["labour","MNREGA","job card","PLFS","PHC"], beat:"डिलीवरी ठीक है — मस्टर रोल पर नाम किसका है?", act:"values", interrupt:"cite" },
+        sameer: { id:"sameer", name:"Sameer", full:"Sameer Khanna", color:"#6ea0d4", sku:"hi-IN-MadhurNeural", rate:"+6%", pitch:"+6 Hz", formant:"1.035", belt:"Awadh · copy desk", look:"+6°", expand:["turnout","series","403","ECI","definition"], beat:"तीन अलग सीरीज़ हैं। एक से दूसरी साबित मत करो।", act:"data_duel", interrupt:"definition" },
+        aditya: { id:"aditya", name:"Aditya", full:"Dr. Aditya Sharma", color:"#9cba6a", sku:"hi-IN-MadhurNeural", rate:"−3%", pitch:"−1 Hz", formant:"0.945", belt:"Braj · west UP", look:"−6°", expand:["coalition","NDA","majority","organisation"], beat:"गठबंधन उस उम्मीद के गिर्द बनत है — घोषणापत्र के गिर्द नहीं।", act:"values", interrupt:"cite" },
+        neelam: { id:"neelam", name:"Neelam", full:"Neelam Verma", color:"#e09a4a", sku:"hi-IN-SwaraNeural", rate:"+8%", pitch:"+7 Hz", formant:"1.045", belt:"Purvanchal", look:"−10°", expand:["Gorakhpur Urban","Baghpat","booth","RLD"], beat:"ई कागज बूथ से नइखे निकला। आज दो सीटें: गोरखपुर अर्बन, बागपत।", act:"geography", interrupt:"place" }
+      };
+      var ORDER = ["director","neelam","sameer","kavita","aditya"];
+      var NODES = [
+        { id:"sources", k:"01", label:"Evidence index", sub:"17 sources · 37 facts · 18 passages" },
+        { id:"expand", k:"02", label:"Query expand", sub:"constitution + prompt hints" },
+        { id:"retrieve", k:"03", label:"Retrieve", sub:"overlap × stance boost 1.4" },
+        { id:"cite", k:"04", label:"citeExists", sub:"empirical → bind or drop" },
+        { id:"director", k:"05", label:"Director gate", sub:"clock · airtime · interrupts" },
+        { id:"tts", k:"06", label:"Azure Neural TTS", sub:"Madhur / Swara SKUs" },
+        { id:"wav2lip", k:"07", label:"Wav2Lip-256", sub:"YuNet · ONNX · 12.5 fps" },
+        { id:"desk", k:"08", label:"Desk composite", sub:"five seats · LIVE mix" }
+      ];
+      var ACTS = [
+        { id:"cold_open", label:"Cold open" },
+        { id:"frame", label:"Frame" },
+        { id:"opening_marks", label:"Opening" },
+        { id:"data_duel", label:"Data duel" },
+        { id:"geography", label:"Geography" },
+        { id:"values", label:"Values" },
+        { id:"floating_voter", label:"Floater" },
+        { id:"closing", label:"Close" }
+      ];
+      var EXPLAIN = {
+        sources: { t:"Shared evidence index", d:"Passages for narrative, a fact table for numbers that must not drift. Every row has publisher, URL or hash, date, licence class. Training does not follow the news — this index does." },
+        expand: { t:"Stance-aware expand", d:"Same question, different extra tokens. Kavita pulls labour/PHC; Sameer pulls series/units; Aditya coalition; Neelam named seats. That is how four experts disagree without splitting the corpus." },
+        retrieve: { t:"Score and top-k", d:"P1 is lexical overlap, then ×1.4 if the passage’s stanceHints match the speaker. k=5, score>0. A later embedder can swap in; cite-or-fail must stay." },
+        cite: { t:"citeExists()", d:"Source id, optional factIds, optional passageIds. Empirical beat with no cite is rejected. Unnamed-source reporting stays a labelled passage, never a fact row." },
+        director: { t:"Director is a clock, not a pundit", d:"Assigns object of the week and two geography seats. Enforces 180s airtime floor, Neelam’s geography block, opening-mark cap. Can overlap speakers ~0.65s. Human editor still signs." },
+        tts: { t:"Azure Neural SKUs", d:"Only two catalog voices: hi-IN-MadhurNeural and hi-IN-SwaraNeural. Five seats are made by rate, pitch, formant. No Purvanchal SKU exists. No Speech keys on this page." },
+        wav2lip: { t:"Wav2Lip-256", d:"Published ONNX, 256px crop, 80-bin mel. Talk frames get mouths from audio. Idle blinks and listens — idle must not chew. Original illustrated humans only." },
+        desk: { t:"The floor", d:"Order: Kavita · Sameer · Director · Aditya · Neelam. Look-bias aims listening gaze at whoever is live. Overlap is a feature. Disclosure stays on the rundown." }
+      };
+
+      var state = { seat:"director", step:0, playing:false, timer:null, clock:0, speed:1, logs:[] };
+
+      function scriptFor(id) {
+        var s = SEATS[id];
+        return [
+          { node:"director", w2l:null, title:"Director assigns the beat", log:"director → "+s.name+" · act "+s.act+" · interrupt="+s.interrupt, explain:"The rundown clock hands a job, not a vibe. "+s.full+" may not campaign." },
+          { node:"expand", w2l:null, title:"Expand the query", log:"expand + "+s.expand.join(" · "), explain:"Hints from the constitution and prompt pack are appended so retrieve leans toward this expert’s field." },
+          { node:"sources", w2l:null, title:"Hit the shared index", log:"index scan · 17 sources / 37 facts / 18 passages", explain:"One index. Four lenses. Numbers live in the fact table so embeddings cannot smear 41.29% into 41%." },
+          { node:"retrieve", w2l:null, title:"Score passages", log:"retrieve k=5 · overlap × stanceBoost 1.4 for "+s.name, explain:"If they argue the same fact, rerank still prefers the same underlying document." },
+          { node:"cite", w2l:null, title:"citeExists gate", log:"citeExists(source, factIds, passageIds) → pass · else drop", explain:"No cite, no empirical line. Missing series is said aloud: mujhe yeh series nahi mili." },
+          { node:"tts", w2l:null, title:"Azure SKU "+s.sku, log:s.sku+" · rate "+s.rate+" · pitch "+s.pitch+" · formant "+s.formant+" · "+s.belt, explain:"Phrase-level synth (Edge rejects custom SSML), then local breath, formant, loudnorm −16 LUFS. Not a public-figure clone." },
+          { node:"wav2lip", w2l:"onnx", title:"Lip-sync the stem", log:"wav2lip_256.onnx · YuNet · 12.5 fps · look "+s.look, explain:"Mouth from mel on talk frames. Idle only blinks. ARTPARK Vaani is ASR — unused here." },
+          { node:"desk", w2l:"desk", title:"On the floor", log:"LIVE "+s.name+" · “"+s.beat+"”", explain:"Soft spot on the speaker. Others look over. Overlap allowed. Editor still watches at 1× before ship." }
+        ];
+      }
+
+      var flow = document.getElementById("flow");
+      var picks = document.getElementById("seat-picks");
+      var desk = document.getElementById("desk-live");
+      var timeline = document.getElementById("timeline");
+      var booth = document.getElementById("booth");
+      var explain = document.getElementById("explain");
+      var nowLine = document.getElementById("now-line");
+      var clockEl = document.getElementById("ep-clock");
+      var playBtn = document.getElementById("btn-play");
+
+      NODES.forEach(function (n) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "node";
+        b.dataset.node = n.id;
+        b.innerHTML = '<div class="k">'+n.k+'</div><strong>'+n.label+'</strong><div class="s">'+n.sub+'</div>';
+        b.addEventListener("click", function () { inspect(n.id); });
+        flow.appendChild(b);
       });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          links.forEach(function (a) { a.classList.remove("active"); });
-          if (map[e.target.id]) map[e.target.id].classList.add("active");
+      ["kavita","sameer","director","aditya","neelam"].forEach(function (id) {
+        var s = SEATS[id];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "seat-pick";
+        b.style.setProperty("--c", s.color);
+        b.dataset.pick = id;
+        b.setAttribute("aria-pressed", id === "director" ? "true" : "false");
+        b.innerHTML = '<span class="orb"></span>'+s.name;
+        b.addEventListener("click", function () { selectSeat(id, true); });
+        picks.appendChild(b);
+
+        var f = document.createElement("button");
+        f.type = "button";
+        f.className = "face idle";
+        f.style.setProperty("--c", s.color);
+        f.dataset.pick = id;
+        f.innerHTML = '<span class="mic"></span><div class="head"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div class="nm">'+s.name+'</div><div class="sk">'+s.sku.replace("hi-IN-","")+'</div>';
+        f.addEventListener("click", function () { selectSeat(id, true); });
+        desk.appendChild(f);
+      });
+      ACTS.forEach(function (a) {
+        var d = document.createElement("div");
+        d.className = "act";
+        d.dataset.act = a.id;
+        d.textContent = a.label;
+        timeline.appendChild(d);
+      });
+
+      function log(line) {
+        state.logs.push(line);
+        if (state.logs.length > 14) state.logs.shift();
+        booth.innerHTML = state.logs.map(function (l, i) {
+          var cls = i === state.logs.length - 1 ? "hi" : "dim";
+          return '<span class="'+cls+'">'+l+'</span>';
+        }).join("
+");
+        booth.scrollTop = booth.scrollHeight;
+      }
+      function fmt(sec) {
+        var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function inspect(nodeId) {
+        var ex = EXPLAIN[nodeId];
+        if (!ex) return;
+        explain.innerHTML = '<p class="tag">'+nodeId+'</p><h3>'+ex.t+'</h3><p>'+ex.d+'</p>';
+        document.querySelectorAll(".node").forEach(function (n) {
+          n.classList.toggle("on", n.dataset.node === nodeId);
         });
-      }, { rootMargin: "-20% 0px -70% 0px" });
-      Object.keys(map).forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) io.observe(el);
+        document.querySelectorAll(".rag-cell").forEach(function (n) {
+          n.classList.toggle("on", n.dataset.node === nodeId);
+        });
+      }
+      function highlightSku(sku) {
+        document.querySelectorAll(".sku-chip").forEach(function (c) {
+          c.classList.toggle("on", c.dataset.sku === sku);
+        });
+        document.querySelectorAll("tr[data-pick]").forEach(function (tr) {
+          var id = tr.getAttribute("data-pick");
+          tr.classList.toggle("hl", SEATS[id] && SEATS[id].sku === sku);
+        });
+      }
+      function setAct(actId) {
+        document.querySelectorAll(".act, li[data-act]").forEach(function (el) {
+          var on = el.getAttribute("data-act") === actId;
+          el.classList.toggle("on", on);
+        });
+      }
+      function setW2l(phase) {
+        var map = { wav2lip:"onnx", desk:"desk" };
+        var want = phase || map[state.node];
+        document.querySelectorAll(".w2l-cell").forEach(function (c) {
+          c.classList.toggle("on", !!want && c.getAttribute("data-w2l") === want);
+        });
+      }
+      function renderFaces(liveId, talking) {
+        document.querySelectorAll(".face").forEach(function (f) {
+          var id = f.getAttribute("data-pick");
+          var live = id === liveId;
+          f.classList.toggle("live", live);
+          f.classList.toggle("talking", live && talking);
+          f.classList.toggle("idle", !(live && talking));
+        });
+        document.querySelectorAll(".seat-pick").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-pick") === liveId ? "true" : "false");
+        });
+      }
+      function applyStep(seatId, idx, announce) {
+        var s = SEATS[seatId];
+        var sc = scriptFor(seatId);
+        var st = sc[idx];
+        state.seat = seatId;
+        state.step = idx;
+        state.node = st.node;
+        document.querySelectorAll(".node").forEach(function (n) {
+          n.classList.toggle("on", n.dataset.node === st.node);
+          n.style.setProperty("--live", s.color);
+        });
+        document.querySelectorAll(".rag-cell").forEach(function (n) {
+          n.classList.toggle("on", n.dataset.node === st.node);
+        });
+        explain.innerHTML = '<p class="tag">'+s.name+' · '+st.node+'</p><h3>'+st.title+'</h3><p>'+st.explain+'</p>';
+        nowLine.textContent = s.full + " · " + st.title;
+        setAct(s.act);
+        highlightSku(s.sku);
+        setW2l(st.w2l || (st.node === "wav2lip" ? "onnx" : st.node === "desk" ? "desk" : null));
+        renderFaces(seatId, st.node === "tts" || st.node === "wav2lip" || st.node === "desk");
+        if (announce) log(fmt(state.clock) + "  " + st.log);
+        var ttsExp = document.getElementById("tts-explain");
+        if (ttsExp) ttsExp.innerHTML = "<h3 style='margin-top:0'>"+s.sku+"</h3><p>"+s.full+" · "+s.belt+" · rate "+s.rate+" · pitch "+s.pitch+" · formant "+s.formant+" · look "+s.look+"</p>";
+      }
+      function selectSeat(id, fromClick) {
+        stopPlay();
+        state.clock = 0;
+        clockEl.textContent = "00:00";
+        applyStep(id, 0, true);
+        if (fromClick) log("seat " + SEATS[id].name + " selected");
+      }
+      function next() {
+        var idx = state.step + 1;
+        var seatPos = ORDER.indexOf(state.seat);
+        if (idx >= 8) {
+          idx = 0;
+          seatPos = (seatPos + 1) % ORDER.length;
+          state.clock += 8;
+        } else {
+          state.clock += 2.4;
+        }
+        clockEl.textContent = fmt(state.clock);
+        applyStep(ORDER[seatPos], idx, true);
+      }
+      function stopPlay() {
+        state.playing = false;
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.textContent = "Play episode";
+        if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      }
+      function startPlay() {
+        state.playing = true;
+        playBtn.setAttribute("aria-pressed", "true");
+        playBtn.textContent = "Pause";
+        var tick = function () { next(); };
+        state.timer = setInterval(tick, 1100 / state.speed);
+      }
+      playBtn.addEventListener("click", function () {
+        if (state.playing) stopPlay(); else startPlay();
       });
+      document.getElementById("btn-step").addEventListener("click", function () {
+        stopPlay();
+        next();
+      });
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        stopPlay();
+        state.logs = [];
+        booth.innerHTML = '<span class="dim">booth log · reset</span>';
+        state.clock = 0;
+        clockEl.textContent = "00:00";
+        applyStep("director", 0, true);
+      });
+      document.getElementById("speed").addEventListener("change", function (e) {
+        state.speed = parseFloat(e.target.value) || 1;
+        if (state.playing) { stopPlay(); startPlay(); }
+      });
+      document.querySelectorAll("[data-pick]").forEach(function (el) {
+        if (el.closest && el.closest("#seat-picks, #desk-live")) return;
+        el.style.cursor = "pointer";
+        el.addEventListener("click", function () {
+          var id = el.getAttribute("data-pick");
+          if (id && SEATS[id]) {
+            document.getElementById("live").scrollIntoView({ behavior: "smooth", block: "start" });
+            selectSeat(id, true);
+          }
+        });
+      });
+      document.querySelectorAll(".rag-cell").forEach(function (b) {
+        b.addEventListener("click", function () { inspect(b.getAttribute("data-node")); });
+      });
+      document.querySelectorAll(".part").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var go = b.getAttribute("data-go");
+          var node = b.getAttribute("data-node");
+          var pick = b.getAttribute("data-pick");
+          var target = document.getElementById(go === "live" ? "live" : (go || "live"));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (pick && SEATS[pick]) selectSeat(pick, true);
+          else if (node) { stopPlay(); inspect(node); }
+        });
+      });
+      document.querySelectorAll(".sku-chip").forEach(function (b) {
+        b.addEventListener("click", function () {
+          highlightSku(b.getAttribute("data-sku"));
+          var sku = b.getAttribute("data-sku");
+          var who = Object.keys(SEATS).filter(function (id) { return SEATS[id].sku === sku; }).map(function (id) { return SEATS[id].name; }).join(", ");
+          document.getElementById("tts-explain").innerHTML = "<h3 style='margin-top:0'>"+sku+"</h3><p>Used by "+who+". Catalog has no Awadh/Braj/Purvanchal locale — belt is DSP.</p>";
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        if (e.code === "Space" && e.target === document.body) {
+          e.preventDefault();
+          playBtn.click();
+        }
+      });
+
+      var links = [].slice.call(document.querySelectorAll("nav.toc a"));
+      if ("IntersectionObserver" in window && links.length) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            links.forEach(function (a) { a.classList.remove("active"); });
+            if (map[en.target.id]) map[en.target.id].classList.add("active");
+          });
+        }, { rootMargin: "-20% 0px -70% 0px" });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      applyStep("director", 0, true);
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        setTimeout(function () { if (!state.playing) startPlay(); }, 900);
+      }
     })();
   </script>
 </body>
