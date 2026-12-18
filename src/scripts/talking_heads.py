@@ -39,7 +39,8 @@ CACHE = Path.home() / ".cache" / "rangmanch"
 WAV2LIP_URL = "https://github.com/instant-high/wav2lip-onnx-256/releases/download/v1.0.0/wav2lip_256.onnx"
 YUNET_URL = "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
 
-FPS = 12.5
+# Native Wav2Lip rate. 12.5 fps smeared Hindi visemes across 80 ms.
+FPS = 25.0
 IMG_SIZE = 256
 MEL_STEP = 16
 SR = 16000
@@ -124,14 +125,19 @@ def load_wav(path: Path, max_sec: float | None = None) -> np.ndarray:
 
 
 def face_crop(bgr: np.ndarray, face: np.ndarray) -> tuple[np.ndarray, tuple[int, int, int, int]]:
+    """Tight box so the mouth sits in the lower half Wav2Lip actually generates.
+
+    Official pads are [0, 10, 0, 0]. Extra forehead/chest padding put the lips
+    on the 50% mask line, so the model painted the neck and left the mouth still.
+    """
     h, w = bgr.shape[:2]
-    x, y, fw, fh = face[:4]
-    pad_y2 = int(fh * 0.18)
-    pad_x = int(fw * 0.08)
-    x1 = max(0, int(x - pad_x))
-    y1 = max(0, int(y - int(fh * 0.08)))
-    x2 = min(w, int(x + fw + pad_x))
-    y2 = min(h, int(y + fh + pad_y2))
+    x, y, fw, fh = (float(v) for v in face[:4])
+    pady2 = max(10, int(round(fh * 0.04)))
+    padx = max(0, int(round(fw * 0.02)))
+    y1 = max(0, int(round(y)))
+    y2 = min(h, int(round(y + fh)) + pady2)
+    x1 = max(0, int(round(x)) - padx)
+    x2 = min(w, int(round(x + fw)) + padx)
     return bgr[y1:y2, x1:x2], (y1, y2, x1, x2)
 
 
@@ -169,7 +175,8 @@ def blink_amount(t: float, seed: float) -> float:
 def warp_live(frame: np.ndarray, t: float, speaking: bool, look_deg: float, seed: float) -> np.ndarray:
     h, w = frame.shape[:2]
     breathe = 1.0 + 0.006 * math.sin(t * 2.1 + seed)
-    nod = (0.9 * math.sin(t * 6.2 + seed) if speaking else 0.45 * math.sin(t * 1.4 + seed))
+    # Keep talk-frame warp tiny so Wav2Lip pixels are not smeared off the audio.
+    nod = (0.22 * math.sin(t * 2.4 + seed) if speaking else 0.45 * math.sin(t * 1.4 + seed))
     sway = 0.55 * math.sin(t * 0.9 + seed * 2) + look_deg * 0.08
     lean = 1.1 if speaking else 0.0
     M = cv2.getRotationMatrix2D((w / 2, h * 0.42), sway + nod * 0.15, breathe)
@@ -181,46 +188,116 @@ def warp_live(frame: np.ndarray, t: float, speaking: bool, look_deg: float, seed
 
 def mux(video: Path, audio: Path | None, dest: Path, fps: float = FPS, crf: int = 20) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-y", "-i", str(video)]
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video)]
     if audio:
-        cmd += ["-i", str(audio), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(crf), "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-shortest"]
+        cmd += ["-i", str(audio), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(crf), "-preset", "veryfast", "-c:a", "aac", "-b:a", "160k", "-shortest"]
     else:
-        cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(max(crf, 22)), "-preset", "fast", "-an"]
+        cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(max(crf, 22)), "-preset", "veryfast", "-an"]
     cmd += ["-r", str(fps), "-movflags", "+faststart", str(dest)]
-    subprocess.check_call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(cmd)
 
 
-def wav2lip_frames(portrait: np.ndarray, wav: np.ndarray, fps: float = FPS) -> list[np.ndarray]:
+def pipe_writer(dest: Path, w: int, h: int, fps: float, audio: Path | None, crf: int = 23) -> subprocess.Popen:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "bgr24",
+        "-s",
+        f"{w}x{h}",
+        "-r",
+        str(fps),
+        "-i",
+        "pipe:0",
+    ]
+    if audio:
+        cmd += ["-i", str(audio), "-c:a", "aac", "-b:a", "160k", "-shortest"]
+    else:
+        cmd += ["-an"]
+    cmd += [
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "veryfast",
+        "-crf",
+        str(crf),
+        "-r",
+        str(fps),
+        "-fps_mode",
+        "cfr",
+        "-movflags",
+        "+faststart",
+        str(dest),
+    ]
+    return subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
+
+def _paste_face(portrait: np.ndarray, pred: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
+    """Official Wav2Lip paste: predicted face pixels, 4px edge only.
+
+    Interior is 100% the model (mouth must not mix with the still's closed lips).
+    """
+    y1, y2, x1, x2 = box
+    canvas = portrait.copy()
+    hh, ww = y2 - y1, x2 - x1
+    if pred.shape[0] != hh or pred.shape[1] != ww:
+        pred = cv2.resize(pred, (ww, hh), interpolation=cv2.INTER_CUBIC)
+    roi = canvas[y1:y2, x1:x2]
+    mask = np.ones((hh, ww), np.float32)
+    edge = 4
+    ramp = np.linspace(0.0, 1.0, edge, dtype=np.float32)
+    mask[:edge, :] *= ramp[:, None]
+    mask[-edge:, :] *= ramp[::-1, None]
+    mask[:, :edge] *= ramp
+    mask[:, -edge:] *= ramp[::-1]
+    m = mask[..., None]
+    blended = pred.astype(np.float32) * m + roi.astype(np.float32) * (1.0 - m)
+    canvas[y1:y2, x1:x2] = blended.clip(0, 255).astype(np.uint8)
+    return canvas
+
+
+def wav2lip_frames(portrait: np.ndarray, wav: np.ndarray, fps: float = FPS, n_frames: int | None = None):
+    """Yield one lip-synced frame per video tick, locked to the stem clock."""
     face = yunet_detect(portrait)
-    crop, (y1, y2, x1, x2) = face_crop(portrait, face)
+    crop, box = face_crop(portrait, face)
+    y1, y2, x1, x2 = box
     mel = melspectrogram(wav)
+    if n_frames is None:
+        n_frames = int(round(len(wav) / SR * fps))
+    n_frames = max(1, n_frames)
     chunks = []
-    step = 80.0 / fps
-    i = 0
-    while True:
-        start = int(i * step)
-        if start + MEL_STEP > mel.shape[1]:
-            chunks.append(mel[:, mel.shape[1] - MEL_STEP :])
-            break
-        chunks.append(mel[:, start : start + MEL_STEP])
-        i += 1
+    for i in range(n_frames):
+        # Official Wav2Lip index: 80 mel hops / second, not int(i * 80/fps) rounded early.
+        start = int(80.0 * (i / float(fps)))
+        if start + MEL_STEP <= mel.shape[1]:
+            chunk = mel[:, start : start + MEL_STEP]
+        else:
+            chunk = mel[:, max(0, mel.shape[1] - MEL_STEP) :]
+        if chunk.shape[1] < MEL_STEP:
+            pad = np.repeat(chunk[:, -1:], MEL_STEP - chunk.shape[1], axis=1) if chunk.size else np.zeros((mel.shape[0], MEL_STEP), np.float32)
+            chunk = np.concatenate([chunk, pad], axis=1) if chunk.size else pad
+        chunks.append(chunk)
     session = w2l_session()
-    face_r = cv2.resize(crop, (IMG_SIZE, IMG_SIZE))
-    frames: list[np.ndarray] = []
+    # Model is exported with batch=1. Feeding 8 silently failed and fell back anyway.
+    face_r = cv2.resize(crop, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_CUBIC)
+    masked = face_r.copy()
+    masked[IMG_SIZE // 2 :] = 0
+    stacked = np.concatenate([masked, face_r], axis=2).astype(np.float32) / 255.0
+    video = stacked.transpose(2, 0, 1)[None, ...]
     for chunk in tqdm(chunks, desc="wav2lip", leave=False):
-        img = face_r.copy()
-        masked = img.copy()
-        masked[IMG_SIZE // 2 :] = 0
-        stacked = np.concatenate([masked, img], axis=2).astype(np.float32) / 255.0
-        video = stacked.transpose(2, 0, 1)[None, ...]
         mel_in = chunk.astype(np.float32)[None, None, ...]
         pred = session.run(None, {"mel_spectrogram": mel_in, "video_frames": video})[0][0]
         pred = (pred.transpose(1, 2, 0) * 255.0).clip(0, 255).astype(np.uint8)
-        pred = cv2.resize(pred, (x2 - x1, y2 - y1))
-        canvas = portrait.copy()
-        canvas[y1:y2, x1:x2] = pred
-        frames.append(canvas)
-    return frames
+        pred = cv2.resize(pred, (x2 - x1, y2 - y1), interpolation=cv2.INTER_CUBIC)
+        yield _paste_face(portrait, pred, box)
 
 
 def write_avi(frames: list[np.ndarray], path: Path, fps: float = FPS) -> None:
@@ -265,44 +342,68 @@ def make_idle(speaker: str) -> Path:
     return dest
 
 
-def make_talk(beat_id: str, speaker: str, audio: Path, max_sec: float | None = None) -> Path:
+def make_talk(beat_id: str, speaker: str, audio: Path, max_sec: float | None = None, force: bool = False) -> Path:
     dest = TALK / f"{beat_id}.mp4"
-    if dest.exists() and dest.stat().st_size > 20_000 and max_sec is None:
+    stale = dest.exists() and audio.exists() and dest.stat().st_mtime < audio.stat().st_mtime
+    if dest.exists() and dest.stat().st_size > 20_000 and max_sec is None and not force and not stale:
         return dest
     portrait = load_portrait(speaker)
     wav = load_wav(audio, max_sec=max_sec)
-    raw = wav2lip_frames(portrait, wav)
-    seed = float(SEATS.index(speaker))
-    frames = []
-    for i, base in enumerate(raw):
-        t = i / FPS
-        frames.append(warp_live(base, t, True, LOOK0[speaker], seed))
-    tmp = Path("/tmp") / f"talk-{beat_id}.avi"
-    write_avi(frames, tmp)
+    n_frames = int(round(len(wav) / SR * FPS))
+    h, w = portrait.shape[:2]
     wav_path = Path("/tmp") / f"talk-{beat_id}.wav"
     import soundfile as sf
 
     sf.write(wav_path, wav, SR)
-    mux(tmp, wav_path, dest)
-    tmp.unlink(missing_ok=True)
+    proc = pipe_writer(dest, w, h, FPS, wav_path, crf=22)
+    assert proc.stdin is not None
+    written = 0
+    fr = portrait
+    for i, base in enumerate(wav2lip_frames(portrait, wav, n_frames=n_frames)):
+        # Do not warp talk frames: even a 0.2px nod smears visemes off the stem.
+        fr = np.ascontiguousarray(base)
+        proc.stdin.write(fr.tobytes())
+        written += 1
+    # Pad if the encoder would otherwise end short of the stem.
+    if written == 0:
+        raise RuntimeError(f"no wav2lip frames for {beat_id}")
+    last = fr
+    while written < n_frames:
+        proc.stdin.write(np.ascontiguousarray(last).tobytes())
+        written += 1
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg talk {beat_id} failed")
     wav_path.unlink(missing_ok=True)
     return dest
 
 
 FONT = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+_FONTS: dict[int, object] = {}
+
+
+def _font(size: int):
+    from PIL import ImageFont
+
+    font = _FONTS.get(size)
+    if font is None:
+        font = ImageFont.truetype(FONT, size)
+        _FONTS[size] = font
+    return font
 
 
 def _text(img: np.ndarray, text: str, xy: tuple[int, int], size: int, fill: tuple[int, int, int], center: bool = False) -> np.ndarray:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
 
+    text = text.replace("·", " | ").replace("•", " | ")
     pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
     draw = ImageDraw.Draw(pil)
-    font = ImageFont.truetype(FONT, size)
+    font = _font(size)
     x, y = xy
     if center:
-        box = draw.textbbox((0, 0), text, font=font)
+        box = draw.textbbox((0, 0), text, font=font, language="hi")
         x -= (box[2] - box[0]) // 2
-    draw.text((x, y), text, font=font, fill=fill)
+    draw.text((x, y), text, font=font, fill=fill, language="hi")
     return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 
 
@@ -435,6 +536,220 @@ def composite_proof(director_talk: Path, neelam_talk: Path, dest: Path) -> None:
     mix.unlink(missing_ok=True)
 
 
+ROLES = {
+    "kavita": "डॉ. कविता बनर्जी · श्रम",
+    "sameer": "समीर खन्ना · डेटा डेस्क",
+    "aditya": "डॉ. आदित्य शर्मा · गठबंधन",
+    "neelam": "नीलम वर्मा · पूर्वांचल / पश्चिम",
+    "director": "रंगमंच एंकर · लखनऊ",
+}
+
+
+class FwdReader:
+    def __init__(self, path: Path):
+        self.cap = cv2.VideoCapture(str(path))
+        self.i = -1
+        self.last: np.ndarray | None = None
+        self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT) or 1)
+
+    def at(self, idx: int) -> np.ndarray | None:
+        if self.n <= 0:
+            return self.last
+        idx = max(0, min(idx, self.n - 1))
+        if self.last is not None and idx == self.i:
+            return self.last
+        if idx < self.i:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
+            self.i = idx - 1
+        while self.i < idx:
+            ok, fr = self.cap.read()
+            if not ok:
+                return self.last
+            self.i += 1
+            self.last = fr
+        return self.last
+
+    def release(self) -> None:
+        self.cap.release()
+
+
+def wrap_text(text: str, max_chars: int) -> str:
+    if len(text) <= max_chars:
+        return text
+    words = text.split()
+    lines: list[str] = []
+    buf: list[str] = []
+    for w in words:
+        trial = " ".join(buf + [w])
+        if buf and len(trial) > max_chars:
+            lines.append(" ".join(buf))
+            buf = [w]
+        else:
+            buf.append(w)
+    if buf:
+        lines.append(" ".join(buf))
+    return "\n".join(lines[:3])
+
+
+def live_at(placed: list[dict], t: float) -> list[dict]:
+    return [p for p in placed if p["start"] - 0.02 <= t < p["start"] + p["dur"] + 0.02]
+
+
+def shot_kind(placed: list[dict], t: float) -> tuple[str, list[dict]]:
+    live = live_at(placed, t)
+    if len(live) >= 2:
+        live = sorted(live, key=lambda p: p["start"])
+        return "split", live[-2:]
+    if not live:
+        return "wide", []
+    e = live[-1]
+    local = t - e["start"]
+    if not e["interrupt"] and local < 0.9:
+        return "wide", live
+    if e["dur"] > 4 and local > e["dur"] - 0.55:
+        return "wide", live
+    return "cu", live
+
+
+def chrome(frame: np.ndarray, caption: str, cite: str, lower: str, clock: str) -> np.ndarray:
+    h, w = frame.shape[:2]
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (0, 0), (w, 52), (8, 8, 8), -1)
+    cv2.rectangle(overlay, (0, h - 118), (w, h), (8, 8, 8), -1)
+    frame = cv2.addWeighted(overlay, 0.55, frame, 0.45, 0)
+    cv2.rectangle(frame, (16, 12), (78, 38), (28, 28, 185), -1)
+    cv2.putText(frame, "LIVE", (22, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+    frame = _text(frame, "रंगमंच · कड़ी 01", (92, 14), 18, (230, 240, 255))
+    frame = _text(frame, clock, (w - 140, 14), 18, (200, 210, 220))
+    if lower:
+        frame = _text(frame, wrap_text(lower, 42), (24, h - 110), 18, (251, 191, 36))
+    if caption:
+        frame = _text(frame, wrap_text(caption, 52), (24, h - 82), 26, (244, 239, 230))
+    if cite:
+        frame = _text(frame, wrap_text("स्रोत: " + cite, 70), (24, h - 36), 16, (180, 190, 200))
+    frame = _text(frame, "एआई-निर्मित · काल्पनिक विशेषज्ञ · चुनाव विज्ञापन नहीं", (24, h - 18), 14, (150, 160, 170))
+    return frame
+
+
+def draw_wide(t: float, live_ids: set[str], readers: dict[str, FwdReader], idle: dict[str, FwdReader], placed_live: list[dict]) -> np.ndarray:
+    w, h = 1280, 720
+    frame = draw_desk_bg(w, h)
+    seat_w, seat_h = 236, 300
+    xs = [36, 276, 522, 768, 1008]
+    y0 = 168
+    focus = placed_live[-1]["speaker"] if placed_live else "director"
+    focus_i = SEATS.index(focus)
+    by_speaker = {p["speaker"]: p for p in placed_live}
+    for si, seat in enumerate(SEATS):
+        speaking = seat in live_ids
+        if speaking and seat in by_speaker:
+            p = by_speaker[seat]
+            idx = int(round((t - p["start"]) * FPS))
+            src = readers[p["id"]].at(idx)
+        else:
+            src = idle[seat].at(int(round(t * FPS)) % max(1, idle[seat].n))
+        if src is None:
+            src = cv2.imread(str(AVATAR / f"{seat}.jpg"))
+        look = LOOK0[seat] + (focus_i - si) * 4.5
+        covered = resize_cover(src, seat_w, seat_h)
+        if not speaking:
+            covered = warp_live(covered, t, False, look, float(si))
+        x, y = xs[si], y0
+        if speaking:
+            frame = soft_spot(frame, x + seat_w // 2, y + 90)
+        roi = frame[y : y + seat_h, x : x + seat_w]
+        if roi.shape[:2] == covered.shape[:2]:
+            frame[y : y + seat_h, x : x + seat_w] = covered
+        if speaking:
+            cv2.circle(frame, (x + seat_w // 2, y + 14), 5, (90, 220, 130), -1)
+        frame = _text(frame, NAMES[seat], (xs[si] + seat_w // 2, y0 + seat_h + 8), 22, (244, 239, 230), center=True)
+    pts = np.array([[0, 520], [1280, 500], [1280, 720], [0, 720]], np.int32)
+    cv2.fillConvexPoly(frame, pts, (42, 32, 22))
+    cv2.fillConvexPoly(frame, np.array([[40, 512], [1240, 494], [1220, 528], [60, 546]], np.int32), (88, 70, 42))
+    frame = _text(frame, "रंगमंच", (w // 2, 575), 26, (168, 195, 232), center=True)
+    return frame
+
+
+def draw_cu(src: np.ndarray, speaker: str) -> np.ndarray:
+    w, h = 1280, 720
+    frame = np.zeros((h, w, 3), dtype=np.uint8)
+    frame[:] = (12, 11, 9)
+    head = resize_cover(src, 720, 720)
+    x0 = (w - 720) // 2
+    frame[:, x0 : x0 + 720] = head
+    # vignette sides
+    cv2.rectangle(frame, (0, 0), (x0, h), (10, 10, 10), -1)
+    cv2.rectangle(frame, (x0 + 720, 0), (w, h), (10, 10, 10), -1)
+    frame = _text(frame, ROLES.get(speaker, NAMES[speaker]), (x0 + 24, 64), 22, (251, 191, 36))
+    return frame
+
+
+def draw_split(left: np.ndarray, right: np.ndarray, left_id: str, right_id: str) -> np.ndarray:
+    w, h = 1280, 720
+    frame = np.zeros((h, w, 3), dtype=np.uint8)
+    lw, rw = 620, 620
+    frame[:, 10 : 10 + lw] = resize_cover(left, lw, h)
+    frame[:, 650 : 650 + rw] = resize_cover(right, rw, h)
+    cv2.line(frame, (640, 0), (640, h), (180, 140, 70), 3)
+    frame = _text(frame, NAMES[left_id], (10 + lw // 2, 28), 24, (244, 239, 230), center=True)
+    frame = _text(frame, NAMES[right_id], (650 + rw // 2, 28), 24, (244, 239, 230), center=True)
+    cv2.putText(frame, "OVERLAP", (580, 54), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (90, 220, 130), 1, cv2.LINE_AA)
+    return frame
+
+
+def composite_episode(placed: list[dict], audio: Path, dest: Path, still_out: Path | None = None) -> None:
+    """Full film: lip-synced CU / split / wide with overlapping mix."""
+    end = max(p["start"] + p["dur"] for p in placed)
+    readers = {p["id"]: FwdReader(TALK / f"{p['id']}.mp4") for p in placed}
+    idle = {s: FwdReader(IDLE / f"{s}.mp4") for s in SEATS}
+    total = int(math.ceil(end * FPS))
+    proc = pipe_writer(dest, 1280, 720, FPS, audio, crf=26)
+    assert proc.stdin is not None
+    still_saved = False
+    print(f"composite {total} frames ({end:.1f}s)", flush=True)
+    for i in range(total):
+        t = i / FPS
+        kind, live = shot_kind(placed, t)
+        live_ids = {p["speaker"] for p in live}
+        caption = live[-1]["caption"] if live else ""
+        cite = live[-1]["cite"] if live else ""
+        lower = live[-1]["lowerThird"] if live else ""
+        if kind == "split" and len(live) >= 2:
+            a, b = live[0], live[1]
+            fa = readers[a["id"]].at(int(round((t - a["start"]) * FPS)))
+            fb = readers[b["id"]].at(int(round((t - b["start"]) * FPS)))
+            if fa is None:
+                fa = cv2.imread(str(AVATAR / f"{a['speaker']}.jpg"))
+            if fb is None:
+                fb = cv2.imread(str(AVATAR / f"{b['speaker']}.jpg"))
+            frame = draw_split(fa, fb, a["speaker"], b["speaker"])
+        elif kind == "cu" and live:
+            p = live[-1]
+            src = readers[p["id"]].at(int(round((t - p["start"]) * FPS)))
+            if src is None:
+                src = cv2.imread(str(AVATAR / f"{p['speaker']}.jpg"))
+            frame = draw_cu(src, p["speaker"])
+        else:
+            frame = draw_wide(t, live_ids, readers, idle, live)
+        mins = int(t // 60)
+        secs = int(t % 60)
+        frame = chrome(frame, caption, cite, lower, f"{mins:02d}:{secs:02d}")
+        proc.stdin.write(np.ascontiguousarray(frame).tobytes())
+        if still_out is not None and not still_saved and t >= 10.2:
+            cv2.imwrite(str(still_out), frame)
+            still_saved = True
+        if i % 250 == 0:
+            print(f"  {t:7.1f}s  {kind:5}  live={[p['speaker'] for p in live]}", flush=True)
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg composite failed")
+    for r in readers.values():
+        r.release()
+    for r in idle.values():
+        r.release()
+    print("wrote", dest, dest.stat().st_size, flush=True)
+
+
 def write_manifest(beats: list[dict]) -> None:
     talk = {p.stem: f"/avatars/talk/{p.name}" for p in sorted(TALK.glob("*.mp4"))}
     idle = {p.stem: f"/avatars/idle/{p.name}" for p in sorted(IDLE.glob("*.mp4"))}
@@ -452,6 +767,7 @@ def main() -> None:
     p.add_argument("--proof", action="store_true")
     p.add_argument("--proof-only", action="store_true")
     p.add_argument("--proof-out", default="")
+    p.add_argument("--force", action="store_true")
     args = p.parse_args()
 
     ensure_models()
@@ -480,7 +796,7 @@ def main() -> None:
     for bid in ids:
         meta = by_id[bid]
         print(f"talk {bid} {meta['speaker']} {meta['durationSec']}s", flush=True)
-        make_talk(bid, meta["speaker"], AUDIO / f"{bid}.mp3", max_sec=max_sec)
+        make_talk(bid, meta["speaker"], AUDIO / f"{bid}.mp3", max_sec=max_sec, force=args.force)
         made.append(meta)
     write_manifest(made)
 

@@ -33,35 +33,35 @@ FORCE = os.environ.get("FORCE_VOICES", "0").lower() in {"1", "true", "yes"}
 VOICES = {
     "director": {  # Lucknow desk · Awadh — live host, not a news-read
         "voice": "hi-IN-MadhurNeural",
-        "rate": -2,
+        "rate": -4,
         "pitch": -3,
         "formant": 0.97,
         "belt": "awadh",
     },
     "kavita": {  # Awadh / household Hindi, still in the room
         "voice": "hi-IN-SwaraNeural",
-        "rate": -4,
+        "rate": -10,
         "pitch": -2,
         "formant": 0.98,
         "belt": "awadh",
     },
     "sameer": {  # clipped Lucknow copy desk, jumps in
         "voice": "hi-IN-MadhurNeural",
-        "rate": 6,
+        "rate": 0,
         "pitch": 6,
         "formant": 1.035,
         "belt": "awadh",
     },
     "aditya": {  # measured Braj / west, still conversational
         "voice": "hi-IN-MadhurNeural",
-        "rate": -3,
+        "rate": -8,
         "pitch": -1,
         "formant": 0.945,
         "belt": "braj",
     },
     "neelam": {  # Purvanchal energy, not parody
         "voice": "hi-IN-SwaraNeural",
-        "rate": 8,
+        "rate": 2,
         "pitch": 7,
         "formant": 1.045,
         "belt": "purvanchal",
@@ -180,6 +180,7 @@ def humanize(src: Path, dest: Path, formant: float, live: float = 1.0) -> None:
         f"asetrate=24000*{f:.4f},aresample=24000,atempo={atempo:.4f},"
         "highpass=f=80,lowpass=f=8500,"
         "acompressor=threshold=-18dB:ratio=1.8:attack=8:release=70:makeup=1.2,"
+        "aecho=0.65:0.7:28:0.08,"
         "loudnorm=I=-16:TP=-1.5:LRA=11"
     )
     run_ffmpeg(["-i", str(src), "-af", filt, str(dest)])
@@ -233,9 +234,9 @@ async def synth_beat(beat: dict, tmp: Path) -> dict:
             continue
         # Live desk: tiny air, not a news-read pause.
         heavy = phrase.endswith(("।", "?", "!", "…"))
-        gap_ms = rng.randint(40, 85) if heavy else rng.randint(20, 45)
+        gap_ms = rng.randint(90, 160) if heavy else rng.randint(40, 80)
         if interrupt and i == 0:
-            gap_ms = rng.randint(15, 35)
+            gap_ms = rng.randint(20, 45)
         sil = tmp / f"{beat['id']}_s{i}.wav"
         make_silence(sil, gap_ms)
         parts.append(sil)
@@ -247,7 +248,7 @@ async def synth_beat(beat: dict, tmp: Path) -> dict:
 
     glued = tmp / f"{beat['id']}_glue.wav"
     concat_wavs(parts, glued)
-    live = 1.08 if interrupt else 1.04
+    live = 1.02 if interrupt else 1.0
     humanize(glued, dest, float(cfg["formant"]), live=live)
     sec = probe_sec(dest)
     print(f"{beat['id']:4} {speaker:8} {cfg['belt']:11} {sec:6.1f}s  {len(phrases)}phr  {dest.name}", flush=True)

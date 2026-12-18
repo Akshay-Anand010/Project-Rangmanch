@@ -15,8 +15,9 @@ pip install -r requirements-voices.txt
 FORCE_VOICES=1 npm run voices   # phrase-level UP-belt Hindi TTS + breath/pace into public/audio/ep01
 npm run produce   # again, to stamp real clip lengths
 pip install -r requirements-talking.txt
-npm run talking -- --beats c1,c2 --proof   # Wav2Lip-256 ONNX talking heads (CPU)
-npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch (~26 min Hindi)
+npm run talking -- --beats all            # Wav2Lip-256 ONNX talk clips for every beat
+npm run mix-film                          # overlapping mix + lip-synced /watch film
+npm run dev       # http://127.0.0.1:3000  — desk: चलाएँ. Full film: /watch
 ```
 
 On this machine the signed-in editor is a **simulated** viewer (`Dev Viewer`). The published private app uses Cursor sign-in.
