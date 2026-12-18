@@ -407,7 +407,7 @@
       font: inherit;
       position: relative;
       min-height: 86px;
-      transition: border-color .2s, box-shadow .2s, transform .2s;
+      transition: transform .12s ease;
     }
     .node .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
     .node strong { display: block; margin: 4px 0 2px; font-size: 14px; }
@@ -487,12 +487,12 @@
     .face .eye.r { right: 14px; }
     .face.talking .eye { animation: look 2.4s ease-in-out infinite; }
     .face .mouth {
-      position: absolute; left: 50%; bottom: 12px; width: 16px; height: 4px;
-      margin-left: -8px; border-radius: 0 0 8px 8px;
+      position: absolute; left: 50%; bottom: 10px; width: 22px; height: 7px;
+      margin-left: -11px; border-radius: 0 0 10px 10px;
       background: #2a221c; transform-origin: 50% 0;
     }
-    .face.talking .mouth { animation: talk .28s ease-in-out infinite alternate; background: #5a4030; }
-    .face.idle .mouth { height: 2px; }
+    .face.talking .mouth { animation: talk .28s ease-in-out infinite alternate; background: #8a5a40; }
+    .face.idle .mouth { height: 3px; }
     .face.live {
       border-color: var(--c);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent);
@@ -502,9 +502,13 @@
     .face .sk { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
     .face .mic {
       position: absolute; top: 8px; right: 8px;
-      width: 7px; height: 7px; border-radius: 50%; background: #3a342c;
+      min-width: 34px; height: 16px; padding: 0 5px;
+      border-radius: 999px; background: #2a241c; color: #5a5044;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.08em; line-height: 16px;
     }
-    .face.live .mic { background: #5ec27a; box-shadow: 0 0 8px #5ec27a; }
+    .face .mic::after { content: "MIC"; }
+    .face.live .mic { background: #166534; color: #bbf7d0; box-shadow: 0 0 10px #5ec27a; }
+    .face.live .mic::after { content: "LIVE"; }
     @keyframes talk { from { transform: scaleY(.4); } to { transform: scaleY(1.6); } }
     @keyframes look { 0%,70%,100% { transform: translateX(0); } 40% { transform: translateX(2px); } }
     .timeline {
@@ -651,7 +655,9 @@
         </div>
         <div class="seat-picks" id="seat-picks" role="toolbar" aria-label="Seats"></div>
         <div class="flow" id="flow"></div>
-        <p class="hint">Click any box for a plain-language explainer. The green mic on the desk is who has the floor.</p>
+        <p class="hint">Click any box for a plain-language explainer. The green LIVE tag on a face is who has the floor.</p>
+        <div class="desk-live" id="desk-live"></div>
+        <div class="timeline" id="timeline"></div>
         <div class="studio-split">
           <div class="explain" id="explain">
             <p class="tag">Layer</p>
@@ -660,8 +666,6 @@
           </div>
           <pre class="console" id="booth" aria-live="polite"><span class="dim">booth log · waiting</span></pre>
         </div>
-        <div class="desk-live" id="desk-live"></div>
-        <div class="timeline" id="timeline"></div>
       </div>
     </section>
 
@@ -1583,11 +1587,11 @@
       };
       var ORDER = ["director","neelam","sameer","kavita","aditya"];
       var NODES = [
-        { id:"sources", k:"01", label:"Evidence index", sub:"17 sources · 37 facts · 18 passages" },
+        { id:"director", k:"01", label:"Director gate", sub:"clock · airtime · interrupts" },
         { id:"expand", k:"02", label:"Query expand", sub:"constitution + prompt hints" },
-        { id:"retrieve", k:"03", label:"Retrieve", sub:"overlap × stance boost 1.4" },
-        { id:"cite", k:"04", label:"citeExists", sub:"empirical → bind or drop" },
-        { id:"director", k:"05", label:"Director gate", sub:"clock · airtime · interrupts" },
+        { id:"sources", k:"03", label:"Evidence index", sub:"17 sources · 37 facts · 18 passages" },
+        { id:"retrieve", k:"04", label:"Retrieve", sub:"overlap × stance boost 1.4" },
+        { id:"cite", k:"05", label:"citeExists", sub:"empirical → bind or drop" },
         { id:"tts", k:"06", label:"Azure Neural TTS", sub:"Madhur / Swara SKUs" },
         { id:"wav2lip", k:"07", label:"Wav2Lip-256", sub:"YuNet · ONNX · 12.5 fps" },
         { id:"desk", k:"08", label:"Desk composite", sub:"five seats · LIVE mix" }
@@ -1683,8 +1687,7 @@
         booth.innerHTML = state.logs.map(function (l, i) {
           var cls = i === state.logs.length - 1 ? "hi" : "dim";
           return '<span class="'+cls+'">'+l+'</span>';
-        }).join("
-");
+        }).join(String.fromCharCode(10));
         booth.scrollTop = booth.scrollHeight;
       }
       function fmt(sec) {
