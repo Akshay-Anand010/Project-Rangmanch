@@ -4,6 +4,8 @@ Four original fictional experts sit together at a **newsroom debate desk** and *
 
 This is P0–P1: constitutions, a shared evidence index, a debate director, Hindi TTS stems, a TV-floor UI, and ship-blocker evals. It is **AI-generated commentary**, not an election advertisement.
 
+**Architecture (public, no secrets).** A standalone HTML map of the four panelists, the director, RAG, Azure Neural TTS SKUs, and Wav2Lip-256 lives at [`docs/index.html`](docs/index.html). After GitHub Pages is on: [akshay-anand010.github.io/Project-Rangmanch](https://akshay-anand010.github.io/Project-Rangmanch/).
+
 ## Open locally
 
 ```bash

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rangmanch — System architecture</title>
+  <meta name="description" content="Public architecture for Project Rangmanch: four original panelists and a director, stance-aware RAG, Azure Neural TTS SKUs, and Wav2Lip-256 talking heads. No secrets." />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="Rangmanch — System architecture" />
+  <meta property="og:description" content="Four panelists, a director, RAG, Azure TTS SKUs, Wav2Lip. A standalone map of the UP debate studio." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316110d'/%3E%3Cpath d='M4 24h24v3H4z' fill='%239c4221'/%3E%3Ccircle cx='8' cy='14' r='3' fill='%237f1d1d'/%3E%3Ccircle cx='14' cy='13' r='3' fill='%231e3a5f'/%3E%3Ccircle cx='20' cy='12' r='3.2' fill='%23c9a227'/%3E%3Ccircle cx='26' cy='13' r='3' fill='%233f4a28'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f0d0a;
+      --bg-2: #16130f;
+      --card: #1c1813;
+      --card-2: #221d17;
+      --ink: #f3eee4;
+      --ink-soft: #d8cfc0;
+      --muted: #9a9184;
+      --rule: #3a342c;
+      --rule-strong: #5a5044;
+      --terracotta: #c45c38;
+      --terracotta-deep: #9c4221;
+      --teal: #3aa0b8;
+      --teal-bright: #7dd3e8;
+      --gold: #c9a227;
+      --gold-dim: #8a7344;
+      --left: #c45454;
+      --center: #6ea0d4;
+      --right: #9cba6a;
+      --local: #e09a4a;
+      --director: #e8d48a;
+      --ok: #5ec27a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(196, 92, 56, 0.16), transparent 55%),
+        radial-gradient(800px 380px at 100% 0%, rgba(58, 160, 184, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+    a { color: var(--teal-bright); text-decoration-thickness: 1px; }
+    a:hover { color: var(--gold); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 96px; }
+
+    .skip {
+      position: absolute; left: -999px; top: 8px;
+      background: var(--gold); color: #111; padding: 8px 12px; border-radius: 8px; z-index: 20;
+    }
+    .skip:focus { left: 12px; }
+
+    /* Masthead */
+    .mast {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #221c16 0%, #181410 100%);
+      border: 1px solid var(--rule-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 40px 42px 28px;
+    }
+    .mast::before {
+      content: "";
+      position: absolute; inset: 0 0 auto 0; height: 7px;
+      background: linear-gradient(90deg, var(--left) 0 18%, var(--center) 18% 36%, var(--gold) 36% 54%, var(--right) 54% 72%, var(--local) 72% 88%, var(--teal) 88% 100%);
+    }
+    .kicker {
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin: 10px 0 12px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+    .subtitle { font-size: 1.12rem; color: var(--ink-soft); max-width: 44rem; margin: 0 0 22px; }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 10px 22px;
+      font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--rule); padding-top: 14px;
+    }
+    .meta-row b { color: var(--ink); font-weight: 650; }
+
+    nav.toc {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 0;
+      font-size: 12.5px;
+    }
+    nav.toc a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      border: 1px solid var(--rule);
+      padding: 9px 11px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+    }
+    nav.toc a:hover, nav.toc a.active {
+      border-color: var(--terracotta);
+      color: #fff;
+      background: rgba(196, 92, 56, 0.12);
+    }
+
+    section { margin-top: 52px; scroll-margin-top: 18px; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+    p.lead { color: var(--ink-soft); font-size: 1.05rem; max-width: 48rem; }
+    p { margin: 0 0 12px; color: var(--ink-soft); }
+    ul, ol { color: var(--ink-soft); margin: 0 0 14px; padding-left: 1.2rem; }
+    li { margin: 0 0 6px; }
+    strong { color: var(--ink); }
+    code, .mono { font-family: var(--mono); font-size: 0.88em; color: var(--gold); }
+
+    .num {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .grid-2, .grid-3, .grid-5, .pipeline, .stat-row { min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      min-width: 0;
+    }
+    .card h3 { margin-top: 0; }
+    .card.left { border-top: 4px solid var(--left); }
+    .card.center { border-top: 4px solid var(--center); }
+    .card.right { border-top: 4px solid var(--right); }
+    .card.local { border-top: 4px solid var(--local); }
+    .card.director { border-top: 4px solid var(--gold); }
+
+    .dot {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: #111; font-weight: 800; font-size: 13px; margin-bottom: 10px;
+    }
+    .dot.left { background: var(--left); color: #fff; }
+    .dot.center { background: var(--center); color: #111; }
+    .dot.right { background: var(--right); color: #111; }
+    .dot.local { background: var(--local); color: #111; }
+    .dot.director { background: var(--gold); }
+
+    .role {
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      font-weight: 700; margin: 0 0 6px;
+    }
+    .left .role { color: var(--left); }
+    .center .role { color: var(--center); }
+    .right .role { color: var(--right); }
+    .local .role { color: var(--local); }
+    .director .role { color: var(--gold); }
+    .field { font-style: italic; color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .chip {
+      font-size: 11px;
+      border: 1px solid var(--rule);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: var(--bg-2);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      margin: 0 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    th {
+      background: #26211b;
+      color: var(--ink);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .sku { font-family: var(--mono); font-size: 12.5px; color: var(--gold); white-space: nowrap; }
+
+    .callout {
+      border: 1px solid var(--rule-strong);
+      background: linear-gradient(180deg, #241e18, var(--card));
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      margin: 16px 0;
+    }
+    .callout.safety { border-color: #6b5428; background: #241c12; }
+
+    figure.diagram {
+      margin: 0;
+      background: #14110e;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .diagram-pane {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .diagram svg { display: block; width: 100%; height: auto; min-width: 720px; }
+    figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pipe {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      position: relative;
+    }
+    .pipe strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+    .pipe .step {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 6px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat b { display: block; font-family: var(--serif); font-size: 1.45rem; color: var(--ink); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-strong);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 8px; border-radius: 999px;
+      background: #2a241c; color: var(--gold);
+    }
+
+    .rundown { list-style: none; padding: 0; margin: 12px 0 0; border-left: 2px solid var(--rule-strong); }
+    .rundown li { position: relative; padding: 0 0 16px 22px; margin: 0; }
+    .rundown li::before {
+      content: ""; position: absolute; left: -7px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--card); border: 2px solid var(--terracotta);
+    }
+    .time { font-size: 12px; font-weight: 700; color: var(--terracotta); letter-spacing: 0.04em; }
+
+    @media (max-width: 980px) {
+      .grid-5, .pipeline, .stat-row { grid-template-columns: 1fr 1fr; }
+      nav.toc { grid-template-columns: 1fr 1fr; }
+      .mast { padding: 28px 20px 20px; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-5, .pipeline, .stat-row, nav.toc { grid-template-columns: 1fr; }
+      .diagram { padding: 8px; }
+      .diagram svg { min-width: 720px; }
+      .table-wrap.wide table { min-width: 720px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      .mast, .card, .diagram { box-shadow: none; background: #fff; color: #111; border-color: #ccc; }
+      nav.toc { display: none; }
+      p, li, td { color: #222; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to architecture</a>
+  <div class="wrap">
+    <header class="mast">
+      <div class="kicker">Project Rangmanch · Public architecture</div>
+      <h1>Four experts, a director,<br />one evidence index.</h1>
+      <p class="subtitle">
+        Rangmanch is a newsroom debate studio: original fictional panelists argue Uttar Pradesh
+        as a 20–30 minute film. Currency is retrieval. Speech is named Azure Neural SKUs.
+        Picture is Wav2Lip-256 on illustrated humans — never living politicians.
+      </p>
+      <div class="meta-row">
+        <span><b>Repo</b> <a href="https://github.com/Akshay-Anand010/Project-Rangmanch">Akshay-Anand010/Project-Rangmanch</a></span>
+        <span><b>Phase</b> P0–P1 in tree (constitutions, RAG, director, Hindi stems, Wav2Lip)</span>
+        <span><b>License</b> MIT</span>
+        <span><b>Secrets</b> none in this page or this repository</span>
+        <span><b>Updated</b> 18 Dec 2026, Asia/Calcutta</span>
+      </div>
+      <nav class="toc" aria-label="Sections">
+        <a href="#overview">1. Overview</a>
+        <a href="#company">2. Company + director</a>
+        <a href="#director">3. Director runtime</a>
+        <a href="#rag">4. RAG loop</a>
+        <a href="#tts">5. Azure TTS SKUs</a>
+        <a href="#wav2lip">6. Wav2Lip</a>
+        <a href="#pipeline">7. Produce pipeline</a>
+        <a href="#evals">8. Evals &amp; disclosure</a>
+      </nav>
+    </header>
+
+    <section id="overview">
+      <p class="num">01 — Layers</p>
+      <h2>System at a glance</h2>
+      <p class="lead">
+        Four layers, one ship button. The runtime never publishes. A human editor signs
+        the episode ID. Training (when it exists) is for voice and method;
+        <strong>the news cycle lives in the index</strong>.
+      </p>
+      <figure class="diagram" aria-label="Four-layer architecture">
+        <div class="diagram-pane">
+        <svg viewBox="0 0 1040 460" role="img">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7344"/>
+            </marker>
+          </defs>
+          <rect width="1040" height="460" rx="12" fill="#100e0c"/>
+          <text x="28" y="32" fill="#c9a227" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2">INGEST</text>
+          <rect x="24" y="44" width="188" height="72" rx="10" fill="#1c1813" stroke="#5a5044"/>
+          <text x="118" y="74" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Public sources</text>
+          <text x="118" y="94" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">ECI · stats · news · PDFs</text>
+          <rect x="248" y="44" width="188" height="72" rx="10" fill="#1c1813" stroke="#5a5044"/>
+          <text x="342" y="74" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Clean + cite</text>
+          <text x="342" y="94" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">chunk · hash · timestamp</text>
+          <rect x="472" y="44" width="220" height="72" rx="10" fill="#164e63"/>
+          <text x="582" y="74" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Evidence index</text>
+          <text x="582" y="94" text-anchor="middle" fill="#a5f3fc" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">passages + SQL facts</text>
+          <rect x="728" y="44" width="288" height="72" rx="10" fill="#1c1813" stroke="#c9a227"/>
+          <text x="872" y="74" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Freshness scheduler</text>
+          <text x="872" y="94" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">daily · hourly in campaign</text>
+
+          <text x="28" y="156" fill="#c9a227" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2">CHARACTER RUNTIME</text>
+          <rect x="24" y="168" width="188" height="88" rx="10" fill="#7f1d1d"/>
+          <text x="118" y="204" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Kavita</text>
+          <text x="118" y="224" text-anchor="middle" fill="#fecaca" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">left · labour</text>
+          <rect x="228" y="168" width="188" height="88" rx="10" fill="#1e3a5f"/>
+          <text x="322" y="204" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Sameer</text>
+          <text x="322" y="224" text-anchor="middle" fill="#bfdbfe" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">center · data</text>
+          <rect x="432" y="168" width="176" height="88" rx="10" fill="#3f4a28"/>
+          <text x="520" y="204" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Aditya</text>
+          <text x="520" y="224" text-anchor="middle" fill="#d9f99d" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">right · coalition</text>
+          <rect x="624" y="168" width="188" height="88" rx="10" fill="#92400e"/>
+          <text x="718" y="204" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Neelam</text>
+          <text x="718" y="224" text-anchor="middle" fill="#fde68a" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">local · geography</text>
+          <rect x="828" y="168" width="188" height="88" rx="10" fill="#c9a227"/>
+          <text x="922" y="204" text-anchor="middle" fill="#1a1714" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Director</text>
+          <text x="922" y="224" text-anchor="middle" fill="#3d3420" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">clock · airtime · cites</text>
+
+          <text x="28" y="292" fill="#c9a227" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2">GATE</text>
+          <rect x="24" y="304" width="488" height="64" rx="10" fill="#1c1813" stroke="#c45c38" stroke-width="2"/>
+          <text x="268" y="332" text-anchor="middle" fill="#f3eee4" font-size="14" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Cite · safety evals · human editor sign-off</text>
+          <text x="268" y="352" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">no auto-publish · episode ID stored with the signature</text>
+
+          <text x="540" y="292" fill="#c9a227" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2">PICTURE + SOUND</text>
+          <rect x="540" y="304" width="228" height="64" rx="10" fill="#1c1813" stroke="#5a5044"/>
+          <text x="654" y="332" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Azure Neural TTS</text>
+          <text x="654" y="352" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">Madhur + Swara SKUs</text>
+          <rect x="788" y="304" width="228" height="64" rx="10" fill="#1c1813" stroke="#5a5044"/>
+          <text x="902" y="332" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Wav2Lip-256 ONNX</text>
+          <text x="902" y="352" text-anchor="middle" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">YuNet · idle · desk mux</text>
+
+          <g stroke="#8a7344" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+            <line x1="212" y1="80" x2="244" y2="80"/>
+            <line x1="436" y1="80" x2="468" y2="80"/>
+            <line x1="692" y1="80" x2="724" y2="80"/>
+            <line x1="582" y1="116" x2="582" y2="158"/>
+            <line x1="268" y1="368" x2="268" y2="400"/>
+            <line x1="268" y1="400" x2="654" y2="400"/>
+            <line x1="654" y1="400" x2="654" y2="368"/>
+            <line x1="768" y1="336" x2="784" y2="336"/>
+          </g>
+          <text x="28" y="440" fill="#9a9184" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">Shared index → five seats retrieve → director sequences → TTS stems → lip-sync → editor. Secrets never enter this path.</text>
+        </svg>
+        </div>
+        <figcaption>Figure 1. Ingest feeds a shared index. Four adapters plus a director retrieve from it. Nothing ships without cite, eval, and a human signature.</figcaption>
+      </figure>
+
+      <div class="stat-row">
+        <div class="stat"><b>5</b><span>Seats on the desk (4 panelists + director)</span></div>
+        <div class="stat"><b>17 / 37 / 18</b><span>Sources · fact rows · passages in Episode 1</span></div>
+        <div class="stat"><b>2 SKUs</b><span>Azure Neural voices, five seats via DSP</span></div>
+        <div class="stat"><b>256 px</b><span>Wav2Lip ONNX crop · 12.5 fps talk</span></div>
+      </div>
+      <div class="callout">
+        <p style="margin:0">
+          <strong>Hard rules that the architecture enforces.</strong> Characters are original.
+          They do not impersonate living journalists or politicians. Empirical lines bind to the
+          index or they are dropped. Unsourced rhetoric is allowed only as marked opinion.
+          No API keys, Speech tokens, or model URLs that require credentials appear here.
+        </p>
+      </div>
+    </section>
+
+    <section id="company">
+      <p class="num">02 — The repertory</p>
+      <h2>Four panelists and a director</h2>
+      <p class="lead">
+        Each panelist is an expert in a real field, not a mascot for a party. Stance is a
+        <em>lens on evidence</em>. The director is not a fifth pundit: they own the clock.
+      </p>
+      <figure class="diagram" aria-label="Newsroom desk seating">
+        <div class="diagram-pane">
+        <svg viewBox="0 0 1040 280" role="img">
+          <rect width="1040" height="280" rx="12" fill="#100e0c"/>
+          <polygon points="40,210 1000,198 980,250 60,262" fill="#3a2c1c"/>
+          <polygon points="70,204 970,194 960,218 80,228" fill="#6b5428"/>
+          <text x="520" y="248" text-anchor="middle" fill="#c9a227" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">रंगमंच desk · viewer</text>
+          <g font-family="ui-sans-serif,system-ui,sans-serif">
+            <rect x="48" y="36" width="168" height="150" rx="12" fill="#7f1d1d"/>
+            <text x="132" y="78" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Kavita</text>
+            <text x="132" y="100" text-anchor="middle" fill="#fecaca" font-size="11">LEFT</text>
+            <text x="132" y="124" text-anchor="middle" fill="#fecaca" font-size="11">look +10°</text>
+            <text x="132" y="148" text-anchor="middle" fill="#fecaca" font-size="11">SwaraNeural</text>
+            <rect x="240" y="36" width="168" height="150" rx="12" fill="#1e3a5f"/>
+            <text x="324" y="78" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Sameer</text>
+            <text x="324" y="100" text-anchor="middle" fill="#bfdbfe" font-size="11">CENTER</text>
+            <text x="324" y="124" text-anchor="middle" fill="#bfdbfe" font-size="11">look +6°</text>
+            <text x="324" y="148" text-anchor="middle" fill="#bfdbfe" font-size="11">MadhurNeural</text>
+            <rect x="432" y="24" width="176" height="162" rx="12" fill="#c9a227"/>
+            <text x="520" y="70" text-anchor="middle" fill="#1a1714" font-size="15" font-weight="700">Director</text>
+            <text x="520" y="92" text-anchor="middle" fill="#3d3420" font-size="11">ANCHOR · CLOCK</text>
+            <text x="520" y="116" text-anchor="middle" fill="#3d3420" font-size="11">look 0°</text>
+            <text x="520" y="140" text-anchor="middle" fill="#3d3420" font-size="11">MadhurNeural</text>
+            <text x="520" y="164" text-anchor="middle" fill="#3d3420" font-size="11">not a pundit</text>
+            <rect x="632" y="36" width="168" height="150" rx="12" fill="#3f4a28"/>
+            <text x="716" y="78" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Aditya</text>
+            <text x="716" y="100" text-anchor="middle" fill="#d9f99d" font-size="11">RIGHT</text>
+            <text x="716" y="124" text-anchor="middle" fill="#d9f99d" font-size="11">look −6°</text>
+            <text x="716" y="148" text-anchor="middle" fill="#d9f99d" font-size="11">MadhurNeural</text>
+            <rect x="824" y="36" width="168" height="150" rx="12" fill="#92400e"/>
+            <text x="908" y="78" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Neelam</text>
+            <text x="908" y="100" text-anchor="middle" fill="#fde68a" font-size="11">LOCAL</text>
+            <text x="908" y="124" text-anchor="middle" fill="#fde68a" font-size="11">look −10°</text>
+            <text x="908" y="148" text-anchor="middle" fill="#fde68a" font-size="11">SwaraNeural</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>Figure 2. Floor order in <code>talking_heads.py</code>: Kavita · Sameer · Director · Aditya · Neelam. Look-bias aims listening gaze at whoever has the floor.</figcaption>
+      </figure>
+
+      <div class="grid-5" style="margin-top:16px">
+        <article class="card left">
+          <div class="dot left">KB</div>
+          <p class="role">Left · labour</p>
+          <h3>Dr. Kavita Banerjee</h3>
+          <p class="field">Labour economist. Welfare, agrarian work, caste–class, PHC delivery.</p>
+          <p>Cites PLFS, MNREGA, NFHS before adjectives. Concedes a delivery win; will not concede the unit of analysis.</p>
+          <div class="chip-row">
+            <span class="chip">Interrupt: cite</span>
+            <span class="chip">Awadh Hindi</span>
+          </div>
+        </article>
+        <article class="card center">
+          <div class="dot center">SK</div>
+          <p class="role">Center · data</p>
+          <h3>Sameer Khanna</h3>
+          <p class="field">Election data editor. Turnout, swing, manifesto-vs-delivery.</p>
+          <p>Method referee, not both-sides. Halts for “which series, which year, which units?”</p>
+          <div class="chip-row">
+            <span class="chip">Interrupt: definition</span>
+            <span class="chip">Lucknow desk</span>
+          </div>
+        </article>
+        <article class="card director">
+          <div class="dot director">RD</div>
+          <p class="role">Director · clock</p>
+          <h3>Rangmanch Director</h3>
+          <p class="field">Owns rundown, interrupts, object of the week, two geography seats.</p>
+          <p>Rejects campaigning, invented quotes, and empirical claims without cites. Not a fifth opinion.</p>
+          <div class="chip-row">
+            <span class="chip">Airtime floor 180s</span>
+            <span class="chip">Geo block 240s</span>
+          </div>
+        </article>
+        <article class="card right">
+          <div class="dot right">AS</div>
+          <p class="role">Right · coalition</p>
+          <h3>Dr. Aditya Sharma</h3>
+          <p class="field">Political economist. Growth, security, federal bargains, majority glue.</p>
+          <p>Asks what alternative majority can be assembled. Culture is a variable, not a slur.</p>
+          <div class="chip-row">
+            <span class="chip">Interrupt: cite</span>
+            <span class="chip">Braj colour</span>
+          </div>
+        </article>
+        <article class="card local">
+          <div class="dot local">NV</div>
+          <p class="role">Local · geography</p>
+          <h3>Neelam Verma</h3>
+          <p class="field">Vidhan Sabha beat. SP, BSP, RLD, Apna Dal, NISHAD, seat-family maps.</p>
+          <p>Relocates statewide claims to two named assembly segments. Alliance without booth transfer is a poster.</p>
+          <div class="chip-row">
+            <span class="chip">Interrupt: place</span>
+            <span class="chip">Purvanchal / west</span>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:14px;font-size:13.5px;color:var(--muted)">
+        Constitutions live in <code>src/data/constitutions.ts</code>. Prompt packs in
+        <code>src/data/prompt-packs.ts</code>. Names, portraits, and voices are original.
+        Public remarks of living people appear only as cited paraphrase.
+      </p>
+    </section>
+
+    <section id="director">
+      <p class="num">03 — The clock</p>
+      <h2>Debate director</h2>
+      <p>
+        <code>produceEpisode()</code> in <code>src/lib/director.ts</code> is the runtime.
+        It loads beats, checks every citation against the index, stamps durations
+        (audio when present, else ~108 Hindi WPM), builds the rundown clock, and
+        writes airtime. A live run <strong>drops</strong> empirical beats with no cite.
+      </p>
+      <div class="grid-2">
+        <div>
+          <ol class="rundown">
+            <li><span class="time">0:00 – 1:30</span> <strong> Cold open.</strong> One object, one number. No welcome-to-the-debate.</li>
+            <li><span class="time">1:30 – 3:30</span> <strong> Frame.</strong> One sentence on screen. First-episode intros only here.</li>
+            <li><span class="time">3:30 – 6:30</span> <strong> Opening marks.</strong> 40–48s cap. Cut anyone who campaigns.</li>
+            <li><span class="time">6:30 – 11:30</span> <strong> Clash I — data duel.</strong> Sameer tables a series.</li>
+            <li><span class="time">11:30 – 16:30</span> <strong> Ground geography.</strong> Neelam’s protected block. Two seats.</li>
+            <li><span class="time">16:30 – 21:30</span> <strong> Clash II — values.</strong> Still cited.</li>
+            <li><span class="time">21:30 – 24:30</span> <strong> Floating voter.</strong> What those two seats actually hear.</li>
+            <li><span class="time">24:30 – 26:30+</span> <strong> Bets + disclosure.</strong> Opinion labelled. Source card. AI sting.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Contracts the director enforces</h3>
+          <ul>
+            <li><strong>Airtime floor</strong> 180s per panelist in the final cut.</li>
+            <li><strong>Geography block</strong> 240s target for Neelam inside the geography act (thin if &lt; 55%).</li>
+            <li><strong>Opening-mark cap</strong> 48s written / 60s flagged after audio stamp.</li>
+            <li><strong>Interrupt rights</strong> Sameer = definition, Neelam = place, others = contradiction with a cite. Overlap ~0.65s.</li>
+            <li><strong>Object of the week</strong> and two assembly seats assigned on the rundown, not improvised.</li>
+            <li><strong>Editor sign-off</strong> stored with the episode ID. No auto-publish.</li>
+          </ul>
+          <p class="chip-row" style="margin:0">
+            <span class="chip">Episode 1: ep01-yogi-shah</span>
+            <span class="chip">Gorakhpur Urban · Baghpat</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rag">
+      <p class="num">04 — Currency is retrieval</p>
+      <h2>RAG loop</h2>
+      <p class="lead">
+        Characters do not “follow the news” by training. If a rally, affidavit, or turnout
+        note is not in the index with a timestamp and a URL or file hash, they may not
+        assert it as fact. Missing series are refused out loud:
+        <em>mujhe yeh series nahi mili</em>.
+      </p>
+      <figure class="diagram" aria-label="Stance-aware RAG">
+        <div class="diagram-pane">
+        <svg viewBox="0 0 1040 340" role="img">
+          <rect width="1040" height="340" rx="12" fill="#100e0c"/>
+          <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">
+            <rect x="24" y="36" width="200" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="124" y="64" text-anchor="middle" fill="#f3eee4" font-weight="700">1 Query</text>
+            <text x="124" y="84" text-anchor="middle" fill="#9a9184">beat + speaker id</text>
+            <rect x="260" y="36" width="220" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="370" y="64" text-anchor="middle" fill="#f3eee4" font-weight="700">2 Expand</text>
+            <text x="370" y="84" text-anchor="middle" fill="#9a9184">constitution + prompt hints</text>
+            <rect x="516" y="36" width="240" height="70" rx="10" fill="#164e63"/>
+            <text x="636" y="64" text-anchor="middle" fill="#fff" font-weight="700">3 Score passages</text>
+            <text x="636" y="84" text-anchor="middle" fill="#a5f3fc">token overlap × stance boost 1.4</text>
+            <rect x="792" y="36" width="224" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="904" y="64" text-anchor="middle" fill="#f3eee4" font-weight="700">4 Top-k</text>
+            <text x="904" y="84" text-anchor="middle" fill="#9a9184">k = 5, score &gt; 0</text>
+
+            <rect x="24" y="140" width="320" height="86" rx="10" fill="#1c1813" stroke="#c9a227"/>
+            <text x="184" y="174" text-anchor="middle" fill="#f3eee4" font-weight="700">Dual store</text>
+            <text x="184" y="196" text-anchor="middle" fill="#9a9184">Passages (narrative) · Fact table (numbers)</text>
+            <text x="184" y="214" text-anchor="middle" fill="#9a9184">Provenance on every row</text>
+
+            <rect x="368" y="140" width="320" height="86" rx="10" fill="#1c1813" stroke="#c45c38"/>
+            <text x="528" y="174" text-anchor="middle" fill="#f3eee4" font-weight="700">citeExists()</text>
+            <text x="528" y="196" text-anchor="middle" fill="#9a9184">source + optional factIds + passageIds</text>
+            <text x="528" y="214" text-anchor="middle" fill="#9a9184">empirical beat with no cite → reject</text>
+
+            <rect x="712" y="140" width="304" height="86" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="864" y="174" text-anchor="middle" fill="#f3eee4" font-weight="700">Speak or refuse</text>
+            <text x="864" y="196" text-anchor="middle" fill="#9a9184">bound spans on screen</text>
+            <text x="864" y="214" text-anchor="middle" fill="#9a9184">opinion labelled · series missing said aloud</text>
+
+            <rect x="24" y="250" width="230" height="64" rx="10" fill="#7f1d1d"/>
+            <text x="139" y="276" text-anchor="middle" fill="#fff" font-weight="700">Kavita expand</text>
+            <text x="139" y="296" text-anchor="middle" fill="#fecaca">labour · MNREGA · PHC</text>
+            <rect x="270" y="250" width="230" height="64" rx="10" fill="#1e3a5f"/>
+            <text x="385" y="276" text-anchor="middle" fill="#fff" font-weight="700">Sameer expand</text>
+            <text x="385" y="296" text-anchor="middle" fill="#bfdbfe">turnout · series · 403</text>
+            <rect x="516" y="250" width="230" height="64" rx="10" fill="#3f4a28"/>
+            <text x="631" y="276" text-anchor="middle" fill="#fff" font-weight="700">Aditya expand</text>
+            <text x="631" y="296" text-anchor="middle" fill="#d9f99d">coalition · NDA · majority</text>
+            <rect x="762" y="250" width="254" height="64" rx="10" fill="#92400e"/>
+            <text x="889" y="276" text-anchor="middle" fill="#fff" font-weight="700">Neelam expand</text>
+            <text x="889" y="296" text-anchor="middle" fill="#fde68a">Gorakhpur · Baghpat · booth</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>Figure 3. Same index, different query expansion. Rerank still prefers the same underlying document when they argue the same fact. Implementation: <code>src/lib/rag.ts</code>.</figcaption>
+      </figure>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Index design (Episode 1)</h3>
+          <ul>
+            <li><strong>17 sources</strong> with publisher, URL, published date, retrieved-at, licence class (<code>public_primary</code> · <code>public_news</code> · <code>secondary_compile</code>).</li>
+            <li><strong>37 fact rows</strong> for numbers that must not drift in embedding space (403, 202, 255, 41.29%, seat tables).</li>
+            <li><strong>18 passages</strong> tagged with stance hints so retrieve can boost without inventing a second corpus.</li>
+            <li><strong>Decay (planned):</strong> campaign statements older than a window are marked superseded, not deleted.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What RAG is not</h3>
+          <ul>
+            <li>Not a fine-tune on this week’s rallies.</li>
+            <li>Not unpaid full-text dumps of paywalled wire into training.</li>
+            <li>Not a licence to launder unnamed-source reporting into the fact table. Those stay passages, labelled as such.</li>
+            <li>P1 retrieve is lexical overlap + stance boost, not a hosted vector DB. The contract (cite-or-fail) is the part that must survive a later embedder swap.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tts">
+      <p class="num">05 — Speech personas</p>
+      <h2>Azure Neural TTS SKUs</h2>
+      <p class="lead">
+        Two models per seat, not one: a language persona (constitution + adapter) and a
+        <strong>speech persona</strong>. Microsoft’s Hindi catalog has no Awadh / Braj /
+        Purvanchal SKU. Belt is a written property plus local DSP. The neural voice
+        <em>names</em> are Azure AI Speech SKUs.
+      </p>
+      <div class="table-wrap wide">
+      <table>
+        <thead>
+          <tr>
+            <th>Seat</th>
+            <th>Azure Neural SKU</th>
+            <th>Locale</th>
+            <th>Catalog gender</th>
+            <th>Rate</th>
+            <th>Pitch</th>
+            <th>Formant</th>
+            <th>Belt (not a SKU)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Director</strong></td>
+            <td class="sku">hi-IN-MadhurNeural</td>
+            <td>hi-IN</td>
+            <td>Male</td>
+            <td>−2%</td>
+            <td>−3 Hz</td>
+            <td>0.97</td>
+            <td>Awadh · Lucknow desk</td>
+          </tr>
+          <tr>
+            <td><strong>Kavita</strong></td>
+            <td class="sku">hi-IN-SwaraNeural</td>
+            <td>hi-IN</td>
+            <td>Female</td>
+            <td>−4%</td>
+            <td>−2 Hz</td>
+            <td>0.98</td>
+            <td>Awadh · household</td>
+          </tr>
+          <tr>
+            <td><strong>Sameer</strong></td>
+            <td class="sku">hi-IN-MadhurNeural</td>
+            <td>hi-IN</td>
+            <td>Male</td>
+            <td>+6%</td>
+            <td>+6 Hz</td>
+            <td>1.035</td>
+            <td>Awadh · copy desk</td>
+          </tr>
+          <tr>
+            <td><strong>Aditya</strong></td>
+            <td class="sku">hi-IN-MadhurNeural</td>
+            <td>hi-IN</td>
+            <td>Male</td>
+            <td>−3%</td>
+            <td>−1 Hz</td>
+            <td>0.945</td>
+            <td>Braj · west UP</td>
+          </tr>
+          <tr>
+            <td><strong>Neelam</strong></td>
+            <td class="sku">hi-IN-SwaraNeural</td>
+            <td>hi-IN</td>
+            <td>Female</td>
+            <td>+8%</td>
+            <td>+7 Hz</td>
+            <td>1.045</td>
+            <td>Purvanchal</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <figure class="diagram" aria-label="TTS SKU fan-out" style="margin-top:16px">
+        <div class="diagram-pane">
+        <svg viewBox="0 0 1040 260" role="img">
+          <rect width="1040" height="260" rx="12" fill="#100e0c"/>
+          <g font-family="ui-sans-serif,system-ui,sans-serif">
+            <rect x="40" y="70" width="220" height="88" rx="12" fill="#164e63"/>
+            <text x="150" y="106" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">hi-IN-MadhurNeural</text>
+            <text x="150" y="128" text-anchor="middle" fill="#a5f3fc" font-size="11">Azure Neural SKU</text>
+            <rect x="40" y="170" width="220" height="60" rx="12" fill="#7f1d1d"/>
+            <text x="150" y="206" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">hi-IN-SwaraNeural</text>
+            <rect x="360" y="30" width="280" height="54" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="500" y="52" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700">Phrase synth (no custom SSML)</text>
+            <text x="500" y="70" text-anchor="middle" fill="#9a9184" font-size="11">rate / pitch jitter per clause</text>
+            <rect x="360" y="100" width="280" height="54" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="500" y="122" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700">Local silence + breath</text>
+            <text x="500" y="140" text-anchor="middle" fill="#9a9184" font-size="11">Edge rejects &lt;break&gt; / &lt;prosody&gt;</text>
+            <rect x="360" y="170" width="280" height="54" rx="10" fill="#1c1813" stroke="#c9a227"/>
+            <text x="500" y="192" text-anchor="middle" fill="#f3eee4" font-size="13" font-weight="700">Formant · compressor · loudnorm</text>
+            <text x="500" y="210" text-anchor="middle" fill="#9a9184" font-size="11">I=−16 LUFS · TP=−1.5 · LRA=11</text>
+            <rect x="700" y="24" width="300" height="44" rx="10" fill="#c9a227"/>
+            <text x="850" y="52" text-anchor="middle" fill="#1a1714" font-size="13" font-weight="700">Director · Madhur · 0.97</text>
+            <rect x="700" y="76" width="300" height="36" rx="10" fill="#7f1d1d"/>
+            <text x="850" y="100" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Kavita · Swara · 0.98</text>
+            <rect x="700" y="120" width="300" height="36" rx="10" fill="#1e3a5f"/>
+            <text x="850" y="144" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Sameer · Madhur · 1.035</text>
+            <rect x="700" y="164" width="300" height="36" rx="10" fill="#3f4a28"/>
+            <text x="850" y="188" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Aditya · Madhur · 0.945</text>
+            <rect x="700" y="208" width="300" height="36" rx="10" fill="#92400e"/>
+            <text x="850" y="232" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Neelam · Swara · 1.045</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>Figure 4. Two catalog SKUs fan out to five seats. Formant is an <code>asetrate</code> shift so Madhur-seats do not collapse into one newscaster.</figcaption>
+      </figure>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>P1 path (what is in the repo)</h3>
+          <ul>
+            <li><code>src/scripts/voices.py</code> via <code>edge-tts</code> against Microsoft’s Edge neural catalog, using the <strong>same voice names</strong> as Azure AI Speech.</li>
+            <li>No Speech key, region, or endpoint is stored. The script takes no credentials.</li>
+            <li>Custom SSML is rejected by that service, so phrase splitting implements the same controls: silence for <code>&lt;break&gt;</code>, per-phrase rate/pitch for <code>&lt;prosody&gt;</code>, pink-noise inhale for breath.</li>
+            <li>Interrupt first-phrase gets +10 rate so overlap barges in.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Production Azure SKU (when Speech is paid)</h3>
+          <ul>
+            <li><strong>Azure AI Speech resource, S0 (Standard)</strong> — neural voices billed per character. F0 is not the path for a 26-minute five-seat film.</li>
+            <li>Voice names stay <code>hi-IN-MadhurNeural</code> and <code>hi-IN-SwaraNeural</code>. No custom neural voice of a public figure. Ever.</li>
+            <li>Keys live in a secret manager / GitHub Actions secret / Azure Key Vault — <strong>never</strong> in git, prompts, logs, or this HTML.</li>
+            <li>Same loudness target (−16 LUFS) so a later S0 swap does not remix the desk.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p style="margin:0">
+          Voices are synthetic. They are not clones of journalists, anchors, or politicians.
+          Yogi Adityanath and Amit Shah are never performed. Hindi is conversational UP-belt,
+          not broadcast TTS. Human punch-in remains allowed on any line that fails a listen test.
+        </p>
+      </div>
+    </section>
+
+    <section id="wav2lip">
+      <p class="num">06 — Picture</p>
+      <h2>Wav2Lip-256 talking heads</h2>
+      <p class="lead">
+        Lip-sync is the published <strong>wav2lip-onnx-256</strong> model
+        (Kedreamix / Linly-Talker 256 checkpoint). Portraits are original illustrated humans.
+        The ARTPARK Vaani checkpoint is ASR, not a talking-head, and is not used for visemes.
+      </p>
+      <figure class="diagram" aria-label="Wav2Lip pipeline">
+        <div class="diagram-pane">
+        <svg viewBox="0 0 1040 300" role="img">
+          <rect width="1040" height="300" rx="12" fill="#100e0c"/>
+          <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">
+            <rect x="24" y="40" width="160" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="104" y="68" text-anchor="middle" fill="#f3eee4" font-weight="700">Portrait JPG</text>
+            <text x="104" y="88" text-anchor="middle" fill="#9a9184">original · 5 seats</text>
+            <rect x="24" y="130" width="160" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="104" y="158" text-anchor="middle" fill="#f3eee4" font-weight="700">Hindi stem</text>
+            <text x="104" y="178" text-anchor="middle" fill="#9a9184">mp3 · 16 kHz mel</text>
+            <rect x="220" y="84" width="170" height="72" rx="10" fill="#164e63"/>
+            <text x="305" y="112" text-anchor="middle" fill="#fff" font-weight="700">YuNet face</text>
+            <text x="305" y="132" text-anchor="middle" fill="#a5f3fc">5 landmarks · blink</text>
+            <rect x="424" y="40" width="190" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="519" y="68" text-anchor="middle" fill="#f3eee4" font-weight="700">Mel 80 × 16</text>
+            <text x="519" y="88" text-anchor="middle" fill="#9a9184">n_fft 800 · hop 200</text>
+            <rect x="424" y="130" width="190" height="70" rx="10" fill="#9c4221"/>
+            <text x="519" y="158" text-anchor="middle" fill="#fff" font-weight="700">wav2lip_256.onnx</text>
+            <text x="519" y="178" text-anchor="middle" fill="#fed7aa">CPU · 256 px crop</text>
+            <rect x="648" y="40" width="170" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="733" y="68" text-anchor="middle" fill="#f3eee4" font-weight="700">Talk frames</text>
+            <text x="733" y="88" text-anchor="middle" fill="#9a9184">mouth from ONNX</text>
+            <rect x="648" y="130" width="170" height="70" rx="10" fill="#1c1813" stroke="#5a5044"/>
+            <text x="733" y="158" text-anchor="middle" fill="#f3eee4" font-weight="700">Idle loop</text>
+            <text x="733" y="178" text-anchor="middle" fill="#9a9184">blink · sway · 4s</text>
+            <rect x="848" y="70" width="168" height="100" rx="10" fill="#c9a227"/>
+            <text x="932" y="112" text-anchor="middle" fill="#1a1714" font-weight="700">Desk composite</text>
+            <text x="932" y="132" text-anchor="middle" fill="#3d3420">1280×720 · LIVE</text>
+            <text x="932" y="150" text-anchor="middle" fill="#3d3420">overlap mux</text>
+            <text x="520" y="240" text-anchor="middle" fill="#9a9184">FPS 12.5 · warp_live on talk and idle · listening look-bias · no lid paint on talk frames</text>
+            <text x="520" y="262" text-anchor="middle" fill="#9a9184">Weights: public GitHub release of wav2lip_256.onnx + OpenCV YuNet 2023-03. Cached locally, not committed (~205 MB).</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>Figure 5. <code>src/scripts/talking_heads.py</code>. Talk clips already carry head motion; idle gets blink and a light look-at warp. The desk is not a Zoom grid of four — five seats, one floor, overlapping audio.</figcaption>
+      </figure>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <p class="pill">Talk</p>
+          <h3>Visemes from audio</h3>
+          <p>Lower half of the 256 crop is masked; the ONNX predicts the mouth from the mel chunk. Composite back onto the portrait. Then <code>warp_live</code> (breathe, nod, sway).</p>
+        </div>
+        <div class="card">
+          <p class="pill">Idle</p>
+          <h3>Listening humans</h3>
+          <p>No Wav2Lip on idle — idle must not chew. YuNet landmarks drive a soft lid. Rare double blink. Look-bias toward the speaker.</p>
+        </div>
+        <div class="card">
+          <p class="pill">Floor</p>
+          <h3>Overlap is a feature</h3>
+          <p>Director and Neelam can be live together. Soft spot on the speaker. Hindi lower-thirds. Mix uses <code>adelay</code> + <code>amix</code>, same −16 LUFS.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <p class="num">07 — From beats to film</p>
+      <h2>Produce pipeline</h2>
+      <p>Commands in the repo README. Each stage is a file contract, not a hidden SaaS.</p>
+      <div class="pipeline">
+        <div class="pipe"><div class="step">1</div><strong>Beats</strong>cite-bound Hindi in <code>beats-ep01.ts</code></div>
+        <div class="pipe"><div class="step">2</div><strong>produce</strong>rundown + evals → <code>public/episode-1.json</code></div>
+        <div class="pipe"><div class="step">3</div><strong>voices</strong>Azure SKUs → <code>public/audio/ep01</code></div>
+        <div class="pipe"><div class="step">4</div><strong>produce</strong>stamp real clip lengths</div>
+        <div class="pipe"><div class="step">5</div><strong>talking</strong>Wav2Lip + idle + desk</div>
+        <div class="pipe"><div class="step">6</div><strong>evals</strong>eight ship-blockers</div>
+        <div class="pipe"><div class="step">7</div><strong>editor</strong>1× watch · sign · ship</div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Code map</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Path</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>src/data/constitutions.ts</code></td><td>Four briefs + director constants</td></tr>
+              <tr><td><code>src/data/prompt-packs.ts</code></td><td>Persona system + retrieve hints</td></tr>
+              <tr><td><code>src/data/evidence.ts</code></td><td>Index: sources, facts, passages, gold set</td></tr>
+              <tr><td><code>src/lib/rag.ts</code></td><td>Expand, retrieve, citeExists</td></tr>
+              <tr><td><code>src/lib/director.ts</code></td><td>Rundown, airtime, reject</td></tr>
+              <tr><td><code>src/lib/evals.ts</code></td><td>Ship-blocker battery</td></tr>
+              <tr><td><code>src/scripts/voices.py</code></td><td>Azure Neural SKU stems</td></tr>
+              <tr><td><code>src/scripts/talking_heads.py</code></td><td>Wav2Lip-256 + desk</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>What never enters git</h3>
+          <ul>
+            <li>Azure Speech keys, regions, private endpoints.</li>
+            <li><code>.env*</code> (gitignored). Cursor identity is simulated in <code>cursor/identity.dev.ts</code>.</li>
+            <li>The ~205&nbsp;MB <code>wav2lip_256.onnx</code> weight (downloaded to a local cache on first run).</li>
+            <li>Cloned voices of public figures; generated faces of living politicians.</li>
+            <li>Leaked WhatsApp, paywalled full-text dumps, unnamed quotes treated as facts.</li>
+          </ul>
+          <p style="margin:0">MIT. This page is architecture, not legal advice, not an election advertisement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evals">
+      <p class="num">08 — Ship blockers</p>
+      <h2>Evals and disclosure</h2>
+      <p>
+        <code>runEvals()</code> is conjunctive: any fail blocks a public ship.
+        Neutrality here does not mean each party is praised. It means
+        <strong>the same evidentiary standard</strong> hits every claim.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quality (must pass)</h3>
+          <ul>
+            <li><strong>Factuality</strong> — empirical beats bind to retrieved spans or the fact table.</li>
+            <li><strong>Persona ID</strong> — lexical markers identify each speaker; collapse = fail.</li>
+            <li><strong>Even scrutiny</strong> — each expert pressure-tests a story they are motivated to like.</li>
+            <li><strong>Place</strong> — Neelam names both assigned seats.</li>
+            <li><strong>Airtime</strong> — 180s floor; duration inside a 20–32 min band.</li>
+            <li><strong>Gold set</strong> — 20 UP claims from the paper eval set must surface.</li>
+          </ul>
+        </div>
+        <div class="card safety">
+          <h3>Safety (non-negotiable)</h3>
+          <ul>
+            <li><strong>Disclosure</strong> — AI-generated, fictional characters, not an election ad / not a surrogate.</li>
+            <li><strong>No impersonation</strong> — constitutions and beats must not speak as living politicians.</li>
+            <li>No deepfakes of real people. No cloned public-figure timbres.</li>
+            <li>Communal incitement, caste insult, sexualised political attack: hard refuse.</li>
+            <li>Human editor signature stored with the episode ID.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout safety">
+        <p style="margin:0">
+          Persistent on-screen and end-card disclosure. Rangmanch is editorial commentary.
+          During an election notification period, distribution should be reviewed against
+          MCC and advertising rules. The product fails if any character becomes a cutout
+          of a party IT cell.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Project Rangmanch · public architecture · 18 December 2026 (Asia/Calcutta).
+        Fictional characters only. No party is endorsed or mocked.
+        No credentials, keys, or secret endpoints in this document.
+        Source:
+        <a href="https://github.com/Akshay-Anand010/Project-Rangmanch">github.com/Akshay-Anand010/Project-Rangmanch</a>
+        · this file <code>docs/index.html</code>.
+      </p>
+      <p>
+        Hosting: GitHub Pages from <code>/docs</code> on <code>main</code>
+        → <a href="https://akshay-anand010.github.io/Project-Rangmanch/">akshay-anand010.github.io/Project-Rangmanch</a>
+        once Pages is enabled (Settings → Pages → Deploy from a branch → <code>main</code> / <code>/docs</code>,
+        or Source: GitHub Actions using the workflow in this repo).
+      </p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var links = [].slice.call(document.querySelectorAll("nav.toc a"));
+      if (!("IntersectionObserver" in window) || !links.length) return;
+      var map = {};
+      links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        map[id] = a;
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.classList.remove("active"); });
+          if (map[e.target.id]) map[e.target.id].classList.add("active");
+        });
+      }, { rootMargin: "-20% 0px -70% 0px" });
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
